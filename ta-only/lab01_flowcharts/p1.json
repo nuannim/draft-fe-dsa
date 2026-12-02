@@ -1,0 +1,109 @@
+{
+  "format": "flowchart-lab/1",
+  "name": "grade",
+  "params": [
+    "score"
+  ],
+  "body": [
+    {
+      "t": "if",
+      "cond": "score < 0 or score > 100",
+      "yes": [
+        {
+          "t": "return",
+          "expr": "\"ERR\""
+        }
+      ],
+      "no": [
+        {
+          "t": "if",
+          "cond": "score >= 80",
+          "yes": [
+            {
+              "t": "return",
+              "expr": "\"A\""
+            }
+          ],
+          "no": [
+            {
+              "t": "if",
+              "cond": "score >= 75",
+              "yes": [
+                {
+                  "t": "return",
+                  "expr": "\"B+\""
+                }
+              ],
+              "no": [
+                {
+                  "t": "if",
+                  "cond": "score >= 70",
+                  "yes": [
+                    {
+                      "t": "return",
+                      "expr": "\"B\""
+                    }
+                  ],
+                  "no": [
+                    {
+                      "t": "if",
+                      "cond": "score >= 65",
+                      "yes": [
+                        {
+                          "t": "return",
+                          "expr": "\"C+\""
+                        }
+                      ],
+                      "no": [
+                        {
+                          "t": "if",
+                          "cond": "score >= 60",
+                          "yes": [
+                            {
+                              "t": "return",
+                              "expr": "\"C\""
+                            }
+                          ],
+                          "no": [
+                            {
+                              "t": "if",
+                              "cond": "score >= 55",
+                              "yes": [
+                                {
+                                  "t": "return",
+                                  "expr": "\"D+\""
+                                }
+                              ],
+                              "no": [
+                                {
+                                  "t": "if",
+                                  "cond": "score >= 50",
+                                  "yes": [
+                                    {
+                                      "t": "return",
+                                      "expr": "\"D\""
+                                    }
+                                  ],
+                                  "no": [
+                                    {
+                                      "t": "return",
+                                      "expr": "\"F\""
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

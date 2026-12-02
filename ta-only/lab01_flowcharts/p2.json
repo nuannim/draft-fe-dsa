@@ -1,0 +1,86 @@
+{
+  "format": "flowchart-lab/1",
+  "name": "quadrant",
+  "params": [
+    "x",
+    "y"
+  ],
+  "body": [
+    {
+      "t": "if",
+      "cond": "x == 0 and y == 0",
+      "yes": [
+        {
+          "t": "return",
+          "expr": "\"O\""
+        }
+      ],
+      "no": [
+        {
+          "t": "if",
+          "cond": "x == 0",
+          "yes": [
+            {
+              "t": "return",
+              "expr": "\"Y\""
+            }
+          ],
+          "no": [
+            {
+              "t": "if",
+              "cond": "y == 0",
+              "yes": [
+                {
+                  "t": "return",
+                  "expr": "\"X\""
+                }
+              ],
+              "no": [
+                {
+                  "t": "if",
+                  "cond": "x > 0 and y > 0",
+                  "yes": [
+                    {
+                      "t": "return",
+                      "expr": "\"Q1\""
+                    }
+                  ],
+                  "no": [
+                    {
+                      "t": "if",
+                      "cond": "x < 0 and y > 0",
+                      "yes": [
+                        {
+                          "t": "return",
+                          "expr": "\"Q2\""
+                        }
+                      ],
+                      "no": [
+                        {
+                          "t": "if",
+                          "cond": "x < 0",
+                          "yes": [
+                            {
+                              "t": "return",
+                              "expr": "\"Q3\""
+                            }
+                          ],
+                          "no": [
+                            {
+                              "t": "return",
+                              "expr": "\"Q4\""
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
