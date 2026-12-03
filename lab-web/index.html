@@ -78,11 +78,11 @@ main{min-width:0}
 .duesm{font-size:13px;color:var(--muted);margin-left:8px}
 
 /* ---------- layout ---------- */
-/* The problem text keeps its width. When the left menu opens, only the right column gets narrower. */
-.page{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:20px 24px 60px}
+/* The right column (upload, score) stays small. The problem text gets all the rest of the width. */
+.page{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;max-width:1320px;margin:0 auto;padding:20px 24px 60px}
 .left{min-width:0}
 /* About page: the text takes the whole page. The upload box and score are only on problem pages. */
-.page.about{grid-template-columns:minmax(0,640px);justify-content:center}
+.page.about{grid-template-columns:minmax(0,860px);justify-content:center}
 .sheet.plain{background:none;border:0;padding:0}
 .listhead{font-size:17px;margin:22px 0 10px}
 .aboutlab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:0 0 14px}
