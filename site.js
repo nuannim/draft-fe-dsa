@@ -25,7 +25,13 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: page still works */ } },
   };
 
-  function sid() { try { return sessionStorage.getItem(SID_KEY) || ""; } catch (e) { return window.__sid || ""; } }
+  // With requireId: false in site-config.js there is no ID page: everyone is "guest".
+  const NEED_ID = CFG.requireId !== false;
+  function sid() {
+    let v = "";
+    try { v = sessionStorage.getItem(SID_KEY) || ""; } catch (e) { v = window.__sid || ""; }
+    return v || (NEED_ID ? "" : "guest");
+  }
   function setSid(v) { try { sessionStorage.setItem(SID_KEY, v); } catch (e) { window.__sid = v; } }
   function validSid(v) { return /^\d{8}$/.test(v); }
   function signOut() { try { sessionStorage.removeItem(SID_KEY); } catch (e) { window.__sid = ""; } location.href = ROOT + "index.html"; }
@@ -240,6 +246,7 @@
   // "ID 68010001 · Not you?" for a page header.
   function whoHtml() {
     injectCss();
+    if (!NEED_ID) return "";
     return `<span class="site-who">ID <b>${sid()}</b><button type="button" data-site-signout>Not you?</button></span>`;
   }
   document.addEventListener("click", (e) => {

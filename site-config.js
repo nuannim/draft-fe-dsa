@@ -1,6 +1,9 @@
 // ===================================================================
 // Site settings. TAs edit this file, then push.
 //
+// requireId: true  = students type their 8-digit ID first (the ID page).
+//            false = no ID page. Everyone uses one shared "guest" profile.
+//                    Use this for a demo; set true again before real classes.
 // openWeeks: how many weeks students can open. Before each class,
 //            change the number (1 -> 2 -> 3 -> 4) and push.
 // weeks:     the order students walk through. Do not change it during
@@ -19,6 +22,7 @@ window.SITE_LESSON_TITLES = {
   "lesson-4": "Functions: input → output", "lesson-5": "Loops: while", "lesson-6": "From problem to flowchart",
 };
 window.SITE_CONFIG = {
+  requireId: false,
   openWeeks: 1,
   weeks: [
     {

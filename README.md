@@ -1,5 +1,7 @@
 # draft-fe-dsa
 
+**Website:** <https://nuannim.github.io/draft-fe-dsa/>
+
 Python warm-up labs for the first 4 weeks of **Data Structures & Algorithms** (FE), before the Searching + Sorting + `timeit` labs.
 
 Every lab problem is a **function**. Students do not use `input()`: a test file calls their functions and checks what they `return`.
