@@ -161,6 +161,10 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .drop{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px;padding:22px 16px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:14px}
 .drop.over{border-color:var(--accent);background:var(--soft)}
 .drop .btn{font-size:15px;padding:9px 18px}
+.dlbody{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px}
+.dlhere{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-6px 0 18px}
+.dlhere .muted{font-size:14px;color:var(--muted)}
+.dlbody .muted{font-size:14px;color:var(--muted)}
 .upinfo{margin:0 14px 12px;font-size:14px;color:var(--muted)}
 .upinfo b{color:var(--ink);font-family:var(--mono)}
 .codeview{margin:0 14px 14px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
@@ -235,6 +239,14 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
   <section class="right">
    <div class="rbody">
     <div class="howto" id="howto"></div>
+    <div class="box" id="dlbox">
+      <div class="bar"><span class="file">Starter file: <span id="dlname">lab01_p1.py</span></span></div>
+      <div class="dlbody">
+        <button class="btn primary" id="dlstarter" type="button">Download starter</button>
+        <span class="muted">Fill in the function, save it, then upload it below.</span>
+      </div>
+    </div>
+
     <div class="box" id="upbox">
       <div class="bar"><span class="file">Your file: <span id="fname">lab01_p1.py</span></span></div>
       <div class="drop" id="drop">
@@ -509,6 +521,8 @@ function drawUpload() {
   const code = has ? loadCode(n) : "";
   $("#fname").textContent = name;
   $("#fname2").textContent = name;
+  $("#dlname").textContent = name;
+  $("#dlstarter").textContent = "Download " + name;
   $("#upinfo").innerHTML = has
     ? `Uploaded <b>${esc(f ? f.name : name)}</b>${f ? " · " + esc(fmtTime(f.time)) : ""} · ${code.split("\n").length} lines. Changed your file? Upload it again.`
     : `No file yet. Write your code on your computer, save it as <b>${esc(name)}</b>, then upload it.`;
@@ -546,10 +560,10 @@ function howtoHtml(inColumn) {
   const steps = SHOW_EDITOR
     ? `<li>Write your code in the editor, or press <b>Upload .py</b> to use the file from your computer.</li>`
     : inColumn
-      ? `<li>Write your code on your computer (for example in IDLE or VS Code). Save it as <code>${mine}</code>.</li>
+      ? `<li>Press <b>Download ${mine}</b> below. Open it in IDLE or VS Code and write your code. Keep the file name <code>${mine}</code>.</li>
          <li>Press the blue <b>Upload ${mine}</b> button below. Upload it again after every change.</li>`
-      : `<li>Write your code on your computer (for example in IDLE or VS Code). Each problem has its own file: <code>${L}_p1.py</code> for problem 1, <code>${L}_p2.py</code> for problem 2, and so on.</li>
-         <li>Open a problem. Press the blue <b>Upload</b> button there. Upload the file again after every change.</li>`;
+      : `<li>Each problem has its own starter file: <code>${L}_p1.py</code> for problem 1, <code>${L}_p2.py</code> for problem 2, and so on. Open a problem and press <b>Download</b> to get it. Write your code in IDLE or VS Code. Keep the file name.</li>
+         <li>On the same problem page, press the blue <b>Upload</b> button. Upload the file again after every change.</li>`;
   return `<b>On this website</b><ol>${steps}
     <li>Press <b>Run problem ${inColumn ? current : "N"}</b> (or <b>Run all tests</b> for every file you uploaded). Read every <code>FAIL</code> line, fix your code, and run again.</li>
     <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, press <b>Save result PNG</b>.</li></ol>`;
@@ -577,6 +591,15 @@ function renderSheet() {
     sheet.innerHTML = `<p class="kicker">Problem ${p.num} of ${lab.problems.length}</p><h1>${esc(p.title)}</h1>
       ${p.when ? `<span class="when${inClass ? " inclass" : ""}">${esc(p.when)}</span>` : ""}<span class="duesm">${Site.starsText(p.stars)} · due ${esc(p.due)}</span>
       ${p.html}`;
+    // A download button right under the "def ..." box, where the student reads the function name.
+    const def = [...sheet.querySelectorAll("pre")].find((el) => /^\s*def\s/.test(el.textContent));
+    if (def) {
+      const row = document.createElement("div");
+      row.className = "dlhere";
+      row.innerHTML = `<button class="btn primary" type="button">Download ${esc(fileName(current))}</button><span class="muted">The starter file, with this function ready to fill in.</span>`;
+      row.querySelector("button").addEventListener("click", downloadStarter);
+      def.after(row);
+    }
   }
   $("#howto").innerHTML = howtoHtml(true);
   if (current > 0) drawUpload();
@@ -777,6 +800,17 @@ function savePng() {
 }
 
 /* ---------- files ---------- */
+// The starter file of the problem (from lab-data.js): the right function name and parameters, ready to fill in.
+function downloadStarter() {
+  if (current === 0) return;
+  const blob = new Blob([(lab.starters && lab.starters[current]) || ""], { type: "text/x-python" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName(current);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 function downloadPy() {
   const blob = new Blob([editor.getValue()], { type: "text/x-python" });
   const a = document.createElement("a");
@@ -849,6 +883,7 @@ const drop = $("#drop");
 drop.addEventListener("drop", (e) => { e.preventDefault(); uploadPy(e.dataTransfer.files[0]); });
 $("#filein").addEventListener("change", (e) => { uploadPy(e.target.files[0]); e.target.value = ""; });
 $("#download").addEventListener("click", downloadPy);
+$("#dlstarter").addEventListener("click", downloadStarter);
 $("#reset").addEventListener("click", () => {
   if (current > 0 && (isUntouched() || confirm("Delete your code and start again from the empty starter file?"))) editor.setValue((lab.starters && lab.starters[current]) || "");
 });

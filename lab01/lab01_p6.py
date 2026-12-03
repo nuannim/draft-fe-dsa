@@ -17,3 +17,9 @@ def tax(income):
     See the tax table in lab01.md.
     """
     pass
+
+
+if __name__ == "__main__":
+    # Try your function here: press F5 in IDLE, or run the file in VS Code.
+    # The tests do not run this part.
+    print(tax(400000))
