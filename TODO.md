@@ -7,8 +7,28 @@
 
 ### เว็บ Flowchart Lab
 
-- [ ] **ฝังฟอนต์ในไฟล์:** เอาลิงก์ Google Fonts ออก แล้วฝัง IBM Plex Sans Thai Looped (400/600/700) + IBM Plex Mono (400/600) เป็น `@font-face` แบบ base64 ใน `index.html` · ใช้เฉพาะ subset ตัวอักษรละติน (+ ไทยถ้าจำเป็น) ให้ไฟล์โตน้อยที่สุด · ตรวจว่าปิดเน็ตแล้วฟอนต์ยังขึ้น
 - [ ] **ตรวจเว็บ + lab01 รอบสุดท้าย:** เปิด `flowchart-web/index.html` กับ `lab01/` แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้ ก่อนเริ่ม lab02
+
+### เส้นทางบังคับเดิน (Roadmap) + หน้า Results · wireframe: `docs/wireframe-roadmap.html`
+
+นายสั่ง 2026-12-03: หน้าแรก = กรอกรหัส → Roadmap ที่ล็อกตาม week → lesson / Lab Flowchart / Lab Python ต่อกันด้วยปุ่ม Next สีเขียว · ข้ามไปมาได้เฉพาะใน week เดียวกัน · หน้า Results แยก: สถานะ · ดาว (0–5 มีครึ่ง) · ชื่อโจทย์ · deadline
+
+- ตัดสินแล้ว: **C (แก้รอบสอง)** TA ปลด week เองทั้งเว็บ ด้วยค่า `open_weeks` ในไฟล์ตั้งค่า แก้แล้ว push ก่อนคาบ · ไม่ผูกกับผลของน้อง
+- ตัดสินแล้ว: **A** Lab Flowchart เสร็จเมื่อผังรันแล้วได้คำตอบถูกกับค่าเทส (ไม่ตรวจหน้าตาผัง) + Save PNG
+- ตัดสินแล้ว: **ไม่มีปุ่ม TA unlock** (ไม่จำเป็นเมื่อ TA ปลดด้วยการ push)
+- ตัดสินแล้ว: **B** ใน week เดียวกันไม่ล็อก Lab Python เปิดได้เลย ปุ่ม Next ใน week เขียวเสมอ · ล็อกเฉพาะข้าม week
+- ตัดสินแล้ว: **D** สถานะ = "ทำแล้ว" ในเครื่อง ผล final คือตอน TA เดินตรวจ · **E** ดาว + deadline เขียนใน `labNN.md` แล้ว build ดึงไป · **G** เว็บเดียว หลายไฟล์ HTML (`index.html` = รหัส + Roadmap + Results) แชร์ความก้าวหน้าเดียวกัน
+- ตัดสินแล้ว: **F** ไม่ใช้ Supabase · ผลเก็บในเบราว์เซอร์แยกตามรหัส หายได้ · ถามรหัสทุกครั้งที่เปิดเว็บ + ปุ่ม "Not you?" · ไม่ทำ Export/Import รอบแรก
+- [ ] **นายลองเดินทั้งเส้นทาง** (รหัส → Roadmap → lesson 1–4 → Lab 01 Flowchart → Lab 01 Python → Results) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
+- [ ] **ใส่วันคาบ / deadline จริงของ lab01** ใน `lab01/lab01.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 12:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
+- [ ] **ก่อนคาบ week 2:** แก้ `openWeeks: 2` ใน `site-config.js` แล้ว push (ต้องมี lab02 ก่อน ไม่งั้นการ์ดขึ้น "not ready yet")
+
+### เว็บทำ lab (อ่านโจทย์ · ใส่โค้ด · รันเทส) · spec: `docs/lab-web-spec.md`
+
+- [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ repo แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
+- [ ] **แก้ `lab01.md` ให้บอกน้องว่ารันเทสในเว็บได้** แล้วรัน `python tools/build_lab_data.py`
+- [ ] **อัปเดต `README.md`:** เพิ่มเว็บรวม (`index.html` · `site*.js` · `lab-data.js` · `lab-web/`) ในแผนที่โฟลเดอร์และวิธีใช้
+- [ ] **เขียนขั้นตอนเอาหน้าเว็บขึ้น GitHub Pages ของอาจารย์** (เอาไปเฉพาะ `index.html` · `site.js` · `site-config.js` · `lab-data.js` · `flowchart-web/` · `lab-web/` · ห้ามเอา `ta-only/`)
 
 ### lab02 — loop (มี flowchart)
 
@@ -29,7 +49,12 @@
 
 ### 2026-12-03
 
+- [x] เว็บรวมแบบบังคับเดิน: `index.html` (รหัส · Roadmap · Results) · `site.js` + `site-config.js` (`openWeeks`) · `lab-data.js` จาก `tools/build_lab_data.py` (ดาว + deadline อ่านจาก `labNN.md`) · Lab Flowchart ใน `flowchart-web/#lab/lab01` ตรวจด้วยค่าเทส · ปุ่ม Next สีเขียวทุกหน้า · ความก้าวหน้าแยกตามรหัส
+- [x] แก้คำพิมพ์ผิด "A vtest file" ใน `lab01.md`
 - [x] เว็บ Flowchart Lab จัดเลย์เอาต์ใหม่ (บทเรียน 640/860 · Sandbox 940 · ปุ่มรันใต้ผัง · Variables เห็นตลอด) + เปลี่ยนสีและฟอนต์
+- [x] Python Lab (`lab-web/index.html`) ต้นแบบใช้กับ Lab 01 ได้: โจทย์จาก `lab01.md` · editor มีสี · Upload / Download .py · รัน `test_lab01.py` ด้วย Pyodide ใน worker (timeout 5 วินาที) · การ์ดผลตรวจ + Save result PNG · (ต่อมาเปลี่ยนเป็น `lab-data.js` จาก `tools/build_lab_data.py`)
+- [x] Flowchart Lab มีลิงก์ไป Python Lab (และ Python Lab มีลิงก์กลับ)
+- [x] ฟอนต์เว็บ: ตัดสินใจเก็บลิงก์ Google Fonts ไว้ ไม่ฝังฟอนต์ในไฟล์ (ไม่มีเน็ตจะใช้ Segoe UI / Consolas แทน)
 
 ### 2026-12-02
 

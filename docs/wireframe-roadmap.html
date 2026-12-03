@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap Wireframe</title>
+<style>
+:root{
+  --page:#efeeea; --frame:#ffffff; --box:#e6e5e1; --box2:#d9d8d3; --line:#bdbcb6; --ink:#3d3d3a; --mute:#62615c;
+  --note:#b8461f; --note-ink:#ffffff; --hi:#2b2b29; --go:#1f8a4c; --go-soft:#e5f5eb; --bad:#b3261e; --bad-soft:#f8e3e1;
+  --warn:#8a5a00; --warn-soft:#fdf0d2; --lock:#9a9993;
+  font-family:"Segoe UI","Leelawadee UI","Noto Sans Thai",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);padding:32px 24px 80px}
+h1{font-size:22px;margin:0 0 4px}
+.intro{color:var(--mute);margin:0 0 12px;max-width:80ch;font-size:14px;line-height:1.65}
+h2{font-size:18px;margin:52px 0 6px}
+.cap{font-size:13px;color:var(--mute);margin:0 0 12px;max-width:90ch;line-height:1.6}
+.frame{background:var(--frame);border:1px solid var(--line);position:relative;overflow:hidden;width:1280px;min-height:640px}
+.frame.m{width:375px;min-height:700px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.notes{max-width:1280px;margin:14px 0 0;font-size:14px;line-height:1.7}
+.notes ol{margin:0;padding-left:22px}
+.notes li{margin:2px 0}
+.ask{max-width:1280px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-size:14px;line-height:1.7;margin:10px 0 0}
+.ask b{color:var(--note)}
+
+.badge{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--note);color:var(--note-ink);font:700 12px/22px "Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 3px #fff;vertical-align:middle;flex:none}
+.notes .badge{box-shadow:none;width:20px;height:20px;line-height:20px;font-size:11px;margin-right:4px}
+.ab{position:absolute;z-index:5}
+
+.ln{height:9px;border-radius:5px;background:var(--box2);margin:0 0 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;font-size:12px;color:var(--ink);background:#fff;white-space:nowrap}
+.btn.pri{background:var(--hi);color:#fff;border-color:var(--hi)}
+.btn.next{background:var(--go);border-color:var(--go);color:#fff;font-weight:700;height:44px;padding:0 22px;font-size:14px;border-radius:9px}
+.btn.next.off{background:var(--box);border-color:var(--line);color:var(--lock)}
+.inp{display:inline-block;height:34px;border:1px solid #a9a8a2;border-radius:6px;background:#fff;font:13px/32px Consolas,monospace;padding:0 10px}
+.mono{font-family:Consolas,monospace;font-size:12px}
+
+/* top bar used on every screen */
+.bar{height:54px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 22px;font-size:13px}
+.bar .brand{font-weight:700;font-size:15px}
+.bar .crumb{color:var(--mute)}
+.bar .crumb b{color:var(--ink)}
+.bar .sp{margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;background:#fff}
+
+/* screen 1: ID gate */
+.gate{display:grid;place-items:center;height:586px}
+.gate .card{position:relative;width:420px;border:1px solid var(--line);border-radius:12px;padding:28px}
+.gate h3{margin:0 0 6px;font-size:20px}
+
+/* screen 2: roadmap */
+.rm{padding:26px 60px}
+.rm h3{margin:0 0 2px;font-size:22px}
+.week{display:grid;grid-template-columns:120px 1fr;gap:18px;margin:18px 0 0}
+.week .wk{font-size:12px;color:var(--mute);padding-top:12px}
+.week .wk b{display:block;font-size:15px;color:var(--ink)}
+.steps{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.step{width:210px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:#fff;position:relative}
+.step .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.step .nm{font-weight:700;margin:2px 0 6px}
+.step .st{font-size:12px}
+.step.done{background:var(--go-soft);border-color:var(--go)}
+.step.done .st{color:var(--go);font-weight:700}
+.step.now{border:2px solid var(--hi);box-shadow:0 0 0 4px var(--box)}
+.step.lock{background:#f6f6f4;color:var(--lock);border-style:dashed}
+.step.lock .nm{color:var(--lock)}
+.arrow{align-self:center;color:var(--mute);font-size:18px}
+.prog{height:8px;border-radius:4px;background:var(--box);overflow:hidden;margin:6px 0 0}
+.prog i{display:block;height:100%;background:var(--go)}
+
+/* lesson/lab pages */
+.two{display:grid;grid-template-columns:240px 1fr;min-height:586px}
+.side{border-right:1px solid var(--line);padding:16px 14px;font-size:13px}
+.side .wkh{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.side .it{padding:7px 9px;border-radius:7px;margin:0 0 2px;display:flex;gap:8px;align-items:center}
+.side .it.on{background:var(--box2);font-weight:700}
+.side .it.lk{color:var(--lock)}
+.side .it .m{margin-left:auto;font-size:12px}
+.side .it .m.ok{color:var(--go);font-weight:700}
+.side .back{display:block;margin:0 0 14px;font-size:12px;color:var(--mute)}
+.content{padding:24px 40px;position:relative}
+.content .h{font-size:22px;font-weight:700;margin:0 0 10px}
+.footnext{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;display:flex;align-items:center;gap:14px}
+.footnext .why{font-size:12.5px;color:var(--mute)}
+.footnext .sp{margin-left:auto}
+.chk{font-size:13px;line-height:1.9}
+.chk .y{color:var(--go);font-weight:700}
+.chk .n{color:var(--lock)}
+.box{border:1px solid var(--line);border-radius:10px;background:#fff}
+.dots{background-color:#f7f7f5;background-image:radial-gradient(#dcdbd6 1px,transparent 1px);background-size:16px 16px}
+
+/* results table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-size:12px;color:var(--mute);text-align:left;font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid #ecebe7;vertical-align:middle}
+.tbl tr.wkrow td{background:#f6f6f4;font-weight:700;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.stt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;border:1px solid}
+.stt.pass{color:var(--go);background:var(--go-soft);border-color:var(--go)}
+.stt.fail{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+.stt.err{color:var(--bad);background:#fff;border-color:var(--bad);border-style:dashed}
+.stt.sub{color:var(--ink);background:var(--box);border-color:var(--line)}
+.stt.late{color:var(--warn);background:var(--warn-soft);border-color:var(--warn)}
+.stt.none{color:var(--lock);background:#fff;border-color:var(--line)}
+.stars{letter-spacing:1px;font-size:15px;white-space:nowrap}
+.stars .f{color:#c48a00}
+.stars .e{color:#d6d5d0}
+.half{position:relative;display:inline-block;color:#d6d5d0}
+.half::before{content:"★";position:absolute;left:0;top:0;width:50%;overflow:hidden;color:#c48a00}
+.dl{white-space:nowrap}
+.dl small{display:block;color:var(--mute);font-size:11px}
+.dl.over{color:var(--bad);font-weight:600}
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;margin:0 0 14px}
+
+/* mobile */
+.m .bar{padding:0 14px;height:50px}
+.m .rm{padding:16px}
+.m .week{grid-template-columns:1fr;gap:6px}
+.m .week .wk{padding:0}
+.m .steps{flex-direction:column}
+.m .step{width:100%}
+.m .arrow{display:none}
+.mcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:13px}
+.mcard .r1{display:flex;align-items:center;gap:8px}
+.mcard .r2{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<h1>เส้นทางบังคับเดิน (Roadmap) + หน้าผลข้อ Python · wireframe</h1>
+<p class="intro">ตามที่นายสั่ง 2026-12-03 · เป็นสีเทาโดยตั้งใจ ตัดสินเรื่องลำดับและตำแหน่งก่อน สีจริงใช้ของ Flowchart Lab เดิม · <b>สีที่มีในภาพมีความหมาย:</b> เขียว = ปุ่ม Next และสิ่งที่ผ่านแล้ว · เส้นประจาง = ยังล็อก · วงส้มมีเลข = จุดที่อธิบายใต้ภาพ · ตัวอย่างในภาพคือน้องที่ทำ Week 1 เสร็จแล้ว และกำลังอยู่ใน Week 2</p>
+<p class="intro"><b>เส้นทางเต็ม:</b> กรอกรหัส → Roadmap → <b>Week 1</b> บทเรียน flowchart 1–4 → Lab 01 Flowchart (ข้อ 1–2) → Lab 01 Python → <b>Week 2</b> บทเรียน 5–6 → Lab 02 Flowchart → Lab 02 Python → <b>Week 3</b> Lab 03 Python → <b>Week 4</b> Lab 04 Python → จบ · ภายใน week เดียวกันกดไปมาได้อิสระ ข้าม week ไม่ได้จนกว่า week ก่อนหน้าผ่าน</p>
+
+<!-- ======================= 1. STUDENT ID ======================= -->
+<h2>หน้า 1 · กรอกรหัสนักศึกษา (หน้าแรกสุดของเว็บ)</h2>
+<p class="cap">ใครเปิดเว็บครั้งแรกเจอหน้านี้ก่อนเสมอ ยังไม่กรอก = ไปหน้าอื่นไม่ได้ · กรอกแล้วเครื่องจำไว้ ครั้งหน้าข้ามไป Roadmap เลย</p>
+<div class="frame">
+  <div class="bar"><span class="brand">DSA Python Warm-up</span></div>
+  <div class="gate">
+    <div class="card">
+      <span class="badge ab" style="left:-11px;top:-11px">1</span>
+      <h3>Welcome</h3>
+      <div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div>
+      <p style="font-size:13px;margin:16px 0 6px">Student ID</p>
+      <span class="inp" style="width:100%">68010001</span>
+      <p style="font-size:12px;color:var(--mute);margin:6px 0 16px">8 digits. Your TA checks this ID.</p>
+      <div style="position:relative">
+        <span class="btn next" style="width:100%">Start →</span>
+        <span class="badge ab" style="right:-11px;top:-11px">2</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="notes"><ol>
+  <li><span class="badge">1</span>ช่องเดียว ไม่มีรหัสผ่าน ไม่มีระบบ login จริง (เว็บไม่มีเซิร์ฟเวอร์) · เช็คแค่ว่าเป็นเลข 8 หลัก</li>
+  <li><span class="badge">2</span>ปุ่มเขียวแบบเดียวกับ Next ทุกหน้า น้องจะจำได้ว่า "ปุ่มเขียว = ไปต่อ" · กดแล้วไป Roadmap</li>
+</ol></div>
+
+<!-- ======================= 2. ROADMAP ======================= -->
+<h2>หน้า 2 · Roadmap (หน้าหลัก)</h2>
+<p class="cap">ทุก module เรียงเป็นแถวตาม week อ่านจากซ้ายไปขวา บนลงล่าง · อันที่ทำได้ตอนนี้มีกรอบเข้มอันเดียว · ปุ่ม "Continue" พาไปอันนั้นทันที น้องไม่ต้องคิดว่ากดอะไร</p>
+<div class="frame">
+  <div class="bar"><span class="brand">DSA Python Warm-up</span><span class="crumb"><b>Roadmap</b></span>
+    <span class="sp pill">ID <b class="mono">68010001</b></span><span class="btn">Results</span></div>
+  <div class="rm">
+    <div style="display:flex;align-items:flex-end;gap:20px">
+      <div style="flex:1"><h3>Your roadmap</h3>
+        <div style="font-size:13px;color:var(--mute)">5 of 13 steps done</div>
+        <div class="prog" style="width:420px"><i style="width:38%"></i></div></div>
+      <div style="position:relative"><span class="btn next">Continue: Lesson 5 — Loops →</span><span class="badge ab" style="right:-11px;top:-11px">1</span></div>
+    </div>
+
+    <div class="week"><div class="wk">Week 1<b>if / else</b></div>
+      <div class="steps">
+        <div class="step done"><div class="k">Lessons</div><div class="nm">Flowchart 1–4</div><div class="st">✓ Done</div></div><span class="arrow">→</span>
+        <div class="step done"><div class="k">Lab 01 · Flowchart</div><div class="nm">Problems 1–2</div><div class="st">✓ Done</div></div><span class="arrow">→</span>
+        <div class="step done"><div class="k">Lab 01 · Python</div><div class="nm">6 problems</div><div class="st">✓ 2/2 in class · 5/6 total</div></div>
+      </div></div>
+
+    <div class="week"><div class="wk">Week 2<b>Loops</b></div>
+      <div class="steps" style="position:relative">
+        <span class="badge ab" style="left:-11px;top:-11px">2</span>
+        <div class="step now"><div class="k">Lessons</div><div class="nm">Flowchart 5–6</div><div class="st">Lesson 5 of 6 · open</div></div><span class="arrow">→</span>
+        <div class="step"><div class="k">Lab 02 · Flowchart</div><div class="nm">Problems 1–2</div><div class="st">Open</div></div><span class="arrow">→</span>
+        <div class="step"><div class="k">Lab 02 · Python</div><div class="nm">6 problems</div><div class="st">Open</div></div>
+      </div></div>
+
+    <div class="week"><div class="wk">Week 3<b>Big-O</b></div>
+      <div class="steps" style="position:relative">
+        <span class="badge ab" style="left:-11px;top:-11px">3</span>
+        <div class="step lock"><div class="k">Lab 03 · Python</div><div class="nm">matplotlib + Big-O</div><div class="st">🔒 Finish Week 2 first</div></div>
+      </div></div>
+
+    <div class="week"><div class="wk">Week 4<b>OOP</b></div>
+      <div class="steps">
+        <div class="step lock"><div class="k">Lab 04 · Python</div><div class="nm">Basic OOP</div><div class="st">🔒 Finish Week 3 first</div></div>
+      </div></div>
+  </div>
+</div>
+<div class="notes"><ol>
+  <li><span class="badge">1</span>ปุ่มเขียว "Continue" อยู่มุมขวาบน พาไปหน้าที่ควรทำต่อเสมอ · TA บอกน้องได้ประโยคเดียว "กดปุ่มเขียว"</li>
+  <li><span class="badge">2</span><b>week ปัจจุบันเปิดทั้งแถว</b> กดอันไหนในแถวก็ได้ (ตามที่นายบอกว่าข้ามได้เฉพาะใน week เดียวกัน) · แต่ปุ่ม Continue ยังชี้ไปตามลำดับ</li>
+  <li><span class="badge">3</span>week ถัดไปเป็นเส้นประจาง + 🔒 + บอกว่าต้องทำอะไรก่อน · กดแล้วไม่ไปไหน ขึ้นข้อความเดียวกัน</li>
+</ol></div>
+
+<!-- ======================= 3. LESSON PAGE ======================= -->
+<h2>หน้า 3 · บทเรียน flowchart (ของเดิม + ปุ่ม Next ท้ายหน้า)</h2>
+<p class="cap">เนื้อบทเรียนเหมือนเดิมทุกอย่าง · เมนูข้างเหลือแค่สิ่งของ week นี้ · ท้ายหน้ามีปุ่มเขียว Next</p>
+<div class="frame">
+  <div class="bar"><span class="brand">DSA Python Warm-up</span><span class="crumb">Roadmap › Week 2 › <b>Lesson 5 — Loops</b></span>
+    <span class="sp pill">ID <b class="mono">68010001</b></span><span class="btn">Results</span></div>
+  <div class="two">
+    <div class="side" style="position:relative">
+      <span class="badge ab" style="right:-11px;top:14px">1</span>
+      <span class="back">← Roadmap</span>
+      <div class="wkh">Week 2 · Loops</div>
+      <div class="it on"><span>5</span>While loops<span class="m">2/3</span></div>
+      <div class="it"><span>6</span>Problem → flowchart<span class="m">0/2</span></div>
+      <div class="it"><span>✎</span>Lab 02 · Flowchart</div>
+      <div class="it"><span>&lt;/&gt;</span>Lab 02 · Python</div>
+      <div class="wkh" style="margin-top:18px">Week 1 · done</div>
+      <div class="it"><span>1–4</span>Lessons<span class="m ok">✓</span></div>
+      <div class="it"><span>✎</span>Lab 01 · Flowchart<span class="m ok">✓</span></div>
+      <div class="it"><span>&lt;/&gt;</span>Lab 01 · Python<span class="m ok">✓</span></div>
+    </div>
+    <div class="content">
+      <div class="h">Lesson 5 — While loops</div>
+      <div class="ln" style="width:62%"></div><div class="ln" style="width:58%"></div><div class="ln" style="width:40%"></div>
+      <div class="box dots" style="height:230px;margin:16px 0;display:grid;place-items:center;color:var(--mute);font-size:13px">(workbench ตัวอย่างเดิม: ผัง + Run/Step/Reset + Variables)</div>
+      <div class="ln" style="width:60%"></div><div class="ln" style="width:52%"></div>
+      <div class="footnext" style="position:relative">
+        <span class="btn">← Lesson 4</span>
+        <span class="why">Answer 1 more question in this lesson to finish it.</span>
+        <span class="sp btn next">Next: Lesson 6 →</span>
+        <span class="badge ab" style="right:-11px;top:4px">2</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="notes"><ol>
+  <li><span class="badge">1</span>เมนูข้างแสดงเฉพาะ week ที่เปิดแล้ว · week ที่ผ่านแล้วกลับไปทบทวนได้ (อ่านได้ ไม่ล็อก) · week ที่ยังล็อกไม่โชว์ในเมนูเลย ดูได้จาก Roadmap</li>
+  <li><span class="badge">2</span>ปุ่ม Next สีเขียวท้ายหน้าทุกหน้า · ข้อความข้าง ๆ บอกว่าบทนี้ "เสร็จ" เมื่อไหร่ (ตอบข้อ predict ครบ) · <b>ใน week เดียวกันปุ่ม Next กดได้เสมอ</b> ไม่บังคับให้ทำเสร็จก่อน ล็อกจริงอยู่ที่ข้าม week เท่านั้น</li>
+</ol></div>
+
+<!-- ======================= 4. LAB FLOWCHART ======================= -->
+<h2>หน้า 4 · Lab 01 Flowchart (Sandbox ผูกกับโจทย์)</h2>
+<p class="cap">Sandbox เดิม แต่บนสุดเลือกโจทย์ข้อ 1 / 2 ได้ และแต่ละข้อมีกล่องเช็คของตัวเอง · ทำครบทั้ง 2 ข้อแล้วปุ่ม Next ไป Python ถึงจะเขียว</p>
+<div class="frame">
+  <div class="bar"><span class="brand">DSA Python Warm-up</span><span class="crumb">Roadmap › Week 1 › <b>Lab 01 · Flowchart</b></span>
+    <span class="sp pill">ID <b class="mono">68010001</b></span><span class="btn">Results</span></div>
+  <div class="two">
+    <div class="side">
+      <span class="back">← Roadmap</span>
+      <div class="wkh">Week 1 · if / else</div>
+      <div class="it"><span>1–4</span>Lessons<span class="m ok">✓</span></div>
+      <div class="it on"><span>✎</span>Lab 01 · Flowchart<span class="m">1/2</span></div>
+      <div class="it"><span>&lt;/&gt;</span>Lab 01 · Python</div>
+    </div>
+    <div class="content">
+      <div style="display:flex;gap:8px;align-items:center;margin:0 0 12px;position:relative">
+        <span class="btn">✓ 1 · grade</span><span class="btn pri">2 · quadrant</span>
+        <span style="font-size:12px;color:var(--mute);margin-left:8px">Problem text: short version + link to the full sheet</span>
+        <span class="badge ab" style="left:-11px;top:-11px">1</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 250px;gap:14px">
+        <div class="box dots" style="height:300px;display:grid;place-items:center;color:var(--mute);font-size:13px">(Sandbox เดิม: ผัง + เพิ่มบล็อก + Run/Step)</div>
+        <div class="box" style="padding:12px 14px;position:relative">
+          <span class="badge ab" style="right:-11px;top:-11px">2</span>
+          <div style="font-weight:700;font-size:13px;margin:0 0 6px">Finish problem 2</div>
+          <div class="chk">
+            <div class="y">✓ Function name and parameters: quadrant(x, y)</div>
+            <div class="n">○ Test with the examples (0 of 4 right)</div>
+            <div class="n">○ Save PNG with your student ID</div>
+          </div>
+          <span class="btn" style="margin-top:8px">Check with examples</span>
+        </div>
+      </div>
+      <div class="footnext" style="position:relative">
+        <span class="why">🔒 Finish both flowcharts to go to Python. (1 of 2 done)</span>
+        <span class="sp btn next off">Next: Lab 01 · Python →</span>
+        <span class="badge ab" style="right:-11px;top:4px">3</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="notes"><ol>
+  <li><span class="badge">1</span>แท็บโจทย์ ข้อ 1–2 · ข้อที่เสร็จแล้วมี ✓ · ผังของแต่ละข้อเซฟแยกกัน</li>
+  <li><span class="badge">2</span>เงื่อนไข "เสร็จ" ของข้อนั้น เป็น checklist ให้เห็นเลยว่าขาดอะไร · <b>ข้อ "Test with the examples" เป็นของใหม่:</b> รันผังกับค่าตัวอย่างในโจทย์แล้วเทียบคำตอบ (แบบเดียวกับเทส Python) · ดูคำถาม A ด้านล่าง</li>
+  <li><span class="badge">3</span>ตรงนี้คือ "ปลดล็อก" ตามที่นายสั่ง: Next ไป Python เป็นสีเทา + 🔒 + บอกว่าขาดอะไร จนกว่าจะเสร็จทั้ง 2 ข้อ แล้วค่อยเขียว · <b>ขัดกับข้อ 2 ของหน้า 3</b> (ใน week เดียวกันไม่ล็อก) ดูคำถาม B</li>
+</ol></div>
+
+<!-- ======================= 5. LAB PYTHON ======================= -->
+<h2>หน้า 5 · Lab 01 Python (Python Lab ที่ทำไว้แล้ว + Next)</h2>
+<p class="cap">หน้าเดียวกับต้นแบบ Python Lab ที่ทำไปแล้ว (โจทย์ซ้าย editor + การ์ดผลขวา) ย้ายมาอยู่ในเส้นทาง · ท้ายหน้ามี Next ไป week ถัดไป</p>
+<div class="frame">
+  <div class="bar"><span class="brand">DSA Python Warm-up</span><span class="crumb">Roadmap › Week 1 › <b>Lab 01 · Python</b></span>
+    <span class="sp pill">ID <b class="mono">68010001</b></span><span class="btn">Results</span></div>
+  <div class="two">
+    <div class="side">
+      <span class="back">← Roadmap</span>
+      <div class="wkh">Week 1 · if / else</div>
+      <div class="it"><span>1–4</span>Lessons<span class="m ok">✓</span></div>
+      <div class="it"><span>✎</span>Lab 01 · Flowchart<span class="m ok">✓</span></div>
+      <div class="it on"><span>&lt;/&gt;</span>Lab 01 · Python<span class="m">1/2</span></div>
+    </div>
+    <div class="content">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="box" style="padding:14px;height:300px">
+          <div style="display:flex;gap:4px;margin:0 0 10px"><span class="btn pri">1 ✓</span><span class="btn">2</span><span class="btn">3</span><span class="btn">4</span><span class="btn">5</span><span class="btn">6</span></div>
+          <div class="ln" style="width:60%;height:14px"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:85%"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="box dots" style="height:170px;display:grid;place-items:center;color:var(--mute);font-size:13px">(editor + Upload / Run all tests)</div>
+          <div class="box" style="padding:10px 12px;font-size:13px"><b style="font-size:20px">Score 1/6</b> · ID 68010001<div style="margin-top:6px;color:var(--mute)">✓ ✗ – – – – · Tests run 10:42</div></div>
+        </div>
+      </div>
+      <div class="footnext" style="position:relative">
+        <span class="why">🔒 Pass problems 1 and 2 (in class) to open Week 2. Problems 3–6 are homework: do them before the deadline.</span>
+        <span class="sp btn next off">Next: Week 2 →</span>
+        <span class="badge ab" style="right:-11px;top:4px">1</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="notes"><ol>
+  <li><span class="badge">1</span>Next ไป week ถัดไปล็อกจนกว่า <b>ข้อในคาบ (1–2) ผ่าน</b> · การบ้าน 3–6 ไม่ล็อก เพราะมี deadline ของตัวเอง ถ้าให้การบ้านล็อกด้วย น้องที่ติดข้อยากข้อเดียวจะเข้าคาบสัปดาห์หน้าไม่ได้ · ดูคำถาม C</li>
+</ol></div>
+
+<!-- ======================= 6. RESULTS ======================= -->
+<h2>หน้า 6 · Results (หน้าแยก ผลข้อ Python ทั้งหมด)</h2>
+<p class="cap">เปิดได้จากปุ่ม "Results" มุมขวาบนทุกหน้า · ตารางเดียว ทุกข้อทุก lab เรียงตาม week · 1 แถว = 1 ข้อ มี 4 คอลัมน์ตามที่นายบอก</p>
+<div class="frame" style="min-height:700px">
+  <div class="bar"><span class="brand">DSA Python Warm-up</span><span class="crumb">Roadmap › <b>Results</b></span>
+    <span class="sp pill">ID <b class="mono">68010001</b></span><span class="btn pri">Results</span></div>
+  <div style="padding:22px 60px">
+    <div style="display:flex;align-items:flex-end;gap:16px;margin:0 0 12px">
+      <div style="flex:1"><div style="font-size:22px;font-weight:700">Your Python problems</div>
+        <div style="font-size:13px;color:var(--mute)">7 passed · 1 not passed · 1 error · 1 late · 14 not started</div></div>
+      <span class="btn">Save results PNG</span>
+    </div>
+    <div class="legend" style="position:relative"><span class="badge ab" style="left:-30px;top:0">1</span>
+      <span class="stt pass">✓ Passed</span><span class="stt fail">✗ Not passed</span><span class="stt err">⚠ Error</span><span class="stt sub">● Submitted</span><span class="stt late">⏰ Late</span><span class="stt none">– Not started</span>
+    </div>
+    <table class="tbl">
+      <thead><tr><th style="width:160px">Status</th><th style="width:130px;position:relative">Difficulty<span class="badge ab" style="left:72px;top:2px">2</span></th><th>Problem</th><th style="width:200px;position:relative">Deadline<span class="badge ab" style="left:66px;top:2px">3</span></th></tr></thead>
+      <tbody>
+        <tr class="wkrow"><td colspan="4">Week 1 · Lab 01 · if / else</td></tr>
+        <tr><td><span class="stt pass">✓ Passed</span></td><td class="stars"><span class="f">★</span><span class="e">★★★★</span></td><td>1 · Letter Grade <span style="color:var(--mute)">(in class)</span></td><td class="dl">10 Dec 2026, 12:00<small>passed 3 Dec, 10:41</small></td></tr>
+        <tr><td><span class="stt pass">✓ Passed</span></td><td class="stars"><span class="f">★</span><span class="half">★</span><span class="e">★★★</span></td><td>2 · Quadrant <span style="color:var(--mute)">(in class)</span></td><td class="dl">10 Dec 2026, 12:00<small>passed 3 Dec, 11:05</small></td></tr>
+        <tr><td><span class="stt fail">✗ Not passed</span></td><td class="stars"><span class="f">★★</span><span class="e">★★★</span></td><td>3 · Point in Circle</td><td class="dl">10 Dec 2026, 23:59<small>3 of 8 cases wrong</small></td></tr>
+        <tr><td><span class="stt err">⚠ Error</span></td><td class="stars"><span class="f">★★</span><span class="half">★</span><span class="e">★★</span></td><td>4 · Heron's Formula</td><td class="dl">10 Dec 2026, 23:59<small>crashed: ZeroDivisionError</small></td></tr>
+        <tr><td><span class="stt late">⏰ Late</span></td><td class="stars"><span class="f">★★★</span><span class="e">★★</span></td><td>5 · Which Century?</td><td class="dl over">10 Dec 2026, 23:59<small>passed 11 Dec, 08:12 (late)</small></td></tr>
+        <tr><td><span class="stt none">– Not started</span></td><td class="stars"><span class="f">★★★</span><span class="half">★</span><span class="e">★</span></td><td>6 · Progressive Tax</td><td class="dl over">10 Dec 2026, 23:59<small>deadline passed</small></td></tr>
+        <tr class="wkrow"><td colspan="4">Week 2 · Lab 02 · Loops</td></tr>
+        <tr><td><span class="stt sub">● Submitted</span></td><td class="stars"><span class="f">★</span><span class="half">★</span><span class="e">★★★</span></td><td>1 · Harshad Number <span style="color:var(--mute)">(in class)</span></td><td class="dl">17 Dec 2026, 12:00<small>not run since last change</small></td></tr>
+        <tr><td><span class="stt none">– Not started</span></td><td class="stars"><span class="f">★★</span><span class="e">★★★</span></td><td>2 · FizzBuzz <span style="color:var(--mute)">(in class)</span></td><td class="dl">17 Dec 2026, 12:00</td></tr>
+        <tr class="wkrow"><td colspan="4" style="color:var(--lock)">🔒 Week 3 · Lab 03 — opens after Week 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="notes"><ol>
+  <li><span class="badge">1</span><b>สถานะ 6 แบบ</b> (เรียงจากที่ผมเข้าใจ ดูคำถาม D):
+    <b>Passed</b> = เทสผ่านหมด ก่อน deadline ·
+    <b>Not passed</b> = รันแล้วมีเคสผิด ·
+    <b>Error</b> = โค้ดโหลดไม่ได้ / crash / TIMEOUT (แยกจาก Not passed เพราะต้องแก้คนละแบบ) ·
+    <b>Submitted</b> = แก้โค้ดแล้วแต่ยังไม่ได้รันเทสใหม่ (ผลเก่าใช้ไม่ได้) ·
+    <b>Late</b> = ผ่าน แต่ผ่านครั้งแรกหลัง deadline ·
+    <b>Not started</b> = ยังไม่เคยรัน (ถ้าเลย deadline แล้ว วันที่เป็นสีแดง)</li>
+  <li><span class="badge">2</span>ดาว 0–5 มีครึ่งดาว · <b>TA เป็นคนกำหนด</b> เขียนไว้ใน `labNN.md` ข้างหัวข้อแต่ละข้อ แล้ว build ดึงมา</li>
+  <li><span class="badge">3</span>deadline ต่อข้อ · ข้อในคาบกับการบ้านคนละวันได้ · บรรทัดเล็กใต้วันที่บอกเหตุผลของสถานะ (ผ่านเมื่อไหร่ ผิดกี่เคส crash เพราะอะไร)</li>
+</ol></div>
+
+<!-- ======================= MOBILE ======================= -->
+<h2>มือถือ 375px · Roadmap กับ Results</h2>
+<p class="cap">Roadmap: แถว week กลายเป็นรายการลงมา · Results: ตารางกลายเป็นการ์ดทีละข้อ (ตาราง 4 คอลัมน์ไม่พอในจอแคบ) ไม่มีเลื่อนแนวนอน</p>
+<div class="pair">
+  <div class="frame m">
+    <div class="bar"><span class="brand">Roadmap</span><span class="sp pill mono">68010001</span></div>
+    <div class="rm">
+      <span class="btn next" style="width:100%;margin:0 0 8px">Continue: Lesson 5 →</span>
+      <div style="font-size:12px;color:var(--mute)">5 of 13 steps done</div><div class="prog"><i style="width:38%"></i></div>
+      <div class="week"><div class="wk"><b>Week 1 · if / else ✓</b></div></div>
+      <div class="week"><div class="wk"><b>Week 2 · Loops</b></div>
+        <div class="steps">
+          <div class="step now"><div class="k">Lessons</div><div class="nm">Flowchart 5–6</div></div>
+          <div class="step"><div class="k">Lab 02 · Flowchart</div><div class="nm">Problems 1–2</div></div>
+          <div class="step"><div class="k">Lab 02 · Python</div><div class="nm">6 problems</div></div>
+        </div></div>
+      <div class="week"><div class="wk"><b style="color:var(--lock)">🔒 Week 3 · Big-O</b></div></div>
+      <div class="week"><div class="wk"><b style="color:var(--lock)">🔒 Week 4 · OOP</b></div></div>
+    </div>
+  </div>
+  <div class="frame m">
+    <div class="bar"><span class="brand">Results</span><span class="sp pill mono">68010001</span></div>
+    <div style="padding:14px">
+      <div style="font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.05em;margin:0 0 6px">WEEK 1 · LAB 01</div>
+      <div class="mcard"><div class="r1"><span class="stt pass">✓ Passed</span><span style="font-weight:600">1 · Letter Grade</span></div><div class="r2"><span class="stars"><span class="f">★</span><span class="e">★★★★</span></span><span>Due 10 Dec, 12:00</span></div></div>
+      <div class="mcard"><div class="r1"><span class="stt fail">✗ Not passed</span><span style="font-weight:600">3 · Point in Circle</span></div><div class="r2"><span class="stars"><span class="f">★★</span><span class="e">★★★</span></span><span>Due 10 Dec, 23:59</span></div></div>
+      <div class="mcard"><div class="r1"><span class="stt err">⚠ Error</span><span style="font-weight:600">4 · Heron's Formula</span></div><div class="r2"><span class="stars"><span class="f">★★</span><span class="half">★</span><span class="e">★★</span></span><span>Due 10 Dec, 23:59</span></div></div>
+      <div class="mcard"><div class="r1"><span class="stt late">⏰ Late</span><span style="font-weight:600">5 · Which Century?</span></div><div class="r2"><span class="stars"><span class="f">★★★</span><span class="e">★★</span></span><span style="color:var(--bad)">Due 10 Dec, 23:59</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= QUESTIONS ======================= -->
+<h2>คำถามที่ต้องให้นายตัดสินก่อนทำจริง</h2>
+<div class="ask"><b>A · ตัดสินแล้ว (2026-12-03):</b> ผังต้อง <b>รันแล้วได้คำตอบถูก</b> กับค่าเทสของโจทย์ (ไม่สนว่าผังหน้าตาเหมือนเฉลยไหม) แล้วค่อย Save PNG · <span style="color:var(--mute)">ตัวเลือกเดิม:</span> <b>Lab Flowchart "เสร็จ" เมื่อไหร่:</b> (1) แค่ Save PNG ทั้ง 2 ข้อ (ทำง่าย แต่ผังผิดก็ผ่าน) · (2) <b>ผังต้องตอบถูกกับค่าตัวอย่างของโจทย์</b> แล้วค่อย Save PNG (แนะนำ: ใช้ตัวรันผังที่มีอยู่แล้ว เทียบกับค่าใน `test_labNN.py` ได้เลย แต่ต้องเพิ่มงานในเว็บ Flowchart)</div>
+<div class="ask"><b>B · ตัดสินแล้ว (2026-12-03): ใน week เดียวกันไม่ล็อกเลย</b> Lab Python เปิดได้ทันทีแม้ flowchart ยังไม่เสร็จ · ปุ่ม Next ใน week เขียวเสมอ (ภาพหน้า 4 ที่ปุ่มเป็นสีเทา + 🔒 ให้ถือว่าเปลี่ยนเป็นเขียว และข้อความข้างปุ่มบอกแค่ว่ายังเหลือ flowchart กี่ข้อ) · ล็อกจริงมีที่เดียวคือข้าม week · <span style="color:var(--mute)">คำถามเดิม:</span> <b>ใน week เดียวกันล็อกไหม:</b> นายบอกว่า "ข้ามไปมาได้เฉพาะ week เดียวกัน" แต่ก็บอก "ปลดล็อก flowchart แล้วพาไป python" · ผมเข้าใจว่า (1) <b>ใน week เดินไปมาได้ แต่ปุ่ม Next ไป Python เขียวเมื่อ flowchart เสร็จ</b> (ภาพด้านบนทำแบบนี้) หรือ (2) Python ล็อกจริง เปิดไม่ได้จนกว่า flowchart เสร็จ</div>
+<div class="ask"><b>C · ปลด week ถัดไปเมื่อไหร่: ตัดสินแล้ว (2026-12-03, แก้รอบสอง)</b> <b>TA ปลดเองทั้งเว็บ</b>: ไฟล์ตั้งค่ามีค่าเดียว เช่น <span class="mono">open_weeks: 3</span> · ก่อนคาบ week ไหน TA แก้เลขแล้ว push ขึ้น GitHub ของอาจารย์ week นั้นเปิดให้ทุกคนพร้อมกัน · <b>ไม่ผูกกับผลของน้อง</b> (ผ่านข้อ 1–2 หรือไม่ ใช้แค่โชว์ใน Results ให้ TA เดินตรวจ) · <b>ไม่มีปุ่ม TA unlock</b> · เหตุผล: เครื่องในห้อง lab เป็นเครื่องสาธารณะ ความก้าวหน้าในเบราว์เซอร์ติดเครื่อง ไม่ติดตัวน้อง และอาจโดนล้าง · ข้อความบน week ที่ล็อกเปลี่ยนจาก "Finish Week 2 first" เป็น "Opens before the Week 3 class"</div>
+<div class="ask"><b>D · ตัดสินแล้ว (2026-12-03):</b> สถานะนี้แปลว่า <b>"ทำแล้ว"</b> = น้องทำเสร็จ (รันเทสแล้ว) ในเครื่อง · ผล final คือตอน TA เดินมาตรวจ · ป้ายในหน้า Results เปลี่ยนจาก "Submitted" เป็นคำที่ไม่ทำให้น้องเข้าใจว่าส่งให้อาจารย์แล้ว เช่น "Done" · <span style="color:var(--mute)">คำถามเดิม:</span> <b>"ส่งแล้ว" หมายถึงอะไร:</b> เว็บไม่มีเซิร์ฟเวอร์ จึงไม่รู้ว่าน้องส่งงานจริงให้อาจารย์หรือยัง · ผมตีความเป็น "รันเทสแล้วแต่แก้โค้ดต่อหลังจากนั้น" ถ้านายหมายถึงส่งจริง ต้องมีที่เก็บงาน (เช่น Google Form / Classroom) ซึ่งอยู่นอกเว็บ</div>
+<div class="ask"><b>E · ตัดสินแล้ว (2026-12-03): ใช้ตามที่เสนอ</b> · <b>deadline กับดาวมาจากไหน:</b> ผมเสนอให้ TA เขียนไว้ใน `labNN.md` ข้างหัวข้อข้อ เช่น <span class="mono">## Problem 3 — Point in Circle *(homework)* · ★2 · due 2026-12-10 23:59</span> แล้ว build ดึงไป · เวลาใช้เวลาเครื่องน้อง (ปรับนาฬิกาเครื่องโกงได้)</div>
+<div class="ask"><b>F · ตัดสินแล้ว (2026-12-03):</b> ไม่ใช้ Supabase · การล็อกไม่ใช้ความก้าวหน้าแล้ว (ดู C) · ผลข้อ / โค้ด / ผังเก็บในเบราว์เซอร์ <b>แยกตามรหัสนักศึกษา</b> หายได้ ไม่เป็นไร เพราะผล final คือตอน TA ตรวจ · หน้ากรอกรหัส<b>ถามรหัสทุกครั้งที่เปิดเว็บใหม่</b> + ปุ่ม "Not you?" (เครื่องสาธารณะ คนต่อไปจะได้ไม่เห็นงานคนก่อน) · Export/Import ไม่ทำในรอบแรก · <span style="color:var(--mute)">คำถามเดิม:</span> <b>ความก้าวหน้าเก็บในเบราว์เซอร์:</b> ล้างเบราว์เซอร์ / เปลี่ยนเครื่อง = เริ่มใหม่ ล็อกหมด · และคนที่เปิด DevTools เป็นก็ปลดล็อกเองได้ · พอรับได้ไหม หรือต้องมีปุ่ม Export / Import progress ไว้ย้ายเครื่อง</div>
+<div class="ask"><b>G · ตัดสินแล้ว (2026-12-03):</b> รวมหรือแยกก็ได้ นายไม่ติด · ผมเลือก <b>เว็บเดียว หลายไฟล์ HTML</b> บน GitHub Pages เดียวกัน: <span class="mono">index.html</span> = กรอกรหัส + Roadmap + Results · บทเรียน/Sandbox ใช้ <span class="mono">flowchart-web/</span> เดิม · Python ใช้ <span class="mono">lab-web/</span> · ทุกหน้าใช้ความก้าวหน้าชุดเดียวกันในเบราว์เซอร์ · ส่วน Flowchart ยังใช้ออฟไลน์ได้ ส่วน Python ต้องใช้เน็ต · <span style="color:var(--mute)">คำถามเดิม:</span> <b>รวมเป็นเว็บเดียว:</b> เส้นทางนี้ทำให้บทเรียน Flowchart + Sandbox + Python Lab เป็นเว็บเดียวกัน · ขัดกับกฎใน `CLAUDE.md` 2 ข้อ: "Flowchart Lab ใช้ออฟไลน์ได้" (Python ต้องใช้เน็ต) และ "ไม่มีโจทย์ lab ในเว็บ Flowchart" · ถ้าเห็นด้วย ผมจะแก้กฎให้ตรง</div>
+
+</body>
+</html>

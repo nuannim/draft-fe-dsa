@@ -48,6 +48,25 @@ button{font:inherit;color:inherit}
 .nav .prog.done{color:var(--ok);font-weight:600}
 .nav-sep{height:1px;background:var(--line);margin:12px 4px}
 .side-foot{margin-top:22px;font-size:12.5px;color:var(--muted)}
+.xlink{display:inline-block;margin:-12px 0 6px;font-size:14px;font-weight:600;text-decoration:none}
+.xlink:hover{text-decoration:underline}
+.side .site-who{margin:0 0 18px}
+.nav-wk{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:14px 10px 4px}
+.nav-wk:first-child{padding-top:0}
+.labtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.labtabs a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}
+.labtabs a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.labtabs .ok{color:var(--ok);font-weight:700}.labtabs a.on .ok{color:inherit}
+.lab-problem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:0 0 14px}
+.lab-problem > summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
+.lab-problem h3{font-size:16px;margin:16px 0 4px}
+.lab-problem details{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.lab-problem summary{cursor:pointer}
+.lab-problem .tw{overflow-x:auto}
+.checklist{list-style:none;margin:0 0 12px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.checklist li{padding:3px 0}
+.checklist .y{color:var(--ok);font-weight:600}
+.checklist .n{color:var(--muted)}
 
 main{padding:40px 32px 96px;min-width:0}
 main > header,.lesson-body > .prose,.pager,.sb-page > header,.sb-page > .prose{max-width:640px;margin-left:auto;margin-right:auto}
@@ -217,10 +236,11 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
   .app{grid-template-columns:1fr}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
   .brand-sub{margin-bottom:10px}
+  .xlink{margin:-4px 0 10px}
   .nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
   .nav a{white-space:nowrap;padding:6px 10px}
   .nav .prog{display:none}
-  .nav-sep,.side-foot{display:none}
+  .nav-sep,.side-foot,.nav-wk{display:none}
   main{padding:22px 16px 70px}
   .wb{--chart-h:360px}
   .wb-wide .wb-side{grid-template-columns:1fr}
@@ -241,8 +261,10 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
   <aside class="side">
     <p class="brand">Flowchart Lab</p>
     <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p>
+    <a class="xlink" href="../index.html">← Roadmap</a>
+    <div id="who"></div>
     <ul class="nav" id="nav"></ul>
-    <p class="side-foot">Your work is saved in this browser only. Use <b>Save .json</b> in the Sandbox to keep a copy.</p>
+    <p class="side-foot">Your work is saved in this browser only, for your student ID. Use <b>Save .json</b> to keep a copy.</p>
   </aside>
   <main id="main"></main>
 </div>
@@ -272,6 +294,10 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
   <button type="button" data-type="return"><span class="shape sh-ret"></span>Return<small>return …</small></button>
 </div>
 
+<script>window.SITE_ROOT = '../';</script>
+<script src="../site-config.js"></script>
+<script src="../lab-data.js"></script>
+<script src="../site.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -285,9 +311,11 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clone = o => JSON.parse(JSON.stringify(o));
+const SITE_OK = Site.requireSid();
+const FC_PREFIX = 'fclab:' + Site.sid() + ':';
 const store = {
-  get(k) { try { const v = localStorage.getItem('fclab:' + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem('fclab:' + k, JSON.stringify(v)); } catch (e) { /* storage blocked: work still runs */ } },
+  get(k) { try { const v = localStorage.getItem(FC_PREFIX + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(FC_PREFIX + k, JSON.stringify(v)); } catch (e) { /* storage blocked: work still runs */ } },
 };
 
 // ---------- Python-like values ----------
@@ -1280,6 +1308,7 @@ class Workbench {
     const sum = this.q('.tsum'); sum.textContent = all ? `All ${tests.length} tests pass. Well done!` : `${pass} of ${tests.length} tests pass`;
     sum.style.color = all ? 'var(--ok)' : 'var(--bad)';
     if (all && this.cfg.onPass) this.cfg.onPass();
+    if (this.cfg.onCheck) this.cfg.onCheck(all, pass, tests.length);
   }
   pngHeader(extra) { return [extra, `${this.prog.name}(${this.prog.params.join(', ')})`].filter(Boolean).join('   ·   '); }
   async exportPNG(filename, header) {
@@ -1455,7 +1484,10 @@ answer = total_price(<span class="py-n">100</span>, <span class="py-n">3</span>)
 
 // ---------- progress ----------
 function solvedSet() { return store.get('solved') || {}; }
-function markSolved(key) { const s = solvedSet(); if (!s[key]) { s[key] = true; store.set('solved', s); renderNav(); } }
+function markSolved(key) { const s = solvedSet(); if (!s[key]) { s[key] = true; store.set('solved', s); const L = LESSONS.find(x => key.startsWith(x.id + ':')); if (L) saveLessonProgress(L); renderNav(); } }
+function saveLessonProgress(L) { const p = lessonProgress(L); Site.set('lesson', L.id, { done: p.done, total: p.total, seen: true }); }
+const lessonStep = L => Site.STEPS.find(s => s.kind === 'lesson' && s.id === L.id);
+window.SITE_LESSON_TITLES = {};
 function lessonProgress(L) {
   const keys = L.blocks.filter(b => b.key).map(b => L.id + ':' + b.key); const s = solvedSet();
   return { done: keys.filter(k => s[k]).length, total: keys.length };
@@ -1464,17 +1496,35 @@ function lessonProgress(L) {
 // ---------- pages ----------
 function renderNav() {
   const cur = location.hash.slice(1) || 'lesson-1';
-  const items = LESSONS.map((L, i) => {
-    const p = lessonProgress(L);
+  const lessonItem = (L) => {
+    const i = LESSONS.indexOf(L), p = lessonProgress(L);
     return `<li><a href="#${L.id}" class="${cur === L.id ? 'on' : ''}"><span class="num">${i + 1}</span><span>${esc(L.title)}</span><span class="prog${p.done === p.total && p.total ? ' done' : ''}">${p.done === p.total && p.total ? '✓' : `${p.done}/${p.total}`}</span></a></li>`;
-  }).join('');
-  $('#nav').innerHTML = items + `<li class="nav-sep" aria-hidden="true"></li><li><a href="#sandbox" class="${cur === 'sandbox' ? 'on' : ''}"><span class="num">✎</span><span>Sandbox</span></a></li>`;
+  };
+  let html = '';
+  for (const w of Site.CFG.weeks) {
+    if (!Site.isOpen(w.n)) continue;
+    html += `<li class="nav-wk">Week ${w.n} · ${esc(w.title)}</li>`;
+    for (const st of w.steps) {
+      if (st.kind === 'lessons') st.lessons.forEach(id => { const L = LESSONS.find(x => x.id === id); if (L) html += lessonItem(L); });
+      else if (!Site.LABS[st.lab]) html += `<li><a aria-disabled="true" style="opacity:.55"><span class="num">${st.kind === 'flow' ? '✎' : '&lt;/&gt;'}</span><span>${Site.labNo(st.lab)} · ${st.kind === 'flow' ? 'Flowchart' : 'Python'} (soon)</span></a></li>`;
+      else if (st.kind === 'flow') {
+        const n = Site.flowCount(st), t = Site.flowProblems(st).length;
+        html += `<li><a href="#lab/${st.lab}" class="${cur.startsWith('lab/' + st.lab) ? 'on' : ''}"><span class="num">✎</span><span>${Site.labNo(st.lab)} · Flowchart</span><span class="prog${n === t ? ' done' : ''}">${n === t ? '✓' : `${n}/${t}`}</span></a></li>`;
+      } else html += `<li><a href="${Site.url(st)}"><span class="num">&lt;/&gt;</span><span>${Site.labNo(st.lab)} · Python</span></a></li>`;
+    }
+  }
+  $('#nav').innerHTML = html + `<li class="nav-sep" aria-hidden="true"></li><li><a href="#sandbox" class="${cur === 'sandbox' ? 'on' : ''}"><span class="num">✎</span><span>Free Sandbox</span></a></li>`;
 }
 function card(tag, tagClass, inner) { const d = document.createElement('section'); d.className = 'card'; d.innerHTML = `<span class="tag ${tagClass}">${tag}</span>${inner}`; return d; }
 function renderLesson(main, L, idx) {
-  main.innerHTML = `<header><p class="kicker">Lesson ${idx + 1} of ${LESSONS.length}</p><h1>${esc(L.title)}</h1><p class="lede">${L.lede}</p></header><div class="lesson-body"></div>
-    <nav class="pager">${idx > 0 ? `<a href="#${LESSONS[idx - 1].id}">← ${esc(LESSONS[idx - 1].title)}</a>` : '<span></span>'}
-    ${idx < LESSONS.length - 1 ? `<a href="#${LESSONS[idx + 1].id}">${esc(LESSONS[idx + 1].title)} →</a>` : '<a href="#sandbox">Sandbox →</a>'}</nav>`;
+  const step = lessonStep(L) || { kind: 'lesson', id: L.id, week: 1 };
+  if (!Site.isOpen(step.week)) { main.innerHTML = Site.lockedPage(step); return; }
+  saveLessonProgress(L);
+  const prog = lessonProgress(L);
+  const prev = idx > 0 ? `<a class="prev" href="#${LESSONS[idx - 1].id}">← ${esc(LESSONS[idx - 1].title)}</a>` : '';
+  const left = prog.total - prog.done;
+  main.innerHTML = `<header><p class="kicker">Week ${step.week} · Lesson ${idx + 1} of ${LESSONS.length}</p><h1>${esc(L.title)}</h1><p class="lede">${L.lede}</p></header><div class="lesson-body"></div>
+    <div style="max-width:640px;margin:0 auto">${Site.nextBar(step, { prev, why: left > 0 ? `${left} practice ${left === 1 ? 'question' : 'questions'} left in this lesson.` : 'You finished this lesson.' })}</div>`;
   const body = main.querySelector('.lesson-body');
   const solved = solvedSet();
   for (const b of L.blocks) {
@@ -1533,10 +1583,9 @@ function renderSandbox(main) {
       <li>Click the blue <b>def … :</b> block to set the function name and parameters, the same as in the lab.</li>
       <li>Click a <b>+</b> on an arrow to add a block. Click a block to change or delete it.</li>
       <li>Type values next to <b>Call</b> and press <b>Run</b> or <b>Step</b>. Try every example from the lab sheet.</li>
-      <li>Type your student ID, then press <b>Export PNG</b> to save a picture for your TA.</li>
+      <li>Press <b>Export PNG</b> to save a picture with your student ID on it.</li>
     </ol></div>
     <div class="sb-tools">
-      <label>Student ID <input type="text" id="sid" autocomplete="off" spellcheck="false" placeholder="e.g. 68010001"></label>
       <button type="button" class="btn primary" id="png">Export PNG</button>
       <button type="button" class="btn" id="savej">Save .json</button>
       <label class="btn">Open .json<input type="file" id="openj" accept=".json,application/json" hidden></label>
@@ -1550,12 +1599,9 @@ function renderSandbox(main) {
     onChange: p => { store.set('sandbox', stripIds(p)); store.set('sandbox-args', p.params.map(x => wb.argText[x] ?? '')); },
   });
   window.__sandbox = wb;
-  const sid = $('#sid'); sid.value = store.get('sid') || '';
-  sid.addEventListener('input', () => store.set('sid', sid.value.trim()));
   const msg = t => { $('#sbmsg').textContent = t; };
   $('#png').addEventListener('click', async () => {
-    const id = sid.value.trim();
-    if (!id) { msg('Type your student ID first. It is printed on the picture.'); sid.focus(); return; }
+    const id = Site.sid();
     try { await wb.exportPNG(`${wb.prog.name}_${id.replace(/[^\w-]/g, '')}.png`, wb.pngHeader('Student ID: ' + id)); msg('Picture saved to your Downloads folder.'); }
     catch (e) { msg('Could not export the picture: ' + e.message); }
   });
@@ -1579,22 +1625,113 @@ function renderSandbox(main) {
     armed = false; $('#newp').textContent = 'New'; wb.setProgram(DEFAULT_SANDBOX); msg('Started a new flowchart. Use Undo if you did not mean it.');
   });
 }
+// ---------- Lab Flowchart: draw lab problems, checked with the lab's test cases ----------
+function renderLabFlow(main, labId, num) {
+  const step = Site.STEPS.find(s => s.kind === 'flow' && s.lab === labId);
+  const lab = Site.LABS[labId];
+  if (!step || !lab) { main.innerHTML = '<div class="site-lock"><h1>Not found</h1><p><a href="../index.html">Back to the roadmap</a></p></div>'; return; }
+  if (!Site.isOpen(step.week)) { main.innerHTML = Site.lockedPage(step); return; }
+  const nums = Site.flowProblems(step);
+  if (!nums.includes(num)) num = nums[0];
+  const p = lab.problems.find(x => x.num === num);
+  const flow = () => Site.get('flow', labId) || {};
+  const mark = (patch) => { const f = flow(); f[num] = Object.assign({ pass: false, png: false }, f[num], patch); Site.set('flow', labId, f); };
+  const st = () => flow()[num] || {};
+  const isDone = n => { const f = flow()[n] || {}; return !!(f.pass && f.png); };
+  const sig = `${p.fn}(${p.params.join(', ')})`;
+  const start = fn(p.fn, p.params, []);
+  const saved = Site.get('fcode', labId + ':' + num);
+  const tests = p.cases.map(c => ({ args: c.args, expect: c.expect }));
+  const tabs = () => nums.map(n => `<a href="#lab/${labId}/p${n}" class="${n === num ? 'on' : ''}">${isDone(n) ? '<span class="ok">✓</span>' : ''}${n} · ${esc(lab.problems.find(x => x.num === n).fn)}</a>`).join('');
+  main.innerHTML = `<div class="sb-page"><header><p class="kicker">Week ${step.week} · ${Site.labNo(labId)} · Flowchart</p>
+      <h1>Problem ${num}: ${esc(p.title)}</h1>
+      <p class="lede">Draw the flowchart for <code>${esc(sig)}</code>, then press <b>Check my flowchart</b> under the chart. It runs your flowchart with the test values. Your flowchart does not need to look like anyone else's. It only needs the right answers.</p></header>
+    <nav class="labtabs" aria-label="Problems">${tabs()}</nav>
+    <details class="lab-problem"${Site.get('flow', labId) && (Site.get('flow', labId)[num]) ? '' : ' open'}><summary>Read problem ${num} — ${esc(p.title)} (from the lab sheet)</summary>${p.html}</details>
+    <ul class="checklist" id="chk"></ul>
+    <div class="sb-tools">
+      <button type="button" class="btn primary" id="png">Save PNG</button>
+      <button type="button" class="btn" id="savej">Save .json</button>
+      <label class="btn">Open .json<input type="file" id="openj" accept=".json,application/json" hidden></label>
+      <span class="grow"></span>
+      <button type="button" class="btn warn" id="newp">Start over</button>
+    </div>
+    <p class="muted" id="sbmsg" aria-live="polite"></p>
+    <div id="sbwb"></div>
+    <div id="labnext"></div></div>`;
+  const msg = t => { $('#sbmsg').textContent = t; };
+  let wb = null;
+  const sigOk = () => !!wb && wb.prog.name === p.fn && wb.prog.params.join(',') === p.params.join(',');
+  function paint() {
+    const s = st(), ok = sigOk();
+    const li = (y, t) => `<li class="${y ? 'y' : 'n'}">${y ? '✓' : '○'} ${t}</li>`;
+    $('#chk').innerHTML = `<li><b>To finish problem ${num}:</b></li>`
+      + li(ok, ok ? `Name and parameters: <code>${esc(sig)}</code>` : `Click the blue <b>def</b> block. Set the name and parameters to <code>${esc(sig)}</code>`)
+      + li(!!s.pass, s.pass ? `Right answer for all ${tests.length} tests` : `Press <b>Check my flowchart</b> under the chart. All ${tests.length} tests must pass`)
+      + li(!!s.png, s.png ? `Picture saved: <code>p${num}_${Site.sid()}.png</code>` : `Press <b>Save PNG</b> after the tests pass. Submit <code>p${num}_${Site.sid()}.png</code>`);
+    const done = nums.filter(isDone).length;
+    $('#labnext').innerHTML = Site.nextBar(step, { why: done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.` });
+    $('.labtabs').innerHTML = tabs();
+    renderNav();
+  }
+  wb = new Workbench($('#sbwb'), {
+    program: validProgram(saved) ? saved : start, args: [], editable: true, editSig: true, python: 'hide', layout: 'wide', tests,
+    onChange: prog => { Site.set('fcode', labId + ':' + num, stripIds(prog)); if (st().pass || st().png) mark({ pass: false, png: false }); paint(); },
+    onCheck: all => {
+      if (!sigOk()) { mark({ pass: false }); msg(`The tests call ${sig}. Change the name and parameters in the def block first.`); }
+      else { mark({ pass: all }); msg(all ? 'All tests pass. Now press Save PNG.' : ''); }
+      paint();
+    },
+  });
+  $('#png').addEventListener('click', async () => {
+    if (!st().pass) { msg('Make all tests pass first (Check my flowchart). Then save the picture.'); return; }
+    try { await wb.exportPNG(`p${num}_${Site.sid()}.png`, wb.pngHeader(`${Site.labNo(labId)} · Problem ${num} · Student ID: ${Site.sid()}`)); mark({ png: true }); msg('Picture saved to your Downloads folder.'); paint(); }
+    catch (e) { msg('Could not save the picture: ' + e.message); }
+  });
+  $('#savej').addEventListener('click', () => {
+    const data = Object.assign({ format: 'flowchart-lab/1' }, stripIds(wb.prog));
+    download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `p${num}_${Site.sid()}.json`); msg('Saved the .json file.');
+  });
+  $('#openj').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try { const q = JSON.parse(rd.result); delete q.format; if (!validProgram(q)) throw new Error('this is not a Flowchart Lab file'); wb.setProgram(q); msg('Opened ' + f.name); }
+      catch (err) { msg('Could not open the file: ' + err.message); }
+      e.target.value = '';
+    };
+    rd.readAsText(f);
+  });
+  let armed = false;
+  $('#newp').addEventListener('click', () => {
+    if (!armed) { armed = true; $('#newp').textContent = 'Click again to clear'; setTimeout(() => { armed = false; $('#newp').textContent = 'Start over'; }, 3000); return; }
+    armed = false; $('#newp').textContent = 'Start over'; wb.setProgram(start); msg('Started again. Use Undo if you did not mean it.');
+  });
+  window.__sandbox = wb;
+  paint();
+}
 function route() {
   const h = location.hash.slice(1);
   const main = $('#main');
   const idx = LESSONS.findIndex(L => L.id === h);
-  if (h === 'sandbox') renderSandbox(main);
+  const lm = /^lab\/(lab\d\d)(?:\/p(\d+))?$/.exec(h);
+  if (lm) renderLabFlow(main, lm[1], lm[2] ? +lm[2] : 0);
+  else if (h === 'sandbox') renderSandbox(main);
   else if (idx >= 0) renderLesson(main, LESSONS[idx], idx);
   else { renderLesson(main, LESSONS[0], 0); }
   renderNav(); window.scrollTo(0, 0); store.set('last', h || 'lesson-1');
-  document.title = (h === 'sandbox' ? 'Sandbox' : (LESSONS[Math.max(0, idx)] || LESSONS[0]).title) + ' · Flowchart Lab';
+  document.title = (lm ? Site.labNo(lm[1]) + ' Flowchart' : h === 'sandbox' ? 'Sandbox' : (LESSONS[Math.max(0, idx)] || LESSONS[0]).title) + ' · Flowchart Lab';
 }
 
-Editor.init(); AddMenu.init();
-window.addEventListener('hashchange', route);
-if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', route);
-if (!location.hash) { const last = store.get('last'); if (last && last !== 'lesson-1') location.hash = last; }
-route();
+LESSONS.forEach(L => { window.SITE_LESSON_TITLES[L.id] = L.title; });
+if (SITE_OK) {
+  Editor.init(); AddMenu.init();
+  $('#who').innerHTML = Site.whoHtml();
+  window.addEventListener('hashchange', route);
+  if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', route);
+  if (!location.hash) { const last = store.get('last'); if (last && last !== 'lesson-1') location.hash = last; }
+  route();
+}
 // test hooks
 window.FC = { parseExpr, evaluate, evalLiteral, repr, runProgram, runToEnd, toPython, validProgram, withIds, LESSONS, Workbench, PyError };
 </script>

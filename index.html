@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Python Warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --sans:"IBM Plex Sans Thai Looped","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e3e6eb; --soft:#eef0f4;
+  --accent:#4338ca; --accent-ink:#ffffff; --ok:#1f8a4c; --ok-soft:#e5f5eb; --bad:#c3313d; --bad-soft:#fbe7e8;
+  --warn:#8a5a00; --warn-soft:#fff4d6; --star:#c48a00; --star-off:#d5d8de;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#9aa3b2; --line:#2a2f38; --soft:#20242c;
+    --accent:#818cf8; --accent-ink:#0f1115; --ok:#5ccb8b; --ok-soft:#183324; --bad:#ff7b84; --bad-soft:#3a1e22;
+    --warn:#f0c454; --warn-soft:#3a3218; --star:#f0c454; --star-off:#3a404b;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,.step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:12px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:18px;margin:0;text-decoration:none;color:var(--ink)}
+.crumb{font-size:14px;color:var(--muted)}
+.top .sp{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:30px 24px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 4px;letter-spacing:-.015em}
+.sub{color:var(--muted);margin:0}
+
+/* ---------- ID gate ---------- */
+.gate{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:24px 16px}
+.gate .card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.gate h1{font-size:26px;margin:0 0 8px}
+.gate p{margin:0 0 16px;color:var(--muted)}
+.gate label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.gate input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:18px var(--mono);letter-spacing:.05em}
+.gate .err{color:var(--bad);font-size:14px;min-height:22px;margin:6px 0 10px}
+.gate .site-go{width:100%;justify-content:center;margin:0}
+
+/* ---------- roadmap ---------- */
+.rm-head{display:flex;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin:0 0 10px}
+.rm-head > div{flex:1 1 300px}
+.prog{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:8px 0 0;max-width:420px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.week{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.week:first-of-type{border-top:0}
+.wk{font-size:13px;color:var(--muted);padding-top:6px}
+.wk b{display:block;font-size:17px;color:var(--ink)}
+.week.locked .wk b{color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.arrow{align-self:center;color:var(--muted)}
+.step{display:block;width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+a.step:hover{border-color:var(--accent)}
+.step .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.step .nm{font-weight:700;margin:2px 0 6px;line-height:1.3}
+.step .st{font-size:13px;color:var(--muted)}
+.step.done{background:var(--ok-soft);border-color:var(--ok)}
+.step.done .st{color:var(--ok);font-weight:700}
+.step.now{border:2px solid var(--ink);padding:11px 13px}
+.step.lock{background:transparent;border-style:dashed;color:var(--muted)}
+.step.lock .nm{color:var(--muted)}
+
+/* ---------- results ---------- */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.stt{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:99px;padding:3px 11px;border:1px solid;white-space:nowrap}
+.stt.pass{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.stt.late{color:var(--warn);background:var(--warn-soft);border-color:var(--warn)}
+.stt.fail{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+.stt.error{color:var(--bad);background:var(--panel);border-color:var(--bad);border-style:dashed}
+.stt.none{color:var(--muted);background:var(--panel);border-color:var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{font-size:13px;color:var(--muted);text-align:left;font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.wkrow td{background:var(--soft);font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 14px}
+.tbl a{color:var(--ink);text-decoration:none;font-weight:600}
+.tbl a:hover{color:var(--accent);text-decoration:underline}
+.tag{color:var(--muted);font-weight:400}
+.stars{white-space:nowrap;font-size:17px;letter-spacing:1px}
+.stars .f{color:var(--star)} .stars .e{color:var(--star-off)}
+.stars .h{position:relative;display:inline-block;color:var(--star-off)}
+.stars .h::before{content:"★";position:absolute;left:0;top:0;width:50%;overflow:hidden;color:var(--star)}
+.dl{white-space:nowrap}
+.dl small{display:block;color:var(--muted);font-size:12.5px;white-space:normal}
+.dl.over > span{color:var(--bad);font-weight:600}
+.empty{color:var(--muted)}
+
+@media (max-width:760px){
+  .top{padding:10px 16px}
+  main{padding:20px 16px 60px}
+  h1{font-size:25px}
+  .week{grid-template-columns:1fr;gap:8px}
+  .wk{padding:0}
+  .steps{flex-direction:column}
+  .step{width:100%}
+  .arrow{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl{border:0;background:none}
+  .tbl tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+  .tbl td{border:0;padding:0}
+  .tbl td.c-name{grid-column:2;grid-row:1}
+  .tbl td.c-st{grid-column:1;grid-row:1}
+  .tbl td.c-star{grid-column:1;grid-row:2}
+  .tbl td.c-due{grid-column:2;grid-row:2;text-align:right}
+  .tbl tr.wkrow{display:block;background:none;border:0;padding:12px 0 4px;margin:0}
+  .tbl tr.wkrow td{background:none;padding:0}
+  .dl{white-space:normal}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">DSA Python Warm-up</a>
+  <span class="crumb" id="crumb"></span>
+  <span class="sp" id="topright"></span>
+</header>
+<div id="app"></div>
+
+<script src="site-config.js"></script>
+<script src="lab-data.js"></script>
+<script src="site.js"></script>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+Site.injectCss();
+
+/* ---------- student ID ---------- */
+function renderGate() {
+  $("#crumb").textContent = "";
+  $("#topright").innerHTML = "";
+  $("#app").innerHTML = `<div class="gate"><form class="card" id="gateform" novalidate>
+      <h1>Welcome</h1>
+      <p>Type your student ID to start. This computer may be shared, so you type it each time you open the site.</p>
+      <label for="sidin">Student ID</label>
+      <input id="sidin" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="8" placeholder="e.g. 68010001">
+      <div class="err" id="err" role="alert"></div>
+      <button class="site-go" type="submit">Start →</button>
+    </form></div>`;
+  const inp = $("#sidin");
+  inp.focus();
+  $("#gateform").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = inp.value.trim();
+    if (!Site.validSid(v)) { $("#err").textContent = "Your student ID has 8 digits. Check it and try again."; inp.focus(); return; }
+    Site.setSid(v);
+    const next = new URLSearchParams(location.search).get("next");
+    if (next && /^(https?:|file:)/.test(next) && new URL(next).origin === location.origin) { location.href = next; return; }
+    history.replaceState(null, "", location.pathname);
+    route();
+  });
+}
+
+/* ---------- roadmap ---------- */
+function stepCard(st, weekOpen, isNow) {
+  const ready = st.kind === "lessons" || Site.exists(st);
+  let k, nm, status, done = false, href = Site.url(st);
+  if (st.kind === "lessons") {
+    const total = st.items.length;
+    const n = st.items.filter((s) => Site.lessonDone(s.id)).length;
+    const nums = st.items.map((s) => Site.lessonNum(s.id));
+    k = "Lessons"; nm = `Flowchart ${nums[0]}–${nums[nums.length - 1]}`;
+    done = n === total; status = done ? "✓ Done" : `${n} of ${total} lessons done`;
+    href = Site.url(st.items.find((s) => !Site.lessonDone(s.id)) || st.items[0]);
+  } else if (st.kind === "flow") {
+    k = Site.labNo(st.lab) + " · Flowchart";
+    const ps = Site.flowProblems(st);
+    nm = `Problems ${ps.join("–")}`;
+    if (ready) { const n = Site.flowCount(st); done = n === ps.length; status = done ? "✓ Done" : `${n} of ${ps.length} done`; }
+  } else {
+    k = Site.labNo(st.lab) + " · Python";
+    if (ready) {
+      const lab = Site.LABS[st.lab]; const all = lab.problems.map((p) => p.num); const ic = Site.inClass(st.lab);
+      nm = lab.title.replace(/^Lab \d+\s*[—–-]\s*/, "");
+      const a = Site.pyPassed(st.lab, ic), b = Site.pyPassed(st.lab, all);
+      done = ic.length > 0 && a === ic.length;
+      status = `${done ? "✓ " : ""}${a}/${ic.length} in class · ${b}/${all.length} total`;
+    } else nm = "6 problems";
+  }
+  if (!weekOpen) return `<div class="step lock"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">🔒 Opens before the class</div></div>`;
+  if (!ready) return `<div class="step lock"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">Not ready yet</div></div>`;
+  return `<a class="step${done ? " done" : ""}${isNow ? " now" : ""}" href="${href}"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">${status}</div></a>`;
+}
+function renderRoadmap() {
+  $("#crumb").innerHTML = "<b>Roadmap</b>";
+  $("#topright").innerHTML = `<a class="btn" href="#results">Results</a>${Site.whoHtml()}`;
+  const cur = Site.current();
+  // group lessons of a week into one card
+  const weeks = Site.CFG.weeks.map((w) => {
+    const cards = [];
+    w.steps.forEach((s) => {
+      if (s.kind === "lessons") cards.push({ kind: "lessons", week: w.n, items: s.lessons.map((id) => ({ kind: "lesson", id, week: w.n })) });
+      else cards.push({ kind: s.kind, lab: s.lab, problems: s.problems, week: w.n });
+    });
+    return { w, cards };
+  });
+  const open = Site.STEPS.filter((s) => Site.isOpen(s.week) && Site.exists(s));
+  const doneN = open.filter((s) => Site.stepDone(s)).length;
+  const isNowCard = (c) => cur && (c.kind === "lessons" ? c.items.some((s) => Site.same(s, cur)) : Site.same(c, cur));
+  const cont = cur
+    ? `<a class="site-go" href="${Site.url(cur)}">Continue: ${esc(Site.label(cur))} →</a>`
+    : `<a class="site-go" href="#results">All open steps done · See results →</a>`;
+  $("#app").innerHTML = `<main>
+    <div class="rm-head"><div><h1>Your roadmap</h1>
+      <p class="sub">${doneN} of ${open.length} open steps done · Weeks open: ${Math.min(Site.CFG.openWeeks, Site.CFG.weeks.length)} of ${Site.CFG.weeks.length}</p>
+      <div class="prog"><i style="width:${open.length ? Math.round((doneN / open.length) * 100) : 0}%"></i></div></div>${cont}</div>
+    ${weeks.map(({ w, cards }) => {
+      const op = Site.isOpen(w.n);
+      return `<section class="week${op ? "" : " locked"}"><div class="wk">Week ${w.n}<b>${op ? "" : "🔒 "}${esc(w.title)}</b></div>
+        <div class="steps">${cards.map((c) => stepCard(c, op, isNowCard(c))).join('<span class="arrow" aria-hidden="true">→</span>')}</div></section>`;
+    }).join("")}
+  </main>`;
+}
+
+/* ---------- results ---------- */
+function starsHtml(n) {
+  const full = Math.floor(n), half = n - full >= 0.5 ? 1 : 0, empty = 5 - full - half;
+  return `<span class="stars" title="${n} of 5" aria-label="Difficulty ${n} of 5"><span class="f">${"★".repeat(full)}</span>${half ? '<span class="h">★</span>' : ""}<span class="e">${"★".repeat(empty)}</span></span>`;
+}
+const fmt = (t) => {
+  const d = new Date(t), pad = (x) => String(x).padStart(2, "0");
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
+  return `${d.getDate()} ${mon} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const LABEL = { pass: "✓ Passed", late: "⏰ Late", fail: "✗ Not passed", error: "⚠ Error", none: "– Not started" };
+
+function renderResults() {
+  $("#crumb").innerHTML = '<a href="index.html">Roadmap</a> › <b>Results</b>';
+  $("#topright").innerHTML = `<a class="btn on" href="#results">Results</a>${Site.whoHtml()}`;
+  const count = { pass: 0, late: 0, fail: 0, error: 0, none: 0 };
+  const rows = [];
+  Site.CFG.weeks.forEach((w) => {
+    const labs = w.steps.filter((s) => s.kind === "python").map((s) => s.lab);
+    labs.forEach((labId) => {
+      const lab = Site.LABS[labId];
+      if (!Site.isOpen(w.n)) { rows.push(`<tr class="wkrow"><td colspan="4">🔒 Week ${w.n} · ${Site.labNo(labId)} · opens before the class</td></tr>`); return; }
+      if (!lab) { rows.push(`<tr class="wkrow"><td colspan="4">Week ${w.n} · ${Site.labNo(labId)} · not ready yet</td></tr>`); return; }
+      rows.push(`<tr class="wkrow"><td colspan="4">Week ${w.n} · ${esc(lab.title)}</td></tr>`);
+      const saved = Site.get("py", labId) || {};
+      const code = Site.get("pycode", labId);
+      lab.problems.forEach((p) => {
+        const s = Site.pyStatus(labId, p);
+        count[s.status]++;
+        let note = "";
+        if (s.status === "pass") note = "passed " + fmt(s.first);
+        else if (s.status === "late") note = `passed ${fmt(s.first)} (after the deadline)`;
+        else if (s.status === "fail" || s.status === "error") note = esc(s.r.detail || "");
+        else if (s.over) note = "deadline passed";
+        if (s.status !== "none" && saved.hash && typeof code === "string" && saved.hash !== hashOf(code)) note += (note ? " · " : "") + "code changed after the last run";
+        const due = Site.dueDate(p);
+        rows.push(`<tr>
+          <td class="c-st"><span class="stt ${s.status}">${LABEL[s.status]}</span></td>
+          <td class="c-star">${starsHtml(p.stars)}</td>
+          <td class="c-name"><a href="${Site.ROOT}lab-web/index.html#${labId}/p${p.num}">${p.num} · ${esc(p.title)}</a>${/class/i.test(p.when) ? ' <span class="tag">(in class)</span>' : ""}</td>
+          <td class="c-due dl${s.over && s.status !== "pass" && s.status !== "late" ? " over" : ""}"><span>${due ? "Due " + fmt(due) : "No deadline"}</span>${note ? `<small>${note}</small>` : ""}</td>
+        </tr>`);
+      });
+    });
+  });
+  const total = Object.values(count).reduce((a, b) => a + b, 0);
+  const done = total - count.none;
+  $("#app").innerHTML = `<main>
+    <h1>Your Python problems</h1>
+    <p class="sub">Done ${done} of ${total} · Passed ${count.pass + count.late}${count.late ? ` (${count.late} late)` : ""} · Not passed ${count.fail} · Error ${count.error}</p>
+    <p class="sub" style="font-size:14px;margin-top:6px">Saved in this browser only. Your TA checks your work in class: that check is your final result.</p>
+    <div class="legend">${Object.keys(LABEL).map((k) => `<span class="stt ${k}">${LABEL[k]}</span>`).join("")}</div>
+    <table class="tbl"><thead><tr><th style="width:170px">Status</th><th style="width:130px">Difficulty</th><th>Problem</th><th style="width:250px">Deadline</th></tr></thead>
+    <tbody>${rows.join("") || '<tr><td colspan="4" class="empty">No labs yet.</td></tr>'}</tbody></table>
+  </main>`;
+}
+// Same fingerprint as lab-web uses for "code changed after the last run".
+function hashOf(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16); }
+
+function route() {
+  if (!Site.sid()) { renderGate(); document.title = "DSA Python Warm-up"; return; }
+  if (location.hash === "#results") { renderResults(); document.title = "Results · DSA Python Warm-up"; }
+  else { renderRoadmap(); document.title = "Roadmap · DSA Python Warm-up"; }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
