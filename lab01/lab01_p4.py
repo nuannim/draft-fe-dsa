@@ -16,10 +16,3 @@ def heron(a, b, c):
 
     If the three sides cannot make a triangle, return -1.
     """
-    pass
-
-
-if __name__ == "__main__":
-    # Try your function here: press F5 in IDLE, or run the file in VS Code.
-    # The tests do not run this part.
-    print(heron(3, 4, 5))

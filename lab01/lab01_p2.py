@@ -19,10 +19,3 @@ def quadrant(x, y):
     "Y" if the point is on the y-axis (but not the origin),
     "O" if the point is the origin (0, 0).
     """
-    pass
-
-
-if __name__ == "__main__":
-    # Try your function here: press F5 in IDLE, or run the file in VS Code.
-    # The tests do not run this part.
-    print(quadrant(3, 4))

@@ -18,10 +18,3 @@ def grade(score):
     60 -> "C", 55 -> "D+", 50 -> "D", below 50 -> "F".
     A score below 0 or above 100 -> "ERR".
     """
-    pass
-
-
-if __name__ == "__main__":
-    # Try your function here: press F5 in IDLE, or run the file in VS Code.
-    # The tests do not run this part.
-    print(grade(85))

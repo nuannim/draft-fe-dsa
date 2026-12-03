@@ -17,10 +17,3 @@ def century(year, era):
     era is "AD" (Christian Era) or "BE" (Buddhist Era, BE = AD + 543).
     If era is something else, or the year is before 1 AD, return -1.
     """
-    pass
-
-
-if __name__ == "__main__":
-    # Try your function here: press F5 in IDLE, or run the file in VS Code.
-    # The tests do not run this part.
-    print(century(2024, "AD"))

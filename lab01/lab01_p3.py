@@ -17,10 +17,3 @@ def in_circle(x, y, cx, cy, r):
     The circle has its center at (cx, cy) and radius r.
     Otherwise return False.
     """
-    pass
-
-
-if __name__ == "__main__":
-    # Try your function here: press F5 in IDLE, or run the file in VS Code.
-    # The tests do not run this part.
-    print(in_circle(0, 0, 0, 0, 1))
