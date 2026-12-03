@@ -85,10 +85,9 @@ main{min-width:0}
 .page.about{grid-template-columns:minmax(0,640px);justify-content:center}
 .sheet.plain{background:none;border:0;padding:0}
 .listhead{font-size:17px;margin:22px 0 10px}
-.aboutlab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:18px 0 0}
+.aboutlab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:0 0 14px}
 .aboutlab > summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
 .page.about .right{display:none}
-.page.about.wide{grid-template-columns:minmax(0,880px)}
 .lede{color:var(--muted);margin:4px 0 18px}
 .right{min-width:0;align-self:start;display:flex;flex-direction:column;gap:12px}
 .rbody{display:flex;flex-direction:column;gap:14px}
@@ -323,7 +322,6 @@ function hash(s) {
 /* ---------- state ---------- */
 let lab = LABS[0];
 let current = 0; // 0 = not a problem page, 1..n = problem number
-let view = "list"; // when current is 0: "list" = the problem list (first page), "about" = About this lab
 let editor = null;
 let card = null; // {hash, time, note, results: {num: {status: "pass"|"fail"|"error", time, detail}}, firstPass: {num: time}}
 const stOf = (num) => (card && card.results && card.results[num] && card.results[num].status) || "none";
@@ -522,7 +520,7 @@ function drawUpload() {
 /* ---------- problem sheet ---------- */
 function renderTabs() {
   const inClass = Site.inClass(lab.id); // problems to do in class get a flag; homework gets none
-  const tabs = [`<a class="tab${current === 0 && view === "about" ? " on" : ""}" href="#${lab.id}/about">About</a>`];
+  const tabs = [`<a class="tab" href="#${lab.id}">All problems</a>`];
   for (const p of lab.problems) {
     const r = stOf(p.num) === "error" ? "fail" : stOf(p.num);
     const mk = r === "pass" ? '<span class="mk pass">✓</span>' : r === "fail" ? '<span class="mk fail">✗</span>' : "";
@@ -535,9 +533,10 @@ function renderTabs() {
 
 function statusOf(p) {
   const st = Site.pyStatus(lab.id, p);
-  const map = { pass: ["ok", "✓ Passed"], late: ["part", "✓ Late"], fail: ["bad", "✗ Not passed"], error: ["err", "⚠ Error"], none: ["", "Not run"] };
-  const [cls, text] = map[st.status];
-  return { cls, text };
+  const map = { pass: ["ok", "✓ Passed"], late: ["part", "✓ Late"], fail: ["bad", "✗ Not passed"], error: ["err", "⚠ Error"] };
+  if (map[st.status]) return { cls: map[st.status][0], text: map[st.status][1] };
+  // Not run yet: the in-class problems are Required. Homework shows nothing.
+  return /class/i.test(p.when) ? { cls: "req", text: "Required" } : null;
 }
 
 // "On this website": shown on the About page and at the top of the right column of every problem page.
@@ -558,26 +557,20 @@ function howtoHtml(inColumn) {
 
 function renderSheet() {
   const sheet = $("#sheet");
-  const isList = current === 0 && view === "list";
   document.querySelector(".page").classList.toggle("about", current === 0);
-  document.querySelector(".page").classList.toggle("wide", current === 0 && view === "about");
-  sheet.classList.toggle("plain", isList);
-  $("#tabs").style.display = isList ? "none" : "";
-  if (isList) {
-    const rows = [{
-      href: `#${lab.id}/about`, num: 0, title: "About this lab",
-      sub: "How this lab works, the rules, and what to submit. Read this first.", status: { cls: "", text: "Read first" },
-    }].concat(lab.problems.map((p) => ({
+  sheet.classList.toggle("plain", current === 0);
+  $("#tabs").style.display = current === 0 ? "none" : "";
+  if (current === 0) {
+    const rows = lab.problems.map((p) => ({
       href: `#${lab.id}/p${p.num}`, num: p.num, title: p.title,
-      sub: `<code>${esc(p.fn)}(${esc((p.params || []).join(", "))})</code> · ${esc(p.when || "")} · ${Site.starsText(p.stars)} · due ${esc(p.due)}`,
+      sub: `<code>${esc(p.fn)}(${esc((p.params || []).join(", "))})</code> · ${esc(p.when || "")} · due ${esc(p.due)}`,
+      stars: p.stars,
       status: statusOf(p),
-    })));
+    }));
     sheet.innerHTML = `<p class="kicker">Week ${lab.week} · ${esc(Site.labNo(lab.id))} · Python</p><h1>${esc(lab.title)}</h1>
-      <p class="lede">Write a function for each problem. Open a problem to upload your <code>${esc(lab.id)}.py</code> and run the tests.</p>
+      <p class="lede">Write a function for each problem. Open a problem, upload its file (for example <code>${esc(fileName(1))}</code>) and run the tests.</p>
+      <details class="aboutlab"><summary>About this lab</summary><div class="howto" style="margin-top:6px">${howtoHtml(false)}</div>${lab.intro}</details>
       ${Site.problemList(rows)}`;
-  } else if (current === 0) {
-    sheet.innerHTML = `<p class="kicker">${esc(lab.id.replace("lab", "Lab "))}</p><h1>${esc(lab.title)}</h1>
-      <div class="howto">${howtoHtml(false)}</div>${lab.intro}`;
   } else {
     const p = lab.problems.find((x) => x.num === current);
     const inClass = /class/i.test(p.when);
@@ -602,8 +595,8 @@ function drawNext() {
   // Grey Back and green Next walk through About → problem 1 → … → last problem. Only the last one goes on to the next step.
   const total = lab.problems.length;
   const here = { kind: "python", lab: lab.id, week: lab.week };
-  const back = current === 0 ? (view === "about" ? { href: `#${lab.id}`, title: "All problems" } : undefined)
-    : current === 1 ? { href: `#${lab.id}/about`, title: "About this lab" }
+  const back = current === 0 ? undefined
+    : current === 1 ? { href: `#${lab.id}`, title: "All problems" }
     : { href: `#${lab.id}/p${current - 1}`, title: `Problem ${current - 1}` };
   if (current === total) {
     // Last problem: the green button goes on to the next step.
@@ -611,7 +604,7 @@ function drawNext() {
     return;
   }
   const backBtn = Site.backBtn(back || Site.prevStep(here));
-  const goText = current === 0 && view === "list" ? `Start 1. ${esc(lab.problems[0].title)}` : `Next: Problem ${current + 1}`;
+  const goText = current === 0 ? `Start 1. ${esc(lab.problems[0].title)}` : `Next: Problem ${current + 1}`;
   $("#labnext").innerHTML = `<nav class="site-next"><span class="why">${why}</span>${backBtn}<a class="site-go" href="#${lab.id}/p${current + 1}">${goText} →</a></nav>`;
 }
 
@@ -838,7 +831,6 @@ function route() {
   if (id !== lab.id || !editor.__opened) { openLab(id); editor.__opened = true; }
   const num = m && m[2] ? +m[2] : 0;
   current = lab.problems.some((p) => p.num === num) ? num : 0;
-  view = m && m[3] ? "about" : "list";
   if (current !== lastProblem) { $("#output").textContent = ""; lastProblem = current; }
   if (current > 0) loadEditor(current);
   renderSheet();

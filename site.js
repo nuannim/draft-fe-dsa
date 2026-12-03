@@ -125,15 +125,20 @@
 .plist .pt{flex:1;min-width:0}
 .plist .pt b{display:block;font-size:16px;line-height:1.35}
 .plist .pt small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.plist .pstars{flex:none;white-space:nowrap;font-size:16px;letter-spacing:1px;line-height:1}
+.stars .f{color:var(--star,#c48a00)} .stars .e{color:var(--star-off,#d5d8de)}
+.stars .h{position:relative;display:inline-block;color:var(--star-off,#d5d8de)}
+.stars .h::before{content:"★";position:absolute;left:0;top:0;width:50%;overflow:hidden;color:var(--star,#c48a00)}
 .plist .ps{flex:none;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .plist .ps.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-soft,transparent)}
 .plist .ps.part{border-color:#b7791f;color:#8a5a00}
 .plist .ps.bad{border-color:var(--bad);color:var(--bad)}
+.plist .ps.req{background:#c2410c;border-color:#c2410c;color:#fff;font-weight:700}
 .plist .ps.err{border-color:var(--bad);border-style:dashed;color:var(--bad)}
-@media (prefers-color-scheme: dark){.plist .ps.part{border-color:#f0c454;color:#f0c454}}
+@media (prefers-color-scheme: dark){.plist .ps.part{border-color:#f0c454;color:#f0c454}.stars .f{color:var(--star,#f0c454)}.stars .e{color:var(--star-off,#3a404b)}.stars .h{color:var(--star-off,#3a404b)}.stars .h::before{color:var(--star,#f0c454)}.plist .ps.req{background:#ea580c;border-color:#ea580c;color:#fff}}
 .backlink{display:inline-block;margin:0 0 12px;font-size:14px;font-weight:600;text-decoration:none}
 .backlink:hover{text-decoration:underline}
-@media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .ps{margin-left:48px}}`;
+@media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .pstars{margin-left:48px}.plist .ps{margin-left:auto}.plist .pt + .ps{margin-left:48px}}`;
   function injectCss() {
     if (document.getElementById("site-css")) return;
     const s = document.createElement("style"); s.id = "site-css"; s.textContent = CSS; document.head.appendChild(s);
@@ -218,11 +223,16 @@
   }
 
   // A list of problems that link to their own page.
-  // rows: [{href, num, title, sub, status: {cls: "ok"|"part"|"bad"|"err"|"", text}}]
+  // rows: [{href, num, title, sub, stars (optional, 0-5), status: {cls: "ok"|"part"|"bad"|"err"|"req"|"", text} or null for no pill}]
   function problemList(rows) {
     injectCss();
     const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    return `<ul class="plist">${rows.map((r) => `<li><a href="${r.href}"><span class="pn">${r.num}</span><span class="pt"><b>${e(r.title)}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span><span class="ps ${r.status.cls || ""}">${e(r.status.text)}</span></a></li>`).join("")}</ul>`;
+    return `<ul class="plist">${rows.map((r) => `<li><a href="${r.href}"><span class="pn">${r.num}</span><span class="pt"><b>${e(r.title)}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span>${r.stars != null ? starsHtml(r.stars) : ""}${r.status && r.status.text ? `<span class="ps ${r.status.cls || ""}">${e(r.status.text)}</span>` : ""}</a></li>`).join("")}</ul>`;
+  }
+  // Difficulty stars: 2.5 -> two full stars, one half, two empty.
+  function starsHtml(n) {
+    const full = Math.floor(n), half = n - full >= 0.5 ? 1 : 0, empty = 5 - full - half;
+    return `<span class="pstars stars" title="Difficulty ${n} of 5" aria-label="Difficulty ${n} of 5"><span class="f">${"★".repeat(full)}</span>${half ? '<span class="h">★</span>' : ""}<span class="e">${"★".repeat(empty)}</span></span>`;
   }
   // 2.5 -> "★★½"
   function starsText(n) { return "★".repeat(Math.floor(n || 0)) + ((n || 0) % 1 ? "½" : ""); }
