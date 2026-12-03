@@ -101,9 +101,13 @@
 
   // ---------- shared look: green Next bar ----------
   const CSS = `
-.site-next{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:40px auto 0;padding-top:18px;border-top:1px solid var(--line)}
-.site-next .why{font-size:14px;color:var(--muted);flex:1 1 240px}
-.site-next .prev{font-weight:600;text-decoration:none}
+.site-next{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,max-content);justify-content:space-between;align-items:stretch;gap:10px 16px;margin:40px auto 0;padding-top:18px;border-top:1px solid var(--line)}
+.site-next .why{font-size:14px;color:var(--muted);grid-column:1/-1;grid-row:1}
+.site-next .why:empty{display:none}
+.site-back{display:flex;align-items:center;padding:11px 18px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--ink)!important;font:600 15px/1.3 var(--sans);text-decoration:none;white-space:nowrap}
+.site-back:hover{border-color:var(--muted)}
+.site-back:focus-visible{outline:3px solid var(--muted);outline-offset:3px}
+.site-next .site-back{grid-row:2;grid-column:1;justify-self:start;white-space:normal}.site-next .site-go{grid-row:2;grid-column:2;justify-self:end;margin-left:0;white-space:normal;text-align:center}
 .site-go{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:11px 22px;border-radius:10px;background:#1f8a4c;color:#fff!important;font:700 15px/1.3 var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .site-go:hover{filter:brightness(1.08)}
 .site-go:focus-visible{outline:3px solid #1f8a4c;outline-offset:3px}
@@ -114,7 +118,22 @@
 .site-who button{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
 .site-lock{max-width:640px;margin:60px auto;text-align:center}
 .site-lock h1{font-size:26px}
-@media (max-width:600px){.site-go{width:100%;justify-content:center;margin-left:0}}`;
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist a{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.plist a:hover{border-color:var(--accent)}
+.plist .pn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.plist .pt{flex:1;min-width:0}
+.plist .pt b{display:block;font-size:16px;line-height:1.35}
+.plist .pt small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.plist .ps{flex:none;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.plist .ps.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-soft,transparent)}
+.plist .ps.part{border-color:#b7791f;color:#8a5a00}
+.plist .ps.bad{border-color:var(--bad);color:var(--bad)}
+.plist .ps.err{border-color:var(--bad);border-style:dashed;color:var(--bad)}
+@media (prefers-color-scheme: dark){.plist .ps.part{border-color:#f0c454;color:#f0c454}}
+.backlink{display:inline-block;margin:0 0 12px;font-size:14px;font-weight:600;text-decoration:none}
+.backlink:hover{text-decoration:underline}
+@media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .ps{margin-left:48px}}`;
   function injectCss() {
     if (document.getElementById("site-css")) return;
     const s = document.createElement("style"); s.id = "site-css"; s.textContent = CSS; document.head.appendChild(s);
@@ -127,7 +146,9 @@
     const i = find(here);
     const nxt = STEPS[i + 1];
     const why = opts.why ? `<span class="why">${opts.why}</span>` : '<span class="why"></span>';
-    const prev = opts.prev || "";
+    // Grey Back button: opts.back = {href, title}, or else the step before this one (or the roadmap).
+    const back = opts.back || prevStep(here);
+    const prev = backBtn(back);
     if (!nxt) return `<nav class="site-next">${prev}${why}<a class="site-go" href="${ROOT}index.html#results">See all results →</a></nav>`;
     if (!isOpen(nxt.week)) {
       return `<nav class="site-next">${prev}<span class="why">🔒 Week ${nxt.week} opens before the Week ${nxt.week} class. ${opts.why || ""}</span><a class="site-go" href="${ROOT}index.html">Back to the roadmap →</a></nav>`;
@@ -139,6 +160,54 @@
     return `<nav class="site-next">${prev}${why}<a class="site-go" href="${url(nxt)}">${title}</a></nav>`;
   }
 
+  // The left menu (same as the Flowchart Lab) for pages that do not build it themselves.
+  // here = the step this page shows, e.g. {kind: "python", lab: "lab01"}.
+  function sideNav(here) {
+    const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let html = "";
+    for (const w of CFG.weeks) {
+      if (!isOpen(w.n)) continue;
+      html += `<li class="nav-wk">Week ${w.n} · ${e(w.title)}</li>`;
+      for (const st of w.steps) {
+        if (st.kind === "lessons") {
+          st.lessons.forEach((id) => {
+            const p = get("lesson", id), titles = window.SITE_LESSON_TITLES || {};
+            const prog = p ? (p.seen && p.done >= p.total ? '<span class="prog done">✓</span>' : `<span class="prog">${p.done}/${p.total}</span>`) : "";
+            html += `<li><a href="${ROOT}flowchart-web/index.html#${id}"><span class="num">${lessonNum(id)}</span><span>${e(titles[id] || "Lesson " + lessonNum(id))}</span>${prog}</a></li>`;
+          });
+        } else if (!exists(st)) {
+          html += `<li><a aria-disabled="true" style="opacity:.55"><span class="num">${st.kind === "flow" ? "✎" : "&lt;/&gt;"}</span><span>${labNo(st.lab)} · ${st.kind === "flow" ? "Flowchart" : "Python"} (soon)</span></a></li>`;
+        } else if (st.kind === "flow") {
+          const n = flowCount(st), t = flowProblems(st).length;
+          html += `<li><a href="${url(st)}" class="${same(st, here) ? "on" : ""}"><span class="num">✎</span><span>${labNo(st.lab)} · Flowchart</span><span class="prog${n === t ? " done" : ""}">${n === t ? "✓" : n + "/" + t}</span></a></li>`;
+        } else {
+          html += `<li><a href="${url(st)}" class="${same(st, here) ? "on" : ""}"><span class="num">&lt;/&gt;</span><span>${labNo(st.lab)} · Python</span></a></li>`;
+        }
+      }
+    }
+    return html + `<li class="nav-sep" aria-hidden="true"></li><li><a href="${ROOT}flowchart-web/index.html#sandbox"><span class="num">✎</span><span>Free Sandbox</span></a></li>`;
+  }
+
+  // « hides the left menu, ☰ Menu brings it back. The choice is kept for the student ID, on every page.
+  function initSide(app, hideBtn, showBtn) {
+    const apply = (off) => { app.classList.toggle("side-off", off); set("ui", "sideOff", off); };
+    apply(!!get("ui", "sideOff"));
+    hideBtn.addEventListener("click", () => { apply(true); showBtn.focus(); });
+    showBtn.addEventListener("click", () => { apply(false); hideBtn.focus(); });
+  }
+
+  // Where the grey Back button goes by default: the step before this one, or the roadmap.
+  function prevStep(here) {
+    const before = STEPS[find(here) - 1];
+    return before && exists(before) ? { href: url(before), title: label(before) } : { href: ROOT + "index.html", title: "Roadmap" };
+  }
+
+  // The grey "← Back" button of the Next bar. title says where it goes.
+  function backBtn(b) {
+    const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    return `<a class="site-back" href="${e(b.href)}" title="Back to ${e(b.title)}">← ${e(b.title)}</a>`;
+  }
+
   // HTML shown instead of a page whose week is not open yet.
   function lockedPage(st) {
     injectCss();
@@ -147,6 +216,16 @@
       <p>Week ${st.week} opens before the Week ${st.week} class. Finish the open weeks first.</p>
       <p><a class="site-go" style="margin:0 auto" href="${ROOT}index.html">Back to the roadmap →</a></p></div>`;
   }
+
+  // A list of problems that link to their own page.
+  // rows: [{href, num, title, sub, status: {cls: "ok"|"part"|"bad"|"err"|"", text}}]
+  function problemList(rows) {
+    injectCss();
+    const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    return `<ul class="plist">${rows.map((r) => `<li><a href="${r.href}"><span class="pn">${r.num}</span><span class="pt"><b>${e(r.title)}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span><span class="ps ${r.status.cls || ""}">${e(r.status.text)}</span></a></li>`).join("")}</ul>`;
+  }
+  // 2.5 -> "★★½"
+  function starsText(n) { return "★".repeat(Math.floor(n || 0)) + ((n || 0) % 1 ? "½" : ""); }
 
   // "ID 68010001 · Not you?" for a page header.
   function whoHtml() {
@@ -161,6 +240,6 @@
     ROOT, CFG, LABS, STEPS, sid, setSid, validSid, signOut, requireSid, get, set,
     weekOf, isOpen, exists, same, find, url, label, labNo, lessonNum, inClass, flowProblems,
     lessonDone, flowDone, flowCount, pyResults, pyPassed, stepDone, current, dueDate, pyStatus,
-    nextBar, lockedPage, whoHtml, injectCss,
+    nextBar, backBtn, prevStep, sideNav, initSide, lockedPage, whoHtml, injectCss, problemList, starsText,
   };
 })();

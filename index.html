@@ -252,8 +252,8 @@ function renderResults() {
       if (!lab) { rows.push(`<tr class="wkrow"><td colspan="4">Week ${w.n} · ${Site.labNo(labId)} · not ready yet</td></tr>`); return; }
       rows.push(`<tr class="wkrow"><td colspan="4">Week ${w.n} · ${esc(lab.title)}</td></tr>`);
       const saved = Site.get("py", labId) || {};
-      const code = Site.get("pycode", labId);
       lab.problems.forEach((p) => {
+        const code = Site.get("pycode", labId + ":" + p.num);
         const s = Site.pyStatus(labId, p);
         count[s.status]++;
         let note = "";
@@ -261,7 +261,7 @@ function renderResults() {
         else if (s.status === "late") note = `passed ${fmt(s.first)} (after the deadline)`;
         else if (s.status === "fail" || s.status === "error") note = esc(s.r.detail || "");
         else if (s.over) note = "deadline passed";
-        if (s.status !== "none" && saved.hash && typeof code === "string" && saved.hash !== hashOf(code)) note += (note ? " · " : "") + "code changed after the last run";
+        if (s.status !== "none" && s.r && s.r.hash && typeof code === "string" && s.r.hash !== hashOf(code)) note += (note ? " · " : "") + "code changed after the last run";
         const due = Site.dueDate(p);
         rows.push(`<tr>
           <td class="c-st"><span class="stt ${s.status}">${LABEL[s.status]}</span></td>

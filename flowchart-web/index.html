@@ -53,10 +53,17 @@ button{font:inherit;color:inherit}
 .side .site-who{margin:0 0 18px}
 .nav-wk{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:14px 10px 4px}
 .nav-wk:first-child{padding-top:0}
-.labtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.labtabs a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}
-.labtabs a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.labtabs .ok{color:var(--ok);font-weight:700}.labtabs a.on .ok{color:inherit}
+.side-head{display:flex;align-items:flex-start;gap:8px}
+.side-head > div{flex:1;min-width:0}
+.side-hide,.side-show{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;cursor:pointer;font-size:14px;line-height:1;padding:7px 9px}
+.side-hide:hover,.side-show:hover{background:var(--soft);color:var(--ink)}
+.side-hide:focus-visible,.side-show:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side-show{display:none;position:fixed;top:14px;left:14px;z-index:30;align-items:center;gap:6px;padding:8px 12px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.app.side-off{grid-template-columns:minmax(0,1fr)}
+.app.side-off .side{display:none}
+.app.side-off .side-show{display:inline-flex}
+.sb-page > .backlink{display:block;max-width:640px;margin:0 auto 10px}
+.app.side-off main{padding-top:64px}
 .lab-problem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:0 0 14px}
 .lab-problem > summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
 .lab-problem h3{font-size:16px;margin:16px 0 4px}
@@ -241,6 +248,8 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
   .nav a{white-space:nowrap;padding:6px 10px}
   .nav .prog{display:none}
   .nav-sep,.side-foot,.nav-wk{display:none}
+  .side-show{position:static;margin:12px 16px 0;justify-self:start;align-self:start;box-shadow:none}
+  .app.side-off main{padding-top:22px}
   main{padding:22px 16px 70px}
   .wb{--chart-h:360px}
   .wb-wide .wb-side{grid-template-columns:1fr}
@@ -258,9 +267,11 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
 </head>
 <body>
 <div class="app">
-  <aside class="side">
-    <p class="brand">Flowchart Lab</p>
-    <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p>
+  <button type="button" class="side-show" id="sideShow" aria-label="Show the menu">☰ Menu</button>
+  <aside class="side" id="side">
+    <div class="side-head"><div><p class="brand">Flowchart Lab</p>
+    <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p></div>
+    <button type="button" class="side-hide" id="sideHide" aria-label="Hide the menu" title="Hide the menu">«</button></div>
     <a class="xlink" href="../index.html">← Roadmap</a>
     <div id="who"></div>
     <ul class="nav" id="nav"></ul>
@@ -1521,10 +1532,9 @@ function renderLesson(main, L, idx) {
   if (!Site.isOpen(step.week)) { main.innerHTML = Site.lockedPage(step); return; }
   saveLessonProgress(L);
   const prog = lessonProgress(L);
-  const prev = idx > 0 ? `<a class="prev" href="#${LESSONS[idx - 1].id}">← ${esc(LESSONS[idx - 1].title)}</a>` : '';
   const left = prog.total - prog.done;
   main.innerHTML = `<header><p class="kicker">Week ${step.week} · Lesson ${idx + 1} of ${LESSONS.length}</p><h1>${esc(L.title)}</h1><p class="lede">${L.lede}</p></header><div class="lesson-body"></div>
-    <div style="max-width:640px;margin:0 auto">${Site.nextBar(step, { prev, why: left > 0 ? `${left} practice ${left === 1 ? 'question' : 'questions'} left in this lesson.` : 'You finished this lesson.' })}</div>`;
+    <div style="max-width:640px;margin:0 auto">${Site.nextBar(step, { why: left > 0 ? `${left} practice ${left === 1 ? 'question' : 'questions'} left in this lesson.` : 'You finished this lesson.' })}</div>`;
   const body = main.querySelector('.lesson-body');
   const solved = solvedSet();
   for (const b of L.blocks) {
@@ -1632,7 +1642,7 @@ function renderLabFlow(main, labId, num) {
   if (!step || !lab) { main.innerHTML = '<div class="site-lock"><h1>Not found</h1><p><a href="../index.html">Back to the roadmap</a></p></div>'; return; }
   if (!Site.isOpen(step.week)) { main.innerHTML = Site.lockedPage(step); return; }
   const nums = Site.flowProblems(step);
-  if (!nums.includes(num)) num = nums[0];
+  if (!nums.includes(num)) { renderLabFlowList(main, step, lab, nums); return; }
   const p = lab.problems.find(x => x.num === num);
   const flow = () => Site.get('flow', labId) || {};
   const mark = (patch) => { const f = flow(); f[num] = Object.assign({ pass: false, png: false }, f[num], patch); Site.set('flow', labId, f); };
@@ -1642,11 +1652,13 @@ function renderLabFlow(main, labId, num) {
   const start = fn(p.fn, p.params, []);
   const saved = Site.get('fcode', labId + ':' + num);
   const tests = p.cases.map(c => ({ args: c.args, expect: c.expect }));
-  const tabs = () => nums.map(n => `<a href="#lab/${labId}/p${n}" class="${n === num ? 'on' : ''}">${isDone(n) ? '<span class="ok">✓</span>' : ''}${n} · ${esc(lab.problems.find(x => x.num === n).fn)}</a>`).join('');
-  main.innerHTML = `<div class="sb-page"><header><p class="kicker">Week ${step.week} · ${Site.labNo(labId)} · Flowchart</p>
+  const at = nums.indexOf(num);
+  // The green Next button goes to the next problem. Only the last problem's button goes on to the next step.
+  const nextNum = at < nums.length - 1 ? nums[at + 1] : null;
+  const back = at > 0 ? { href: `#lab/${labId}/p${nums[at - 1]}`, title: `Problem ${nums[at - 1]}` } : { href: `#lab/${labId}`, title: 'All problems' };
+  main.innerHTML = `<div class="sb-page"><a class="backlink" href="#lab/${labId}">← All problems</a><header><p class="kicker">Week ${step.week} · ${Site.labNo(labId)} · Flowchart · Problem ${num}</p>
       <h1>Problem ${num}: ${esc(p.title)}</h1>
       <p class="lede">Draw the flowchart for <code>${esc(sig)}</code>, then press <b>Check my flowchart</b> under the chart. It runs your flowchart with the test values. Your flowchart does not need to look like anyone else's. It only needs the right answers.</p></header>
-    <nav class="labtabs" aria-label="Problems">${tabs()}</nav>
     <details class="lab-problem"${Site.get('flow', labId) && (Site.get('flow', labId)[num]) ? '' : ' open'}><summary>Read problem ${num} — ${esc(p.title)} (from the lab sheet)</summary>${p.html}</details>
     <ul class="checklist" id="chk"></ul>
     <div class="sb-tools">
@@ -1670,8 +1682,10 @@ function renderLabFlow(main, labId, num) {
       + li(!!s.pass, s.pass ? `Right answer for all ${tests.length} tests` : `Press <b>Check my flowchart</b> under the chart. All ${tests.length} tests must pass`)
       + li(!!s.png, s.png ? `Picture saved: <code>p${num}_${Site.sid()}.png</code>` : `Press <b>Save PNG</b> after the tests pass. Submit <code>p${num}_${Site.sid()}.png</code>`);
     const done = nums.filter(isDone).length;
-    $('#labnext').innerHTML = Site.nextBar(step, { why: done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.` });
-    $('.labtabs').innerHTML = tabs();
+    const why = done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`;
+    $('#labnext').innerHTML = nextNum
+      ? `<nav class="site-next">${Site.backBtn(back)}<span class="why">${done} of ${nums.length} flowcharts done.</span><a class="site-go" href="#lab/${labId}/p${nextNum}">Next: Problem ${nextNum} →</a></nav>`
+      : Site.nextBar(step, { why, back });
     renderNav();
   }
   wb = new Workbench($('#sbwb'), {
@@ -1710,6 +1724,23 @@ function renderLabFlow(main, labId, num) {
   window.__sandbox = wb;
   paint();
 }
+// List of the flowchart problems of one lab. Each one opens its own page.
+function renderLabFlowList(main, step, lab, nums) {
+  const f = Site.get('flow', step.lab) || {};
+  const rows = nums.map(n => {
+    const p = lab.problems.find(x => x.num === n) || { title: '?', fn: '?', params: [] };
+    const r = f[n] || {};
+    const status = r.pass && r.png ? { cls: 'ok', text: '✓ Done' } : r.pass ? { cls: 'part', text: 'Save the PNG' } : Site.get('fcode', step.lab + ':' + n) ? { cls: 'part', text: 'Started' } : { cls: '', text: 'Not started' };
+    return { href: `#lab/${step.lab}/p${n}`, num: n, title: p.title, sub: `<code>${esc(p.fn)}(${esc(p.params.join(', '))})</code> · ${esc(p.when || '')}`, status };
+  });
+  const done = Site.flowCount(step);
+  main.innerHTML = `<div class="sb-page" style="max-width:640px"><header><p class="kicker">Week ${step.week} · ${Site.labNo(step.lab)} · Flowchart</p>
+      <h1>${Site.labNo(step.lab)} flowcharts</h1>
+      <p class="lede">Draw a flowchart for each problem. A problem is done when your flowchart gives the right answer for every test, and you save the picture (PNG) for your TA.</p></header>
+    ${Site.problemList(rows)}
+    <nav class="site-next"><span class="why">${done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`}</span>${Site.backBtn(Site.prevStep(step))}<a class="site-go" href="#lab/${step.lab}/p${nums[0]}">Start ${nums[0]}. ${esc((lab.problems.find(x => x.num === nums[0]) || { title: '' }).title)} →</a></nav></div>`;
+}
+function initSideToggle() { Site.initSide($('.app'), $('#sideHide'), $('#sideShow')); }
 function route() {
   const h = location.hash.slice(1);
   const main = $('#main');
@@ -1727,6 +1758,7 @@ LESSONS.forEach(L => { window.SITE_LESSON_TITLES[L.id] = L.title; });
 if (SITE_OK) {
   Editor.init(); AddMenu.init();
   $('#who').innerHTML = Site.whoHtml();
+  initSideToggle();
   window.addEventListener('hashchange', route);
   if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', route);
   if (!location.hash) { const last = store.get('last'); if (last && last !== 'lesson-1') location.hash = last; }

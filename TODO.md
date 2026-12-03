@@ -36,8 +36,8 @@
 
 - [ ] **เลือกโจทย์ครบ 6 ข้อ:** เรียงจากง่ายไปยาก ข้อ 1–2 (ส่งในคาบ) ต้องวาด flowchart ใน Sandbox ได้โดยไม่ยาวเกินจอ
 - [ ] **`lab02/lab02.md`:** โจทย์ภาษาอังกฤษง่าย ๆ + ตัวอย่าง input/output + hint 3 ชั้นต่อข้อ (แบบเดียวกับ `lab01/lab01.md`)
-- [ ] **`lab02/lab02.py` + `lab02/test_lab02.py`:** stub กับ test แบบเดียวกับ lab01
-- [ ] **เฉลย `ta-only/`:** `lab02_solution.py` (ต้องผ่าน test ทุกข้อ) · `lab02_flowcharts/p1.json`, `p2.json` · เติม `ta-notes.md`
+- [ ] **`lab02/lab02_p1.py` … `lab02_p6.py` + `lab02/test_lab02.py`:** stub ไฟล์ละข้อ กับ test แบบเดียวกับ lab01
+- [ ] **เฉลย `ta-only/`:** `lab02_solution/` (ไฟล์ละข้อ ต้องผ่าน test ทุกข้อ) · `lab02_flowcharts/p1.json`, `p2.json` · เติม `ta-notes.md`
 - [ ] **อัปเดต `README.md`:** ตาราง lab เปลี่ยนสถานะ lab02 เป็น ready
 
 ### lab03 – lab04 (Python ล้วน ไม่มี flowchart) · ทำหลัง lab02

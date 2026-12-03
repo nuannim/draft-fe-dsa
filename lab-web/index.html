@@ -44,33 +44,68 @@ pre code{background:none;padding:0}
 a{color:var(--accent)}
 button,input,select{font:inherit;color:inherit}
 
-/* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
-.brand{font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0}
-.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0;margin-top:-3px}
-.top label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
-.top select,.top input{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 9px;font-size:14px;color:var(--ink)}
-.top input{width:130px;font-family:var(--mono)}
-.xlink{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-.crumb{font-size:14px;color:var(--muted)}
-.crumb a{color:inherit}
+/* ---------- left menu (same as the Flowchart Lab) ---------- */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:24px 18px;background:var(--panel)}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.01em;margin:0}
+.brand-sub{color:var(--muted);font-size:13px;margin:2px 0 22px}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--soft);font-weight:600}
+.nav .num{color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.2em}
+.nav .prog{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.nav .prog.done{color:var(--ok);font-weight:600}
+.nav-sep{height:1px;background:var(--line);margin:12px 4px}
+.side-foot{margin-top:22px;font-size:12.5px;color:var(--muted)}
+.xlink{display:inline-block;margin:-12px 0 6px;font-size:14px;font-weight:600;text-decoration:none}
+.xlink:hover{text-decoration:underline}
+.side .site-who{margin:0 0 18px}
+.nav-wk{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:14px 10px 4px}
+.nav-wk:first-child{padding-top:0}
+.side-head{display:flex;align-items:flex-start;gap:8px}
+.side-head > div{flex:1;min-width:0}
+.side-hide,.side-show{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;cursor:pointer;font-size:14px;line-height:1;padding:7px 9px}
+.side-hide:hover,.side-show:hover{background:var(--soft);color:var(--ink)}
+.side-hide:focus-visible,.side-show:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side-show{display:none;position:fixed;top:14px;left:14px;z-index:30;align-items:center;gap:6px;padding:8px 12px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.app.side-off{grid-template-columns:minmax(0,1fr)}
+.app.side-off .side{display:none}
+.app.side-off .side-show{display:inline-flex}
+.app.side-off main{padding-top:44px}
+main{min-width:0}
 .chip.error{background:var(--bad-soft);border-color:var(--bad);border-style:dashed;color:var(--bad)}
 .duesm{font-size:13px;color:var(--muted);margin-left:8px}
-.xlink:hover{text-decoration:underline}
 
 /* ---------- layout ---------- */
-.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:20px 24px 60px}
+/* The problem text keeps its width. When the left menu opens, only the right column gets narrower. */
+.page{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:20px 24px 60px}
 .left{min-width:0}
-.right{min-width:0;position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 92px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+/* About page: the text takes the whole page. The upload box and score are only on problem pages. */
+.page.about{grid-template-columns:minmax(0,640px);justify-content:center}
+.sheet.plain{background:none;border:0;padding:0}
+.listhead{font-size:17px;margin:22px 0 10px}
+.aboutlab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:18px 0 0}
+.aboutlab > summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
+.page.about .right{display:none}
+.page.about.wide{grid-template-columns:minmax(0,880px)}
+.lede{color:var(--muted);margin:4px 0 18px}
+.right{min-width:0;align-self:start;display:flex;flex-direction:column;gap:12px}
+.rbody{display:flex;flex-direction:column;gap:14px}
+.pagenav{grid-column:1/-1}
+.pagenav .site-next{margin-top:0}
 
 /* ---------- problem tabs + sheet ---------- */
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 14px}
+.tabs{grid-column:1/-1;display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 -8px}
+.tabkey{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;padding-left:10px}
 .tab{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink);font-size:14px;cursor:pointer}
 .tab:hover{background:var(--soft)}
 .tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .tab .mk{font-size:12px;font-weight:700}
 .tab .mk.pass{color:var(--ok)} .tab .mk.fail{color:var(--bad)}
 .tab.on .mk{color:inherit}
+.tab .flag{font-size:13px;color:var(--warn)}
+.tab.on .flag{color:inherit}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
 .sheet .kicker{margin:0;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .sheet h1{font-size:26px;line-height:1.25;margin:2px 0 10px;letter-spacing:-.01em}
@@ -88,11 +123,10 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .sheet details[open]{background:var(--bg)}
 .sheet summary{cursor:pointer;color:var(--accent);font-weight:600}
 .howto{background:var(--warn-soft);border-radius:10px;padding:12px 16px;margin:0 0 18px}
+.rbody .howto{margin:0;font-size:15px;line-height:1.55}
 .howto ol{margin:6px 0 0;padding-left:22px}
 .when{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
 .when.inclass{background:var(--warn-soft);color:var(--ink)}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:15px}
-.pager a{text-decoration:none;font-weight:600}
 
 /* ---------- buttons ---------- */
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -124,6 +158,16 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .cm-comment{color:var(--py-c);font-style:italic} .cm-builtin{color:var(--py-b)} .cm-def{color:var(--py-d);font-weight:600}
 .cm-operator,.cm-variable,.cm-variable-2,.cm-property{color:var(--ink)} .cm-error{color:var(--bad)}
 
+/* ---------- upload box (used while the editor is hidden) ---------- */
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px;padding:22px 16px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:14px}
+.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop .btn{font-size:15px;padding:9px 18px}
+.upinfo{margin:0 14px 12px;font-size:14px;color:var(--muted)}
+.upinfo b{color:var(--ink);font-family:var(--mono)}
+.codeview{margin:0 14px 14px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.codeview > summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;padding:8px 0}
+.codeview pre{margin:0 0 12px;font-size:13px;white-space:pre-wrap;word-break:break-word;overflow:visible}
+
 /* ---------- result card ---------- */
 .result{padding:14px 16px}
 .result .head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
@@ -138,7 +182,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .result .when-run{font-size:13px;color:var(--muted)}
 .stale{display:none;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:13.5px}
 .stale.show{display:block}
-.output{margin:0;border-radius:0;max-height:300px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;background:var(--code)}
+.output{margin:0;border-radius:0;font-size:13.5px;white-space:pre-wrap;word-break:break-word;background:var(--code)}
 .output .pass{color:var(--ok);font-weight:600}
 .output .fail{color:var(--bad);font-weight:600}
 .output .warn{color:var(--warn);font-weight:600}
@@ -146,51 +190,76 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .msg{font-size:13.5px;color:var(--bad);min-height:0;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  .brand-sub{margin-bottom:10px}
+  .xlink{margin:-4px 0 10px}
+  .nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .nav a{white-space:nowrap;padding:6px 10px}
+  .nav .prog{display:none}
+  .nav-sep,.side-foot,.nav-wk{display:none}
+  .side-show{position:static;margin:12px 16px 0;justify-self:start;align-self:start;box-shadow:none}
+  .app.side-off main{padding-top:0}
+}
 @media (max-width:960px){
   .page{grid-template-columns:1fr;padding:16px 16px 60px}
-  .right{position:static;max-height:none;overflow:visible}
-  .top{padding:10px 16px;position:static}
-  .xlink{margin-left:0}
+  .right{position:static}
   .sheet{padding:18px 16px}
   .edwrap{height:360px}
 }
 @media (max-width:480px){
   .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .top input{width:110px}
   .score{font-size:26px}
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <p class="brand">Python Lab<small>Data Structures &amp; Algorithms</small></p>
-  <span class="crumb" id="crumb"></span>
-  <a class="xlink" href="../index.html">← Roadmap</a>
-  <span id="who"></span>
-</header>
-
+<div class="app">
+  <button type="button" class="side-show" id="sideShow" aria-label="Show the menu">☰ Menu</button>
+  <aside class="side" id="side">
+    <div class="side-head"><div><p class="brand">Python Lab</p>
+    <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p></div>
+    <button type="button" class="side-hide" id="sideHide" aria-label="Hide the menu" title="Hide the menu">«</button></div>
+    <a class="xlink" href="../index.html">← Roadmap</a>
+    <div id="who"></div>
+    <ul class="nav" id="nav"></ul>
+    <p class="side-foot">Your work is saved in this browser only, for your student ID.</p>
+  </aside>
+  <main id="main">
 <div class="page">
+  <nav class="tabs" id="tabs" aria-label="Problems"></nav>
   <section class="left">
-    <nav class="tabs" id="tabs" aria-label="Problems"></nav>
     <article class="sheet" id="sheet"></article>
-    <div id="labnext"></div>
   </section>
 
   <section class="right">
-    <div class="box">
-      <div class="bar">
-        <span class="file" id="fname">lab01.py</span>
-        <button class="btn" id="upload" type="button">Upload .py</button>
-        <button class="btn" id="download" type="button">Download .py</button>
-        <button class="btn" id="reset" type="button">Start over</button>
+   <div class="rbody">
+    <div class="howto" id="howto"></div>
+    <div class="box" id="upbox">
+      <div class="bar"><span class="file">Your file: <span id="fname">lab01_p1.py</span></span></div>
+      <div class="drop" id="drop">
+        <button class="btn primary" id="upload" type="button">Upload <span id="fname2">lab01_p1.py</span></button>
+        <span>or drop the file here</span>
         <input type="file" id="filein" accept=".py,text/x-python,text/plain" class="sr" tabindex="-1">
       </div>
-      <div class="edwrap" id="edwrap"></div>
+      <div class="upinfo" id="upinfo">No file yet.</div>
+      <details class="codeview" id="codeview" hidden><summary>Show the code</summary><pre id="codepre"></pre></details>
       <div class="bar foot">
-        <button class="btn primary" id="runall" type="button" disabled>Run all tests</button>
-        <button class="btn" id="runone" type="button" disabled>Run problem 1</button>
+        <button class="btn primary" id="runone" type="button" disabled>Run problem 1</button>
+        <button class="btn" id="runall" type="button" disabled>Run all tests</button>
         <span class="status busy" id="status">Loading Python…</span>
       </div>
+    </div>
+
+    <!-- The code editor is hidden for now (SHOW_EDITOR = false). Set it to true to bring it back. -->
+    <div class="box" id="edbox" hidden>
+      <div class="bar">
+        <span class="file">Code editor</span>
+        <button class="btn" id="download" type="button">Download .py</button>
+        <button class="btn" id="reset" type="button">Start over</button>
+      </div>
+      <div class="edwrap" id="edwrap"></div>
     </div>
 
     <div class="box">
@@ -209,7 +278,13 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
       </div>
       <pre class="output" id="output" aria-live="polite"></pre>
     </div>
+  </div>
   </section>
+
+  <div id="labnext" class="pagenav"></div>
+</div>
+
+  </main>
 </div>
 
 <script>window.SITE_ROOT = "../";</script>
@@ -222,6 +297,8 @@ const SITE_OK = Site.requireSid();
 // Only labs that have a Python step in site-config.js and exist in lab-data.js.
 const LABS = Site.STEPS.filter((s) => s.kind === "python" && Site.LABS[s.lab]).map((s) => Object.assign({ week: s.week }, Site.LABS[s.lab]));
 
+// false = students upload their .py file only. true = also show the code editor.
+const SHOW_EDITOR = false;
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
 const TIME_LIMIT_MS = 5000;
 
@@ -229,8 +306,11 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* ---------- storage: per student ID, shared with the Roadmap and Results pages ---------- */
-const loadCode = (lab) => Site.get("pycode", lab);
-const saveCode = (lab, v) => Site.set("pycode", lab, v);
+// One file per problem: labNN_pN.py. Saved under the key "labNN:N".
+const ckey = (n) => lab.id + ":" + n;
+const fileName = (n) => lab.id + "_p" + n + ".py";
+const loadCode = (n) => Site.get("pycode", ckey(n));
+const saveCode = (n, v) => Site.set("pycode", ckey(n), v);
 const loadCard = (lab) => Site.get("py", lab);
 const saveCard = (lab, v) => Site.set("py", lab, v);
 
@@ -242,7 +322,8 @@ function hash(s) {
 
 /* ---------- state ---------- */
 let lab = LABS[0];
-let current = 0; // 0 = about this lab, 1..n = problem number
+let current = 0; // 0 = not a problem page, 1..n = problem number
+let view = "list"; // when current is 0: "list" = the problem list (first page), "about" = About this lab
 let editor = null;
 let card = null; // {hash, time, note, results: {num: {status: "pass"|"fail"|"error", time, detail}}, firstPass: {num: time}}
 const stOf = (num) => (card && card.results && card.results[num] && card.results[num].status) || "none";
@@ -287,8 +368,10 @@ onmessage = async (e) => {
   const m = e.data;
   await ready;
   try {
-    py.FS.writeFile("/home/pyodide/" + m.mod + ".py", m.code);
-    py.FS.writeFile("/home/pyodide/" + m.testName, m.test);
+    const dir = "/home/pyodide/";
+    py.FS.readdir(dir).forEach((f) => { if (f.indexOf(m.mod + "_p") === 0 && f.slice(-3) === ".py") py.FS.unlink(dir + f); });
+    Object.keys(m.files).forEach((name) => py.FS.writeFile(dir + name, m.files[name]));
+    py.FS.writeFile(dir + m.testName, m.test);
     const fn = py.globals.get("run_tests");
     const out = fn(m.mod, m.testName, py.toPy(m.argv));
     fn.destroy();
@@ -300,7 +383,8 @@ onmessage = async (e) => {
 `;
 
 const runner = {
-  worker: null, ready: false, job: null, timer: 0, seq: 0,
+  worker: null, ready: false, job: null, timer: 0, seq: 0, waiters: [],
+  whenReady() { return new Promise((res) => { if (this.ready) res(); else this.waiters.push(res); }); },
   start() {
     this.ready = false;
     setStatus("Loading Python… (the first time can take 10–20 seconds)", true);
@@ -317,7 +401,7 @@ const runner = {
     w.onerror = (e) => { e.preventDefault(); setStatus("Could not load Python. Check your internet, then reload the page.", false); };
   },
   onMessage(m) {
-    if (m.type === "ready") { this.ready = true; setStatus("Python is ready.", false); updateRunButtons(); }
+    if (m.type === "ready") { this.ready = true; setStatus("Python is ready.", false); updateRunButtons(); this.waiters.splice(0).forEach((f) => f()); }
     else if (m.type === "loadfail") { setStatus("Could not load Python. Check your internet, then reload the page.", false); }
     else if (m.type === "done" && this.job && m.id === this.job.id) {
       clearTimeout(this.timer);
@@ -326,12 +410,12 @@ const runner = {
       job.resolve({ out: m.out, timeout: false });
     }
   },
-  run(code, only) {
+  run(files, only) {
     return new Promise((resolve) => {
       const id = ++this.seq;
       this.job = { id, resolve };
       setStatus("Running the tests…", true); updateRunButtons();
-      this.worker.postMessage({ id, mod: lab.id, code, testName: "test_" + lab.id + ".py", test: lab.test, argv: only ? [String(only)] : [] });
+      this.worker.postMessage({ id, mod: lab.id, files, testName: "test_" + lab.id + ".py", test: lab.test, argv: only ? [String(only)] : [] });
       this.timer = setTimeout(() => {
         const job = this.job; this.job = null;
         this.worker.terminate();
@@ -348,15 +432,30 @@ function setStatus(text, busy) {
   s.classList.toggle("busy", !!busy);
 }
 
+// The code of problem n (a string), or null when the student has not uploaded a file for it.
+function codeOf(n) {
+  if (SHOW_EDITOR && n === current) return editor.getValue();
+  const c = loadCode(n);
+  return typeof c === "string" ? c : null;
+}
+const hasCode = (n) => codeOf(n) !== null;
+
 function updateRunButtons() {
   const can = runner.ready && !runner.job;
-  $("#runall").disabled = !can;
-  $("#runone").disabled = !can || current === 0;
+  $("#runone").disabled = !can || current === 0 || !hasCode(current);
+  $("#runall").disabled = !can || !lab.problems.some((p) => hasCode(p.num));
 }
 
 /* ---------- editor ---------- */
 function makeEditor() {
   const wrap = $("#edwrap");
+  if (!SHOW_EDITOR) {
+    // No editor on the page: keep the code in memory only.
+    let value = "";
+    editor = { getValue: () => value, setValue: (v) => { value = v; onCodeChange(); }, refresh() {}, clearHistory() {} };
+    return;
+  }
+  $("#edbox").hidden = false;
   if (window.CodeMirror) {
     editor = CodeMirror(wrap, {
       mode: "python", lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
@@ -364,7 +463,7 @@ function makeEditor() {
       extraKeys: {
         Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection("    ", "end"),
         "Shift-Tab": (cm) => cm.indentSelection("subtract"),
-        "Ctrl-Enter": () => runTests(0), "Cmd-Enter": () => runTests(0),
+        "Ctrl-Enter": () => runTests(current), "Cmd-Enter": () => runTests(current),
       },
     });
     editor.on("change", onCodeChange);
@@ -383,42 +482,111 @@ function makeEditor() {
 }
 
 let saveTimer = 0;
+let loading = false; // true while the page puts a problem's code into the editor
 function onCodeChange() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => saveCode(lab.id, editor.getValue()), 300);
+  if (loading) return;
+  if (SHOW_EDITOR && current > 0) {
+    const n = current;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveCode(n, editor.getValue()), 300);
+  }
+  drawUpload();
   drawCard();
+}
+
+function loadEditor(n) {
+  loading = true;
+  const saved = loadCode(n);
+  editor.setValue(typeof saved === "string" ? saved : (lab.starters && lab.starters[n]) || "");
+  editor.clearHistory();
+  loading = false;
+}
+
+// The upload box of the problem page: which file, when, and the code (read only).
+function drawUpload() {
+  if (current === 0) { updateRunButtons(); return; }
+  const n = current, name = fileName(n);
+  const f = Site.get("pyfile", ckey(n));
+  const has = typeof loadCode(n) === "string";
+  const code = has ? loadCode(n) : "";
+  $("#fname").textContent = name;
+  $("#fname2").textContent = name;
+  $("#upinfo").innerHTML = has
+    ? `Uploaded <b>${esc(f ? f.name : name)}</b>${f ? " · " + esc(fmtTime(f.time)) : ""} · ${code.split("\n").length} lines. Changed your file? Upload it again.`
+    : `No file yet. Write your code on your computer, save it as <b>${esc(name)}</b>, then upload it.`;
+  $("#codeview").hidden = !has;
+  $("#codepre").textContent = code;
+  updateRunButtons();
 }
 
 /* ---------- problem sheet ---------- */
 function renderTabs() {
-  const tabs = [`<a class="tab${current === 0 ? " on" : ""}" href="#${lab.id}">About</a>`];
+  const inClass = Site.inClass(lab.id); // problems to do in class get a flag; homework gets none
+  const tabs = [`<a class="tab${current === 0 && view === "about" ? " on" : ""}" href="#${lab.id}/about">About</a>`];
   for (const p of lab.problems) {
     const r = stOf(p.num) === "error" ? "fail" : stOf(p.num);
     const mk = r === "pass" ? '<span class="mk pass">✓</span>' : r === "fail" ? '<span class="mk fail">✗</span>' : "";
-    tabs.push(`<a class="tab${current === p.num ? " on" : ""}" href="#${lab.id}/p${p.num}">${p.num} · ${esc(p.fn || p.title)}${mk}</a>`);
+    const flag = inClass.includes(p.num) ? '<span class="flag" title="Do this one in class">⚑</span>' : "";
+    tabs.push(`<a class="tab${current === p.num ? " on" : ""}" href="#${lab.id}/p${p.num}">${flag}${p.num} · ${esc(p.fn || p.title)}${mk}</a>`);
   }
+  if (inClass.length) tabs.push('<span class="tabkey">⚑ = do in class</span>');
   $("#tabs").innerHTML = tabs.join("");
+}
+
+function statusOf(p) {
+  const st = Site.pyStatus(lab.id, p);
+  const map = { pass: ["ok", "✓ Passed"], late: ["part", "✓ Late"], fail: ["bad", "✗ Not passed"], error: ["err", "⚠ Error"], none: ["", "Not run"] };
+  const [cls, text] = map[st.status];
+  return { cls, text };
+}
+
+// "On this website": shown on the About page and at the top of the right column of every problem page.
+function howtoHtml(inColumn) {
+  const L = esc(lab.id);
+  const mine = esc(fileName(current || 1));
+  const steps = SHOW_EDITOR
+    ? `<li>Write your code in the editor, or press <b>Upload .py</b> to use the file from your computer.</li>`
+    : inColumn
+      ? `<li>Write your code on your computer (for example in IDLE or VS Code). Save it as <code>${mine}</code>.</li>
+         <li>Press the blue <b>Upload ${mine}</b> button below. Upload it again after every change.</li>`
+      : `<li>Write your code on your computer (for example in IDLE or VS Code). Each problem has its own file: <code>${L}_p1.py</code> for problem 1, <code>${L}_p2.py</code> for problem 2, and so on.</li>
+         <li>Open a problem. Press the blue <b>Upload</b> button there. Upload the file again after every change.</li>`;
+  return `<b>On this website</b><ol>${steps}
+    <li>Press <b>Run problem ${inColumn ? current : "N"}</b> (or <b>Run all tests</b> for every file you uploaded). Read every <code>FAIL</code> line, fix your code, and run again.</li>
+    <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, press <b>Save result PNG</b>.</li></ol>`;
 }
 
 function renderSheet() {
   const sheet = $("#sheet");
-  if (current === 0) {
+  const isList = current === 0 && view === "list";
+  document.querySelector(".page").classList.toggle("about", current === 0);
+  document.querySelector(".page").classList.toggle("wide", current === 0 && view === "about");
+  sheet.classList.toggle("plain", isList);
+  $("#tabs").style.display = isList ? "none" : "";
+  if (isList) {
+    const rows = [{
+      href: `#${lab.id}/about`, num: 0, title: "About this lab",
+      sub: "How this lab works, the rules, and what to submit. Read this first.", status: { cls: "", text: "Read first" },
+    }].concat(lab.problems.map((p) => ({
+      href: `#${lab.id}/p${p.num}`, num: p.num, title: p.title,
+      sub: `<code>${esc(p.fn)}(${esc((p.params || []).join(", "))})</code> · ${esc(p.when || "")} · ${Site.starsText(p.stars)} · due ${esc(p.due)}`,
+      status: statusOf(p),
+    })));
+    sheet.innerHTML = `<p class="kicker">Week ${lab.week} · ${esc(Site.labNo(lab.id))} · Python</p><h1>${esc(lab.title)}</h1>
+      <p class="lede">Write a function for each problem. Open a problem to upload your <code>${esc(lab.id)}.py</code> and run the tests.</p>
+      ${Site.problemList(rows)}`;
+  } else if (current === 0) {
     sheet.innerHTML = `<p class="kicker">${esc(lab.id.replace("lab", "Lab "))}</p><h1>${esc(lab.title)}</h1>
-      <div class="howto"><b>On this website</b><ol>
-        <li>Write your code on the right, or press <b>Upload .py</b> to use the file from your computer.</li>
-        <li>Press <b>Run all tests</b>. Read every <code>FAIL</code> line, fix your code, and run again.</li>
-        <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, press <b>Save result PNG</b>.</li>
-      </ol></div>${lab.intro}
-      <div class="pager"><span></span><a href="#${lab.id}/p1">Problem 1 →</a></div>`;
+      <div class="howto">${howtoHtml(false)}</div>${lab.intro}`;
   } else {
     const p = lab.problems.find((x) => x.num === current);
     const inClass = /class/i.test(p.when);
-    const prev = current > 1 ? `<a href="#${lab.id}/p${current - 1}">← Problem ${current - 1}</a>` : `<a href="#${lab.id}">← About</a>`;
-    const next = current < lab.problems.length ? `<a href="#${lab.id}/p${current + 1}">Problem ${current + 1} →</a>` : "<span></span>";
     sheet.innerHTML = `<p class="kicker">Problem ${p.num} of ${lab.problems.length}</p><h1>${esc(p.title)}</h1>
-      ${p.when ? `<span class="when${inClass ? " inclass" : ""}">${esc(p.when)}</span>` : ""}<span class="duesm">${"★".repeat(Math.floor(p.stars))}${p.stars % 1 ? "½" : ""} · due ${esc(p.due)}</span>
-      ${p.html}<div class="pager">${prev}${next}</div>`;
+      ${p.when ? `<span class="when${inClass ? " inclass" : ""}">${esc(p.when)}</span>` : ""}<span class="duesm">${Site.starsText(p.stars)} · due ${esc(p.due)}</span>
+      ${p.html}`;
   }
+  $("#howto").innerHTML = howtoHtml(true);
+  if (current > 0) drawUpload();
   $("#runone").textContent = current ? `Run problem ${current}` : "Run one problem";
   updateRunButtons();
   drawNext();
@@ -431,7 +599,20 @@ function drawNext() {
   const why = passed < ic.length
     ? `In class: pass problems ${ic.join(" and ")} (${passed} of ${ic.length} passed).` + (hw.length ? ` Problems ${hw[0].num}–${hw[hw.length - 1].num} are homework, due ${esc(hw[0].due)}.` : "")
     : `In-class problems passed.` + (hw.length ? ` Homework ${hw[0].num}–${hw[hw.length - 1].num} is due ${esc(hw[0].due)}.` : "");
-  $("#labnext").innerHTML = Site.nextBar({ kind: "python", lab: lab.id, week: lab.week }, { why });
+  // Grey Back and green Next walk through About → problem 1 → … → last problem. Only the last one goes on to the next step.
+  const total = lab.problems.length;
+  const here = { kind: "python", lab: lab.id, week: lab.week };
+  const back = current === 0 ? (view === "about" ? { href: `#${lab.id}`, title: "All problems" } : undefined)
+    : current === 1 ? { href: `#${lab.id}/about`, title: "About this lab" }
+    : { href: `#${lab.id}/p${current - 1}`, title: `Problem ${current - 1}` };
+  if (current === total) {
+    // Last problem: the green button goes on to the next step.
+    $("#labnext").innerHTML = Site.nextBar(here, { why, back });
+    return;
+  }
+  const backBtn = Site.backBtn(back || Site.prevStep(here));
+  const goText = current === 0 && view === "list" ? `Start 1. ${esc(lab.problems[0].title)}` : `Next: Problem ${current + 1}`;
+  $("#labnext").innerHTML = `<nav class="site-next"><span class="why">${why}</span>${backBtn}<a class="site-go" href="#${lab.id}/p${current + 1}">${goText} →</a></nav>`;
 }
 
 /* ---------- result card ---------- */
@@ -448,9 +629,17 @@ function drawCard() {
     return `<button type="button" class="chip ${r}" data-p="${p.num}" title="Problem ${p.num}: ${word}"><b>${mark}</b>P${p.num}</button>`;
   }).join("");
   $("#whenrun").textContent = card ? "Tests run: " + fmtTime(card.time) + (card.note ? " · " + card.note : "") : "Not run yet.";
-  $("#stale").classList.toggle("show", !!card && card.hash !== hash(editor.getValue()));
+  $("#stale").classList.toggle("show", staleAny());
   renderTabsMarksOnly();
 }
+
+// A result is stale when the code of that problem changed after the run.
+const isStale = (n) => {
+  const r = card && card.results && card.results[n];
+  const c = codeOf(n);
+  return !!r && c !== null && r.hash !== hash(c);
+};
+const staleAny = () => lab.problems.some((p) => isStale(p.num));
 
 function renderTabsMarksOnly() { renderTabs(); if (document.getElementById("labnext")) drawNext(); }
 
@@ -461,20 +650,24 @@ function fmtTime(t) {
   return `${d.getDate()} ${mon} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
-// One entry per problem: {status: pass | fail | error, detail}
+// One entry per problem: {status: pass | fail | error, detail}. Problems with NO FILE get no entry.
 function parseOutput(out) {
   const results = {};
   const lines = out.split("\n");
   for (let i = 0; i < lines.length; i++) {
-    const m = /^Problem (\d+): \S+\s+(PASS|FAIL|NOT DONE|MISSING)\s*(.*)$/.exec(lines[i]);
+    const m = /^Problem (\d+): \S+\s+(PASS|FAIL|NOT DONE|MISSING|NO FILE)\s*(.*)$/.exec(lines[i]);
     if (!m) continue;
     const num = +m[1], word = m[2];
     const sub = [];
     for (let j = i + 1; j < lines.length && /^\s{4}/.test(lines[j]); j++) sub.push(lines[j].trim());
+    if (word === "NO FILE") continue;
     if (word === "PASS") results[num] = { status: "pass", detail: "" };
     else if (word === "NOT DONE") results[num] = { status: "fail", detail: "returns None (no return yet)" };
     else if (word === "MISSING") results[num] = { status: "fail", detail: "function not found" };
-    else {
+    else if (/could not load/.test(m[3])) {
+      const kind = (/^(\w+(?:Error|Exception|Interrupt)):/.exec(sub[0] || "") || [])[1] || "error";
+      results[num] = { status: "error", detail: "code does not load (" + kind + ")" };
+    } else {
       const crash = sub.find((l) => / -> crashed: /.test(l));
       const wrong = (/\((\d+ of \d+) cases wrong\)/.exec(m[3]) || [])[1];
       results[num] = crash
@@ -488,7 +681,7 @@ function parseOutput(out) {
 function showOutput(out) {
   const html = esc(out).split("\n").map((line) => {
     if (/\sPASS$/.test(line)) return line.replace(/PASS$/, '<span class="pass">PASS</span>');
-    if (/\s(FAIL|NOT DONE|MISSING)\s/.test(line)) return line.replace(/(FAIL|NOT DONE|MISSING)/, '<span class="fail">$1</span>');
+    if (/\s(FAIL|NOT DONE|MISSING|NO FILE|TIMEOUT)\s/.test(line)) return line.replace(/(FAIL|NOT DONE|MISSING|NO FILE|TIMEOUT)/, '<span class="fail">$1</span>');
     if (/^Score:/.test(line)) return `<b>${line}</b>`;
     if (/^(TIMEOUT|Could not load)/.test(line)) return `<span class="warn">${line}</span>`;
     return line;
@@ -498,35 +691,39 @@ function showOutput(out) {
 
 async function runTests(only) {
   if (!runner.ready || runner.job) return;
-  const code = editor.getValue();
-  const h = hash(code);
-  const { out, timeout } = await runner.run(code, only);
-  const now = Date.now();
-  const prev = card && card.hash === h ? card.results : {};
+  // Which problems run: the chosen one, or every problem that has an uploaded file.
+  const nums = only ? [only] : lab.problems.map((p) => p.num).filter(hasCode);
+  if (!nums.length || nums.some((n) => !hasCode(n))) return;
+  const secs = TIME_LIMIT_MS / 1000;
+  const prev = (card && card.results) || {};
   const firstPass = (card && card.firstPass) || {};
-  const allOf = (r) => Object.fromEntries(lab.problems.map((p) => [p.num, Object.assign({}, r)]));
-  let results, note = "";
-  if (timeout) {
-    const secs = TIME_LIMIT_MS / 1000;
-    showOutput(`TIMEOUT: your code ran for more than ${secs} seconds and was stopped.\nDo you have a loop that never ends? Check the condition of every while loop.`);
-    const r = { status: "error", detail: "timeout (a loop that never ends?)" };
-    results = only ? { ...prev, [only]: r } : allOf(r);
-    note = "timeout";
-  } else {
-    showOutput(out);
-    const got = parseOutput(out);
-    if (/^Could not load/m.test(out)) {
-      results = allOf({ status: "error", detail: "code does not load (" + ((/(\w+Error)/.exec(out) || [])[1] || "error") + ")" });
-      note = "code does not load";
+  const got = {}, codes = {}, text = [];
+  let passed = 0, note = "";
+  // One run per problem: a loop that never ends (or a broken file) only fails its own problem.
+  for (const p of lab.problems) {
+    const n = p.num, label = ("Problem " + n + ": " + p.fn).padEnd(24);
+    if (!nums.includes(n)) { if (!only) text.push(label + " NO FILE  (" + fileName(n) + " not uploaded yet)"); continue; }
+    await runner.whenReady();
+    codes[n] = codeOf(n);
+    const { out, timeout } = await runner.run({ [fileName(n)]: codes[n] }, n);
+    if (timeout) {
+      got[n] = { status: "error", detail: "timeout (a loop that never ends?)" };
+      text.push(label + " TIMEOUT  (ran for more than " + secs + " seconds and was stopped)\n    Do you have a loop that never ends? Check the condition of every while loop.");
+      note = "timeout";
     } else {
-      results = only ? { ...prev, ...got } : got;
+      Object.assign(got, parseOutput(out));
+      text.push(out.split("\n").filter((l) => !/^-{10,}$/.test(l) && !/^Score:/.test(l)).join("\n").trimEnd());
     }
+    if (got[n] && got[n].status === "pass") passed++;
   }
+  showOutput(text.join("\n") + "\n" + "-".repeat(40) + "\nScore: " + passed + "/" + nums.length);
+  const now = Date.now();
+  const results = { ...prev };
+  nums.forEach((n) => { if (got[n]) results[n] = { ...got[n], time: now, hash: hash(codes[n]) }; });
   for (const k of Object.keys(results)) {
-    results[k].time = results[k].time || now;
     if (results[k].status === "pass" && !firstPass[k]) firstPass[k] = now;
   }
-  card = { hash: h, time: now, results, note, firstPass };
+  card = { time: now, results, note, firstPass };
   saveCard(lab.id, card);
   drawCard();
 }
@@ -536,7 +733,7 @@ function savePng() {
   const msg = (t) => { $("#msg").textContent = t; };
   const sid = Site.sid();
   if (!card) { msg("Run the tests first."); return; }
-  if (card.hash !== hash(editor.getValue())) { msg("Your code changed. Run the tests again first."); return; }
+  if (staleAny()) { msg("Your code changed. Run the tests again first."); return; }
   msg("");
   const W = 720, H = 300, S = 2;
   const c = document.createElement("canvas");
@@ -576,7 +773,7 @@ function savePng() {
   });
   g.textAlign = "left"; g.fillStyle = "#5b6472"; g.font = `400 14px ${F}`;
   g.fillText("Tests run: " + fmtTime(card.time) + (card.note ? " · " + card.note : ""), 28, 240);
-  g.fillText("Code fingerprint: " + card.hash, 28, 262);
+  g.fillText("Code fingerprint: " + hash(lab.problems.map((p) => ((card.results[p.num] || {}).hash || "-")).join(",")), 28, 262);
   c.toBlob((blob) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -591,20 +788,32 @@ function downloadPy() {
   const blob = new Blob([editor.getValue()], { type: "text/x-python" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = lab.id + ".py";
+  a.download = fileName(current);
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-function isUntouched() { const v = editor.getValue(); return !v.trim() || v === lab.starter; }
+function isUntouched() { const v = editor.getValue(); return !v.trim() || v === ((lab.starters && lab.starters[current]) || ""); }
 
 function uploadPy(file) {
-  if (!file) return;
+  if (!file || current === 0) return;
+  const n = current, want = fileName(n);
+  // A file made for another problem: stop, so a student does not upload it to the wrong page.
+  const other = /_p(\d+)\.py$/i.exec(file.name);
+  if (other && +other[1] !== n && lab.problems.some((p) => p.num === +other[1])) {
+    $("#output").textContent = `That file is ${file.name}. This page is for problem ${n}, so upload ${want} here.`;
+    return;
+  }
   const r = new FileReader();
   r.onload = () => {
-    if (!isUntouched() && !confirm(`Replace the code in the editor with ${file.name}?`)) return;
-    editor.setValue(String(r.result).replace(/\r\n/g, "\n"));
-    $("#output").textContent = `Loaded ${file.name}. Press Run all tests.`;
+    if (SHOW_EDITOR && !isUntouched() && !confirm(`Replace the code in the editor with ${file.name}?`)) return;
+    const code = String(r.result).replace(/\r\n/g, "\n");
+    saveCode(n, code);
+    Site.set("pyfile", ckey(n), { name: file.name, time: Date.now() });
+    loadEditor(n);
+    drawUpload();
+    drawCard();
+    $("#output").textContent = `Loaded ${file.name}. Press Run problem ${n}.`;
   };
   r.readAsText(file);
 }
@@ -612,17 +821,14 @@ function uploadPy(file) {
 /* ---------- lab switching + routing ---------- */
 function openLab(id) {
   lab = labById(id);
-  $("#fname").textContent = lab.id + ".py";
-  $("#crumb").innerHTML = `Week ${lab.week} › <b>${esc(Site.labNo(lab.id))} · Python</b>`;
-  const saved = loadCode(lab.id);
-  editor.setValue(typeof saved === "string" ? saved : lab.starter);
-  editor.clearHistory();
+  $("#nav").innerHTML = Site.sideNav({ kind: "python", lab: lab.id });
   card = loadCard(lab.id);
   $("#output").textContent = "";
 }
 
+let lastProblem = -1;
 function route() {
-  const m = location.hash.match(/^#(lab\d\d)(?:\/p(\d+))?$/);
+  const m = location.hash.match(/^#(lab\d\d)(?:\/(?:p(\d+)|(about)))?$/);
   const id = m ? m[1] : LABS[0].id;
   const want = LABS.find((l) => l.id === id) || LABS[0];
   if (!Site.isOpen(want.week)) {
@@ -632,6 +838,9 @@ function route() {
   if (id !== lab.id || !editor.__opened) { openLab(id); editor.__opened = true; }
   const num = m && m[2] ? +m[2] : 0;
   current = lab.problems.some((p) => p.num === num) ? num : 0;
+  view = m && m[3] ? "about" : "list";
+  if (current !== lastProblem) { $("#output").textContent = ""; lastProblem = current; }
+  if (current > 0) loadEditor(current);
   renderSheet();
   drawCard();
   window.scrollTo({ top: 0 });
@@ -640,11 +849,16 @@ function route() {
 /* ---------- start ---------- */
 function start() {
 $("#who").innerHTML = Site.whoHtml();
+Site.initSide(document.querySelector(".app"), $("#sideHide"), $("#sideShow"));
 $("#upload").addEventListener("click", () => $("#filein").click());
+const drop = $("#drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("over")));
+drop.addEventListener("drop", (e) => { e.preventDefault(); uploadPy(e.dataTransfer.files[0]); });
 $("#filein").addEventListener("change", (e) => { uploadPy(e.target.files[0]); e.target.value = ""; });
 $("#download").addEventListener("click", downloadPy);
 $("#reset").addEventListener("click", () => {
-  if (isUntouched() || confirm("Delete your code and start again from the empty starter file?")) editor.setValue(lab.starter);
+  if (current > 0 && (isUntouched() || confirm("Delete your code and start again from the empty starter file?"))) editor.setValue((lab.starters && lab.starters[current]) || "");
 });
 $("#runall").addEventListener("click", () => runTests(0));
 $("#runone").addEventListener("click", () => runTests(current));

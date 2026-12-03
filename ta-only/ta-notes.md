@@ -1,6 +1,6 @@
 # Lab 01 — TA notes
 
-For TAs only. Answer key: `lab01_solution.py`. Flowchart answers for problems 1–2: `lab01_flowcharts/p1.json`, `p2.json` (Sandbox → **Open .json**).
+For TAs only. Answer key: the folder `lab01_solution/` (one file per problem, `lab01_p1.py` … `lab01_p6.py`). Flowchart answers for problems 1–2: `lab01_flowcharts/p1.json`, `p2.json` (Sandbox → **Open .json**).
 
 ## How to coach a stuck student
 
@@ -22,7 +22,9 @@ If their flowchart runs but the test fails: ask them to type the failing call fr
 | `FAIL ... expected 'A', got 'B+'` | Wrong branch | "Which diamond decided this? Step through it with that value." |
 | `crashed: TypeError` | Usually `input()` left in, or a string mixed with a number | "Show me the line Python is talking about." |
 | `MISSING` | Function renamed | "Does the name match the lab sheet exactly?" |
-| `Could not load lab01.py` | Syntax error | Read the line number in the message together. |
+| `could not load lab01_p3.py` | Syntax error, or `input()` at the top of the file | Read the line number in the message together. Only that problem fails; the others still run. |
+| `NO FILE` | The file for that problem is not uploaded / not in the folder | "Is the file named exactly `lab01_p3.py`?" |
+| `TIMEOUT` (web only) | A loop that never ends | "Which `while` can never become False?" |
 
 ## Per problem
 
@@ -58,8 +60,8 @@ If their flowchart runs but the test fails: ask them to type the failing call fr
 
 - The student ID and function name are printed at the top of the picture.
 - Each diamond holds one clear question; True goes left, False goes right.
-- The flowchart and the Python in `lab01.py` should match block for block. If the Python passes but the flowchart is very different, ask the student to explain one branch.
+- The flowchart and the Python in `lab01_p1.py` / `lab01_p2.py` should match block for block. If the Python passes but the flowchart is very different, ask the student to explain one branch.
 
 ## Running the tests on the answer key
 
-Copy `lab01_solution.py` to a scratch folder as `lab01.py` together with `test_lab01.py`, then run `python test_lab01.py`. Expected: `Score: 6/6`.
+Copy the six files of `lab01_solution/` to a scratch folder together with `lab01/test_lab01.py` (never commit the copy), then run `python test_lab01.py`. Expected: `Score: 6/6`.

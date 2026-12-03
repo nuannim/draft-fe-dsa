@@ -10,8 +10,14 @@
 //   lessons  Flowchart Lab lessons (ids from flowchart-web/index.html)
 //   flow     Lab Flowchart: draw problems in the Sandbox, checked with
 //            the test cases of labNN (problems = which ones)
-//   python   Python Lab: write labNN.py and run the tests in the browser
+//   python   Python Lab: write labNN_p1.py ... (one file per problem) and run the tests in the browser
 // ===================================================================
+// Lesson titles for the menu on pages that do not hold the lessons (Python Lab).
+// Keep in sync with LESSONS in flowchart-web/index.html (that page uses its own titles).
+window.SITE_LESSON_TITLES = {
+  "lesson-1": "What is a flowchart?", "lesson-2": "Sequence and variables", "lesson-3": "Decisions: if / else",
+  "lesson-4": "Functions: input → output", "lesson-5": "Loops: while", "lesson-6": "From problem to flowchart",
+};
 window.SITE_CONFIG = {
   openWeeks: 1,
   weeks: [

@@ -3,11 +3,12 @@ Build lab-data.js from the lab folders.
 
     python tools/build_lab_data.py
 
-Reads every labNN/ folder that has labNN.md, labNN.py and test_labNN.py and
-writes lab-data.js at the repo root. The website reads it:
+Reads every labNN/ folder that has labNN.md, test_labNN.py and one starter file
+per problem (labNN_p1.py, labNN_p2.py, ...) and writes lab-data.js at the repo
+root. The website reads it:
   - index.html        (Roadmap, Results: titles, stars, deadlines)
   - flowchart-web/    (Lab Flowchart: problem text + test cases)
-  - lab-web/          (Python Lab: problem text, starter file, test file)
+  - lab-web/          (Python Lab: problem text, starter files, test file)
 
 Run it again every time you change a file in lab*/.
 Python 3 only. Nothing to install.
@@ -247,11 +248,21 @@ def find_labs():
     labs = {}
     for folder in sorted(ROOT.glob("lab[0-9][0-9]")):
         lab = folder.name
-        md, py, test = folder / (lab + ".md"), folder / (lab + ".py"), folder / ("test_" + lab + ".py")
-        if not (md.exists() and py.exists() and test.exists()):
-            print("skip %s (needs %s, %s, %s)" % (lab, md.name, py.name, test.name))
+        md, test = folder / (lab + ".md"), folder / ("test_" + lab + ".py")
+        if not (md.exists() and test.exists()):
+            print("skip %s (needs %s and %s)" % (lab, md.name, test.name))
             continue
         title, intro, problems = split_sheet(md.read_text(encoding="utf-8"), lab)
+        starters, missing = {}, []
+        for p in problems:
+            f = folder / ("%s_p%d.py" % (lab, p["num"]))
+            if f.exists():
+                starters[str(p["num"])] = f.read_text(encoding="utf-8")
+            else:
+                missing.append(f.name)
+        if missing:
+            print("skip %s (missing starter files: %s)" % (lab, ", ".join(missing)))
+            continue
         cases = load_cases(folder, lab)
         for p in problems:
             p["cases"] = cases.get(p["fn"], [])
@@ -262,7 +273,7 @@ def find_labs():
             "title": title,
             "intro": intro,
             "problems": problems,
-            "starter": py.read_text(encoding="utf-8"),
+            "starters": starters,
             "test": test.read_text(encoding="utf-8"),
         }
         print("%s: %d problems  (%s)" % (lab, len(problems), title.encode("ascii", "replace").decode()))

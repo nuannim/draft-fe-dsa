@@ -13,11 +13,11 @@ You will **not** use `input()` in this lab. Each problem is a **function**. It g
 1. Read the problem. Write down the **inputs** (parameters) and the **output** (what you return).
 2. Work out 2–3 examples by hand.
 3. Draw the flowchart in the **Sandbox** of the Flowchart Lab website. Run it with the examples.
-4. Translate the flowchart into Python, one block at a time, in `lab01.py`.
+4. Translate the flowchart into Python, one block at a time. Each problem has its own file: `lab01_p1.py` for problem 1, `lab01_p2.py` for problem 2, and so on.
 5. Run the tests:
 
    ```
-   python test_lab01.py        # all problems
+   python test_lab01.py        # all problems you have files for
    python test_lab01.py 2      # only problem 2
    ```
 
@@ -33,8 +33,8 @@ You will **not** use `input()` in this lab. Each problem is a **function**. It g
 
 | Problem | When | Submit |
 |---|---|---|
-| 1, 2 | **In class** | Flowchart PNG from the Sandbox (type your student ID first) **and** `lab01.py` |
-| 3, 4, 5, 6 | **Homework** | `lab01.py` |
+| 1, 2 | **In class** | Flowchart PNG from the Sandbox (type your student ID first) **and** `lab01_p1.py`, `lab01_p2.py` |
+| 3, 4, 5, 6 | **Homework** | `lab01_p3.py`, `lab01_p4.py`, `lab01_p5.py`, `lab01_p6.py` |
 
 Name the PNG files `p1_<studentID>.png` and `p2_<studentID>.png`.
 

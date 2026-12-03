@@ -20,12 +20,13 @@ Each lab: 6 problems — 2 submitted **in class**, 4 as **homework**.
 ```
 lab01/
   lab01.md          problem sheet (English) with 3 hints per problem
-  lab01.py          starter file: students write the function bodies here
+  lab01_p1.py ...   one starter file per problem (lab01_p1.py to lab01_p6.py):
+                    students write the function in each file
   test_lab01.py     tests: python test_lab01.py  (or: python test_lab01.py 3)
 flowchart-web/
   index.html        Flowchart Lab: 6 lessons + Sandbox (open in any browser, works offline)
 ta-only/
-  lab01_solution.py answer key
+  lab01_solution/   answer key, one file per problem (same names as the starter files)
   lab01_flowcharts/ answer flowcharts for problems 1–2 (open in the Sandbox)
   ta-notes.md       common mistakes and coaching questions
 ```
