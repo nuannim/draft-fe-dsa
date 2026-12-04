@@ -1,0 +1,51 @@
+{
+  "format": "flowchart-lab/1",
+  "name": "is_harshad",
+  "params": [
+    "n"
+  ],
+  "body": [
+    {
+      "t": "assign",
+      "target": "total",
+      "expr": "0"
+    },
+    {
+      "t": "assign",
+      "target": "m",
+      "expr": "n"
+    },
+    {
+      "t": "while",
+      "cond": "m > 0",
+      "body": [
+        {
+          "t": "assign",
+          "target": "total",
+          "expr": "total + m % 10"
+        },
+        {
+          "t": "assign",
+          "target": "m",
+          "expr": "m // 10"
+        }
+      ]
+    },
+    {
+      "t": "if",
+      "cond": "n % total == 0",
+      "yes": [
+        {
+          "t": "return",
+          "expr": "True"
+        }
+      ],
+      "no": [
+        {
+          "t": "return",
+          "expr": "False"
+        }
+      ]
+    }
+  ]
+}

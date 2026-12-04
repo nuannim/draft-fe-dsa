@@ -1,0 +1,45 @@
+{
+  "format": "flowchart-lab/1",
+  "name": "to_binary",
+  "params": [
+    "n"
+  ],
+  "body": [
+    {
+      "t": "if",
+      "cond": "n == 0",
+      "yes": [
+        {
+          "t": "return",
+          "expr": "\"0\""
+        }
+      ],
+      "no": []
+    },
+    {
+      "t": "assign",
+      "target": "bits",
+      "expr": "\"\""
+    },
+    {
+      "t": "while",
+      "cond": "n > 0",
+      "body": [
+        {
+          "t": "assign",
+          "target": "bits",
+          "expr": "str(n % 2) + bits"
+        },
+        {
+          "t": "assign",
+          "target": "n",
+          "expr": "n // 2"
+        }
+      ]
+    },
+    {
+      "t": "return",
+      "expr": "bits"
+    }
+  ]
+}

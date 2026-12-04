@@ -187,7 +187,8 @@ def convert(md):
 # ------------------------------------------------------------------
 
 PROBLEM_HEAD = re.compile(r"^##\s+Problem\s+(\d+)\s*[—–-]\s*(.*)$")
-META = re.compile(r"<!--\s*stars:\s*([\d.]+)\s*·\s*due:\s*(\d{4}-\d\d-\d\d \d\d:\d\d)\s*-->")
+# "· speed" at the end marks a problem with a big test that only fast (good Big-O) code passes in time.
+META = re.compile(r"<!--\s*stars:\s*([\d.]+)\s*·\s*due:\s*(\d{4}-\d\d-\d\d \d\d:\d\d)\s*(·\s*speed\s*)?-->")
 
 
 def split_sheet(md, lab):
@@ -222,9 +223,16 @@ def split_sheet(md, lab):
             sys.exit("%s problem %d: stars must be 0-5 in steps of 0.5" % (lab, p["num"]))
         p["stars"] = stars
         p["due"] = meta.group(2)
+        p["speed"] = bool(meta.group(3))
         fn = re.search(r"```python\s*\ndef\s+(\w+)\s*\(([^)]*)\)", body)
-        p["fn"] = fn.group(1) if fn else ""
-        p["params"] = [x.strip() for x in fn.group(2).split(",") if x.strip()] if fn else []
+        cls = re.search(r"```python\s*\nclass\s+(\w+)\s*:\s*\n\s+def\s+__init__\s*\(\s*self\s*,?([^)]*)\)", body)
+        if cls:  # a class problem: fn = class name, params = the __init__ parameters after self
+            p["kind"] = "class"
+            p["fn"] = cls.group(1)
+            p["params"] = [x.strip() for x in cls.group(2).split(",") if x.strip()]
+        else:
+            p["fn"] = fn.group(1) if fn else ""
+            p["params"] = [x.strip() for x in fn.group(2).split(",") if x.strip()] if fn else []
         p["html"] = convert(body)
     return title, convert("\n".join(intro)), problems
 
@@ -240,8 +248,21 @@ def load_cases(folder, lab):
     finally:
         sys.path.remove(str(folder))
         sys.modules.pop(lab, None)
-    return {name: [{"args": [repr(a) for a in args], "expect": repr(exp)} for args, exp in cases]
-            for name, cases in mod.PROBLEMS}
+    # Only small function cases go into lab-data.js (the Flowchart Lab and "Draw it first?" use them).
+    # Class problems and big inputs (problem 5 of lab03 has 100,000 numbers) stay in the test file only.
+    out = {}
+    for name, cases in mod.PROBLEMS:
+        small = []
+        if name[:1].isupper():  # a class problem
+            out[name] = small
+            continue
+        for case in cases:
+            args, exp = case
+            item = {"args": [repr(a) for a in args], "expect": repr(exp)}
+            if sum(len(a) for a in item["args"]) + len(item["expect"]) <= 300:
+                small.append(item)
+        out[name] = small
+    return out
 
 
 def find_labs():
@@ -266,7 +287,7 @@ def find_labs():
         cases = load_cases(folder, lab)
         for p in problems:
             p["cases"] = cases.get(p["fn"], [])
-            if not p["cases"]:
+            if not p["cases"] and p.get("kind") != "class":
                 print("  warning: %s problem %d (%s) has no test cases" % (lab, p["num"], p["fn"]))
         labs[lab] = {
             "id": lab,

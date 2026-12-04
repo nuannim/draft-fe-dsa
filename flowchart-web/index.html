@@ -13,16 +13,16 @@
   --page-w:860px; /* every page and box is this wide: lesson text, flowchart boxes, lab list, Sandbox */
   --sans:"IBM Plex Sans Thai Looped","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   --mono:"IBM Plex Mono",Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;
-  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e3e6eb; --soft:#eef0f4;
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#4b5462; --line:#cfd5de; --soft:#e4e8ef;
   --accent:#4338ca; --accent-ink:#ffffff; --ok:#1f8a4c; --ok-soft:#e5f5eb; --bad:#c3313d; --bad-soft:#fbe7e8;
-  --warn-soft:#fff4d6; --code:#f3f4f7; --chart:#fbfcfd; --dot:#e1e4ea;
+  --warn-soft:#fff4d6; --code:#edf0f5; --chart:#fbfcfd; --dot:#e1e4ea;
   --py-k:#8a3fb8; --py-s:#1f7a43; --py-n:#b3541e; --py-c:#4338ca; --py-b:#0f6f84;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#9aa3b2; --line:#2a2f38; --soft:#20242c;
+    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#a7b0bf; --line:#3a414d; --soft:#272c37;
     --accent:#818cf8; --accent-ink:#0f1115; --ok:#5ccb8b; --ok-soft:#183324; --bad:#ff7b84; --bad-soft:#3a1e22;
-    --warn-soft:#3a3218; --code:#1c2028; --chart:#13161b; --dot:#232833;
+    --warn-soft:#3a3218; --code:#232833; --chart:#13161b; --dot:#232833;
     --py-k:#d39bff; --py-s:#7fd6a0; --py-n:#ffb07a; --py-c:#a5b4fc; --py-b:#6fd3e6;
   }
 }
@@ -71,8 +71,13 @@ button{font:inherit;color:inherit}
 .lab-problem details{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
 .lab-problem summary{cursor:pointer}
 .lab-problem .tw{overflow-x:auto}
-.checklist{list-style:none;margin:0 0 12px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:15px}
-.checklist li{padding:3px 0}
+.checklist{list-style:none;margin:0 0 10px;padding:8px 12px;background:var(--t-bg);border:1px solid var(--t-line);border-radius:10px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.checklist li{padding:2px 0}
+.checklist li.h{font-weight:700}
+.lab-brief{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 4px;margin:0 0 14px}
+.lab-brief > p{margin:10px 0}
+.lab-brief .tw{overflow-x:auto}
+.lab-brief .lab-problem{border:0;padding:0;margin:0;background:none;border-radius:0;border-top:1px solid var(--line)}
 .checklist .y{color:var(--ok);font-weight:600}
 .checklist .n{color:var(--muted)}
 
@@ -98,6 +103,8 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .sh-output{background:#e6f6ec;border-color:#2b8a52;transform:skewX(-18deg)}
 .sh-if{width:20px;height:20px;background:#fde9ee;border-color:#c23c62;transform:rotate(45deg);margin:0 5px}
 .sh-while{width:20px;height:20px;background:#efe8fd;border-color:#6f49c0;transform:rotate(45deg);margin:0 5px}
+.sh-for{width:30px;height:18px;border:none;background:#0f8b8d;clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%);position:relative}
+.sh-for::after{content:'';position:absolute;inset:2px;background:#e3f5f4;clip-path:inherit}
 .sh-ret{border-radius:10px;background:#e7efff;border-color:#3567c9;border-style:double;border-width:4px}
 
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:22px 0}
@@ -192,7 +199,7 @@ html{scrollbar-color:var(--line) transparent;accent-color:var(--accent)}
 .outbox{margin:0;white-space:pre-wrap}
 .pycode{margin:0;padding:8px 0;font-size:13.5px;background:var(--code)}
 .pycode .ln{display:block;padding:0 10px;white-space:pre}
-.pycode .ln.on{background:var(--warn-soft);box-shadow:inset 3px 0 0 #f59e0b}
+.pycode .ln.on{background:var(--warn-soft)}
 .py-k{color:var(--py-k);font-weight:600}.py-s{color:var(--py-s)}.py-n{color:var(--py-n)}.py-c{color:var(--py-c);font-weight:600}.py-b{color:var(--py-b)}
 .pyhidden{background:var(--soft);border-radius:10px;padding:12px;margin-top:2px}
 .pyhidden p{margin:0 0 10px}
@@ -303,6 +310,7 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
   <button type="button" data-type="output"><span class="shape sh-output"></span>Print<small>print(…)</small></button>
   <button type="button" data-type="if"><span class="shape sh-if"></span>If / else<small>if …:</small></button>
   <button type="button" data-type="while"><span class="shape sh-while"></span>While loop<small>while …:</small></button>
+  <button type="button" data-type="for"><span class="shape sh-for"></span>For loop<small>for … in …:</small></button>
   <button type="button" data-type="return"><span class="shape sh-ret"></span>Return<small>return …</small></button>
 </div>
 
@@ -678,10 +686,11 @@ function evalLiteral(src) { return evaluate(parseExpr(src), new Map()); }
 
 // ---------- program model ----------
 // program = { name, params:[...], body:[stmt] }
-// stmt    = assign{target,expr} | output{expr} | if{cond,yes,no} | while{cond,body} | return{expr}
+//         or { script: true, name: 'program', params: [], body } = a plain program with no function (Start … End, no def / return)
+// stmt    = assign{target,expr} | output{expr} | if{cond,yes,no} | while{cond,body} | for{target,iter,body} | return{expr}
 let idCounter = 0;
 function withIds(p) {
-  const walk = l => l.forEach(s => { s.id = 'b' + (++idCounter); if (s.t === 'if') { walk(s.yes); walk(s.no); } if (s.t === 'while') walk(s.body); });
+  const walk = l => l.forEach(s => { s.id = 'b' + (++idCounter); if (s.t === 'if') { walk(s.yes); walk(s.no); } if (s.t === 'while' || s.t === 'for') walk(s.body); });
   walk(p.body); return p;
 }
 const stripIds = p => JSON.parse(JSON.stringify(p, (k, v) => k === 'id' ? undefined : v));
@@ -689,13 +698,13 @@ function findStmt(list, id) {
   for (let i = 0; i < list.length; i++) {
     const s = list[i];
     if (s.id === id) return { s, list, i };
-    const kids = s.t === 'if' ? [s.yes, s.no] : s.t === 'while' ? [s.body] : [];
+    const kids = s.t === 'if' ? [s.yes, s.no] : (s.t === 'while' || s.t === 'for') ? [s.body] : [];
     for (const k of kids) { const r = findStmt(k, id); if (r) return r; }
   }
   return null;
 }
 function countInside(s) {
-  const kids = s.t === 'if' ? s.yes.concat(s.no) : s.t === 'while' ? s.body : [];
+  const kids = s.t === 'if' ? s.yes.concat(s.no) : (s.t === 'while' || s.t === 'for') ? s.body : [];
   return kids.reduce((n, k) => n + 1 + countInside(k), 0);
 }
 const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -715,9 +724,11 @@ function validProgram(p) {
       case 'output': case 'return': return okStr(s.expr);
       case 'if': return okStr(s.cond) && okList(s.yes) && okList(s.no);
       case 'while': return okStr(s.cond) && okList(s.body);
+      case 'for': return okStr(s.target) && okStr(s.iter) && okList(s.body);
     }
     return false;
   }
+  if (p && p.script === true) return Array.isArray(p.params) && !p.params.length && okList(p.body);
   return !!p && okStr(p.name) && !checkIdent(p.name, 'name') && Array.isArray(p.params) && p.params.every(x => okStr(x) && !checkIdent(x, 'p')) && okList(p.body);
 }
 
@@ -725,7 +736,7 @@ function validProgram(p) {
 class ReturnSignal { constructor(v) { this.v = v; } }
 const MAX_STEPS = 10000;
 function tick(ctx) {
-  if (++ctx.steps > MAX_STEPS) throw new PyError('InfiniteLoop', `stopped after ${MAX_STEPS.toLocaleString('en-US')} steps. This is probably a loop that never ends: check that a block inside the loop changes the condition.`);
+  if (++ctx.steps > MAX_STEPS) throw new PyError('InfiniteLoop', `stopped after ${MAX_STEPS.toLocaleString('en-US')} steps. A loop probably never ends (check that a block inside it changes the condition), or it runs too many times.`);
 }
 function evalIn(s, src, ctx, list) {
   try { return list ? parseExprList(src).map(n => evaluate(n, ctx.env)) : evaluate(parseExpr(src), ctx.env); }
@@ -757,6 +768,35 @@ function* execStmt(s, ctx) {
       }
       break;
     }
+    case 'for': {
+      // Python reads range(...) or the string once, before the first round.
+      let next;
+      try {
+        const n = parseExpr(s.iter);
+        if (n.t === 'call' && n.name === 'range') {
+          const a = n.args.map(x => evaluate(x, ctx.env));
+          if (a.length < 1 || a.length > 3) throw new PyError('TypeError', `range() takes 1 to 3 numbers (${a.length} given)`);
+          for (const v of a) if (!(isInt(v) || isBool(v))) throw new PyError('TypeError', `range() needs whole numbers (int), not '${typeName(v)}'`);
+          const [start, stop, step] = a.length === 1 ? [0n, toInt(a[0]), 1n] : [toInt(a[0]), toInt(a[1]), a.length === 3 ? toInt(a[2]) : 1n];
+          if (step === 0n) throw new PyError('ValueError', 'the step of range() cannot be 0');
+          let i = start;
+          next = () => { if (step > 0n ? i < stop : i > stop) { const v = i; i += step; return { v }; } return null; };
+        } else {
+          const v = evaluate(n, ctx.env);
+          if (!isStr(v)) throw new PyError('TypeError', `a For block can go over range(...) or a string, not '${typeName(v)}'`);
+          const chars = [...v]; let k = 0;
+          next = () => k < chars.length ? { v: chars[k++] } : null;
+        }
+      } catch (e) { if (e instanceof PyError && !e.blockId) e.blockId = s.id; throw e; }
+      for (;;) {
+        const it = next();
+        if (!it) { yield { id: s.id, msg: `no more values in ${s.iter}, so leave the loop`, branch: false, ctx }; break; }
+        ctx.env.set(s.target, it.v);
+        yield { id: s.id, msg: `${s.target} = ${repr(it.v)}, so run the loop body`, changed: s.target, branch: true, ctx };
+        yield* execList(s.body, ctx); tick(ctx);
+      }
+      break;
+    }
     case 'return': {
       const v = evalIn(s, s.expr, ctx);
       yield { id: s.id, msg: `return ${repr(v)}`, ctx }; throw new ReturnSignal(v);
@@ -766,13 +806,13 @@ function* execStmt(s, ctx) {
 function* runProgram(prog, args) {
   const ctx = { env: new Map(), steps: 0, out: [] };
   prog.params.forEach((p, i) => ctx.env.set(p, args[i]));
-  yield { id: 'start', msg: `call ${prog.name}(${args.map(repr).join(', ')})`, ctx };
+  yield { id: 'start', msg: prog.script ? 'start the program' : `call ${prog.name}(${args.map(repr).join(', ')})`, ctx };
   let result = null, returned = false;
   try { yield* execList(prog.body, ctx); }
   catch (e) { if (e instanceof ReturnSignal) { result = e.v; returned = true; } else throw e; }
   yield {
     id: 'end', ctx, done: true, result,
-    msg: returned ? `${prog.name} returned ${repr(result)}` : `reached the end without a Return block, so ${prog.name} returned None`,
+    msg: prog.script ? (returned ? 'the program stopped at a Return block' : 'the program reached End') : returned ? `${prog.name} returned ${repr(result)}` : `reached the end without a Return block, so ${prog.name} returned None`,
   };
 }
 function runToEnd(prog, args) {
@@ -783,15 +823,16 @@ function runToEnd(prog, args) {
 
 // ---------- Python generation ----------
 function toPython(prog) {
-  const lines = [{ text: `def ${prog.name}(${prog.params.join(', ')}):`, id: 'start' }];
+  const lines = prog.script ? [] : [{ text: `def ${prog.name}(${prog.params.join(', ')}):`, id: 'start' }];
   const pad = d => '    '.repeat(d);
-  function list(l, d) { if (!l.length) { lines.push({ text: pad(d) + 'pass' }); return; } l.forEach(s => stmt(s, d)); }
+  function list(l, d) { if (!l.length) { lines.push({ text: pad(d) + (d === 0 ? '# no blocks yet' : 'pass') }); return; } l.forEach(s => stmt(s, d)); }
   function stmt(s, d) {
     switch (s.t) {
       case 'assign': lines.push({ text: `${pad(d)}${s.target} = ${s.expr}`, id: s.id }); break;
       case 'output': lines.push({ text: `${pad(d)}print(${s.expr})`, id: s.id }); break;
       case 'return': lines.push({ text: `${pad(d)}return ${s.expr}`, id: s.id }); break;
       case 'while': lines.push({ text: `${pad(d)}while ${s.cond}:`, id: s.id }); list(s.body, d + 1); break;
+      case 'for': lines.push({ text: `${pad(d)}for ${s.target} in ${s.iter}:`, id: s.id }); list(s.body, d + 1); break;
       case 'if': {
         lines.push({ text: `${pad(d)}if ${s.cond}:`, id: s.id }); list(s.yes, d + 1);
         let no = s.no;
@@ -801,10 +842,10 @@ function toPython(prog) {
       }
     }
   }
-  list(prog.body, 1);
+  list(prog.body, prog.script ? 0 : 1);
   return lines;
 }
-const PY_RE = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(def|if|elif|else|while|return|and|or|not|pass)\b|\b(True|False|None)\b|\b(\d+\.?\d*(?:[eE][+-]?\d+)?)\b|\b(print|abs|len|int|float|str|round|min|max|bool)\b(?=\()/g;
+const PY_RE = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(def|if|elif|else|while|for|in|return|and|or|not|pass)\b|\b(True|False|None)\b|\b(\d+\.?\d*(?:[eE][+-]?\d+)?)\b|\b(print|abs|len|int|float|str|round|min|max|bool|range)\b(?=\()/g;
 function hlPy(line) {
   let out = '', last = 0;
   line.replace(PY_RE, (m, s, kw, c, num, bi, off) => {
@@ -821,13 +862,13 @@ const FONT_FAMILY = 'Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace';
 const PAL_LIGHT = {
   line: '#6b7280', text: '#1d2127', sub: '#6b7280', bg: '#ffffff',
   term: ['#e7efff', '#3567c9'], assign: ['#fff6dc', '#c18a00'], output: ['#e6f6ec', '#2b8a52'],
-  ifc: ['#fde9ee', '#c23c62'], whilec: ['#efe8fd', '#6f49c0'], ret: ['#e7efff', '#3567c9'],
+  ifc: ['#fde9ee', '#c23c62'], whilec: ['#efe8fd', '#6f49c0'], forc: ['#e3f5f4', '#0f8b8d'], ret: ['#e7efff', '#3567c9'],
   active: '#f59e0b', activeFill: '#fff1bf', error: '#dc2626', errorFill: '#fde2e2', plusFill: '#ffffff', plusStroke: '#8e96a3',
 };
 const PAL_DARK = {
   line: '#8d96a3', text: '#ecebe7', sub: '#a3abb6', bg: '#1c1f24',
   term: ['#1d2c4a', '#7aa2ff'], assign: ['#3a2f12', '#e0b43c'], output: ['#15331f', '#5ccb8b'],
-  ifc: ['#3d1a25', '#f07aa0'], whilec: ['#2a2145', '#ab8cf5'], ret: ['#1d2c4a', '#7aa2ff'],
+  ifc: ['#3d1a25', '#f07aa0'], whilec: ['#2a2145', '#ab8cf5'], forc: ['#12302f', '#4fd1c5'], ret: ['#1d2c4a', '#7aa2ff'],
   active: '#fbbf24', activeFill: '#4a3a10', error: '#ff6b6b', errorFill: '#4a1c1f', plusFill: '#23272d', plusStroke: '#8d96a3',
 };
 const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -845,6 +886,7 @@ function label(s) {
     case 'return': return `return ${s.expr}`;
     case 'if': return s.cond;
     case 'while': return `while ${s.cond}`;
+    case 'for': return `for ${s.target} in ${s.iter}`;
   }
 }
 const blockW = t => Math.max(C.MINW, measure(t) + 2 * C.PADX);
@@ -861,8 +903,8 @@ function layStmt(s) {
     const ay = Math.max(y.R + 26, dw / 2 + C.BR), an = Math.max(n.L + 26, dw / 2 + C.BR);
     return { s, dw, y, n, ay, an, L: ay + y.L, R: an + n.R, h: C.DH / 2 + Math.max(y.h, n.h) + 24 };
   }
-  if (s.t === 'while') {
-    const dw = diamondW(label(s)), b = layList(s.body);
+  if (s.t === 'while' || s.t === 'for') {
+    const dw = s.t === 'for' ? measure(label(s)) + 2 * C.PADX + 28 : diamondW(label(s)), b = layList(s.body);
     const lw = Math.max(b.L, dw / 2) + 28, rw = Math.max(b.R, dw / 2) + 28;
     return { s, dw, b, lw, rw, L: lw + 4, R: rw + 4, h: C.DH + b.h + 30 };
   }
@@ -937,12 +979,22 @@ function svgRender(prog, o) {
       branchLabels(s, cx - dw / 2 - 6, yc - 7, cx + dw / 2 + 6, yc - 7, 'start');
       return;
     }
-    if (s.t === 'while') {
+    if (s.t === 'while' || s.t === 'for') {
       const yc = y + C.DH / 2, bt = y + C.DH, dw = it.dw;
       const eb = drawList(it.b, cx, bt, false);
       const lx = cx - it.lw, rx = cx + it.rw;
       out.push(poly([[cx, eb], [cx, eb + 12], [lx, eb + 12], [lx, yc], [cx - dw / 2 - 1, yc]], true));
       out.push(poly([[cx + dw / 2, yc], [rx, yc], [rx, eb + 24], [cx, eb + 24]]), line(cx, eb + 24, cx, y + it.h));
+      if (s.t === 'for') {
+        const k = 16;
+        out.push(open(s.id, o.editable, label(s)) +
+          `<polygon points="${cx - dw / 2 + k},${y} ${cx + dw / 2 - k},${y} ${cx + dw / 2},${yc} ${cx + dw / 2 - k},${y + C.DH} ${cx - dw / 2 + k},${y + C.DH} ${cx - dw / 2},${yc}" ${style('forc', s.id)} stroke-linejoin="round"/>` +
+          svgText(cx, yc, label(s), P) + '</g>');
+        const act = o.active === s.id && typeof o.branch === 'boolean';
+        out.push(smallText(cx + 8, bt + 14, 'next value', act && o.branch ? P.active : P.sub, 'start', act && o.branch));
+        out.push(smallText(cx + dw / 2 + 6, yc - 7, 'done', act && !o.branch ? P.active : P.sub, 'start', act && !o.branch));
+        return;
+      }
       diamond(s, cx, y, dw, 'whilec');
       branchLabels(s, cx + 8, bt + 14, cx + dw / 2 + 6, yc - 7, 'start');
       return;
@@ -958,7 +1010,7 @@ function svgRender(prog, o) {
     out.push(open(id, can, text) + `<rect x="${cx - w / 2}" y="${y}" width="${w}" height="${C.BH}" rx="${C.BH / 2}" ${style('term', id)}/>` + svgText(cx, y + C.BH / 2, text, P, id === 'start' ? 'font-weight="700"' : '') + '</g>');
   }
 
-  const startLabel = `def ${prog.name}(${prog.params.join(', ')}):`;
+  const startLabel = prog.script ? 'start' : `def ${prog.name}(${prog.params.join(', ')}):`;
   const sw = blockW(startLabel) + 8, ew = blockW('end');
   const lay = layList(prog.body);
   const headW = o.header ? measure(o.header) + 40 : 0;
@@ -974,7 +1026,7 @@ function svgRender(prog, o) {
   const defs = `<defs><marker id="ar-${o.uid}" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="${P.line}"/></marker></defs>`;
   const bg = o.exporting ? `<rect width="100%" height="100%" fill="${P.bg}"/>` : '';
   return {
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Flowchart of ${esc(prog.name)}">${defs}${bg}${out.join('')}</svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${prog.script ? 'Flowchart of the program' : 'Flowchart of ' + esc(prog.name)}">${defs}${bg}${out.join('')}</svg>`,
     W, H, lists: o.lists,
   };
 }
@@ -990,6 +1042,9 @@ const KIND_INFO = {
     { k: 'cond', label: 'Condition', ph: 'score >= 80', kind: 'expr' }] },
   while: { title: 'While block (loop)', help: 'While the condition is True, run the blocks below it, then ask again.', fields: [
     { k: 'cond', label: 'Keep looping while this is True', ph: 'i <= n', kind: 'expr' }] },
+  for: { title: 'For block (loop)', help: 'Give the variable each value in turn, and run the blocks below it once for each value. range(1, 6) gives 1, 2, 3, 4, 5 (it stops before 6).', fields: [
+    { k: 'target', label: 'Variable name', ph: 'i', kind: 'ident' },
+    { k: 'iter', label: 'Go over (range(...) or a string)', ph: 'range(1, n + 1)', kind: 'iter' }] },
   return: { title: 'Return block', help: 'Send the answer back to the caller. The function stops here.', fields: [
     { k: 'expr', label: 'Value to send back', ph: 'total', kind: 'expr' }] },
   sig: { title: 'Function', help: 'The name of the function and its parameters (the values it gets from the caller).', fields: [
@@ -1030,7 +1085,10 @@ const Editor = {
         for (const p of ps) { err = p ? checkIdent(p, 'Each parameter') : 'There is an empty parameter between two commas.'; if (err) break; }
         if (!err && new Set(ps).size !== ps.length) err = 'Two parameters have the same name.';
         if (!err && ps.length > 6) err = 'Use at most 6 parameters.';
-      } else if (val) { try { f.kind === 'list' ? parseExprList(val) : parseExpr(val); } catch (e) { err = e.message; } }
+      } else if (val) {
+        try { f.kind === 'list' ? parseExprList(val) : parseExpr(val); } catch (e) { err = e.message; }
+        if (!err && f.kind !== 'iter' && /\brange\s*\(/.test(val)) err = 'range() can only be used in a For block.';
+      }
       else if (strict) err = 'This cannot be empty. (Type ??? if you want to fill it in later.)';
       const box = $('#ed-err-' + f.k); if (box) box.textContent = err || '';
       const inp = $('#ed-' + f.k); if (inp) inp.classList.toggle('bad', !!err);
@@ -1039,7 +1097,7 @@ const Editor = {
     const k = this.cfg.kind;
     const preview = k === 'sig' ? `def ${v.name || '…'}(${v.params ? v.params.split(',').map(x => x.trim()).join(', ') : ''}):`
       : k === 'assign' ? `${v.target || '…'} = ${v.expr || '…'}` : k === 'output' ? `print(${v.expr || '…'})`
-      : k === 'return' ? `return ${v.expr || '…'}` : k === 'if' ? `if ${v.cond || '…'}:` : `while ${v.cond || '…'}:`;
+      : k === 'return' ? `return ${v.expr || '…'}` : k === 'if' ? `if ${v.cond || '…'}:` : k === 'for' ? `for ${v.target || '…'} in ${v.iter || '…'}:` : `while ${v.cond || '…'}:`;
     $('#ed-prev').innerHTML = `Python: <code>${esc(preview)}</code>`;
     return ok ? v : null;
   },
@@ -1058,8 +1116,9 @@ const AddMenu = {
     document.addEventListener('mousedown', e => { if (!this.el.hidden && !this.el.contains(e.target)) this.hide(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') this.hide(); });
   },
-  show(evt, cb) {
+  show(evt, cb, opts) {
     this.cb = cb; this.el.hidden = false;
+    const ret = this.el.querySelector('[data-type=return]'); if (ret) ret.style.display = opts && opts.noReturn ? 'none' : '';
     const w = this.el.offsetWidth, h = this.el.offsetHeight;
     const x = Math.min(Math.max(8, evt.clientX + 12), window.innerWidth - w - 8);
     const y = Math.min(Math.max(8, evt.clientY - 20), window.innerHeight - h - 8);
@@ -1071,7 +1130,7 @@ const AddMenu = {
 function newStmt(kind, v) {
   const s = kind === 'assign' ? { t: 'assign', target: v.target, expr: v.expr }
     : kind === 'output' ? { t: 'output', expr: v.expr } : kind === 'return' ? { t: 'return', expr: v.expr }
-    : kind === 'if' ? { t: 'if', cond: v.cond, yes: [], no: [] } : { t: 'while', cond: v.cond, body: [] };
+    : kind === 'if' ? { t: 'if', cond: v.cond, yes: [], no: [] } : kind === 'for' ? { t: 'for', target: v.target, iter: v.iter, body: [] } : { t: 'while', cond: v.cond, body: [] };
   s.id = 'b' + (++idCounter); return s;
 }
 function looseEq(exp, got) {
@@ -1160,12 +1219,13 @@ class Workbench {
       const list = this.lists[+plus.dataset.list], idx = +plus.dataset.idx;
       let pos = e;
       if (e.clientX === undefined || (e.clientX === 0 && e.clientY === 0)) { const r = plus.getBoundingClientRect(); pos = { clientX: r.right, clientY: r.top + r.height / 2 }; }
-      AddMenu.show(pos, kind => this.addBlock(list, idx, kind)); return;
+      AddMenu.show(pos, kind => this.addBlock(list, idx, kind), { noReturn: !!this.prog.script }); return;
     }
     if (blk) this.editBlock(blk.dataset.edit);
   }
   buildCall() {
     const box = this.q('.wb-call');
+    if (this.prog.script) { box.innerHTML = '<span class="muted" style="font-family:var(--sans);font-size:13px">Program · no inputs. Press <b>Run</b> or <b>Step</b>.</span>'; return; }
     const ps = this.prog.params;
     const args = ps.map((p, i) => `<span class="argbox"><span class="pn">${esc(p)}</span><input data-p="${esc(p)}" value="${esc(this.argText[p] ?? '')}" spellcheck="false" aria-label="value for ${esc(p)}"></span>${i < ps.length - 1 ? ',' : ''}`).join(' ');
     box.innerHTML = `<span class="muted" style="font-family:var(--sans);font-size:13px">Call</span> <span class="fn">${esc(this.prog.name)}</span>(${args})`;
@@ -1300,8 +1360,8 @@ class Workbench {
   editBlock(id) {
     if (id === 'start') {
       if (!this.cfg.editSig) return;
-      Editor.open('sig', { name: this.prog.name, params: this.prog.params.join(', ') }, v => this.mutate(() => {
-        this.prog.name = v.name; this.prog.params = v.params ? v.params.split(',').map(x => x.trim()) : [];
+      Editor.open('sig', this.prog.script ? {} : { name: this.prog.name, params: this.prog.params.join(', ') }, v => this.mutate(() => {
+        delete this.prog.script; this.prog.name = v.name; this.prog.params = v.params ? v.params.split(',').map(x => x.trim()) : [];
         this.prog.params.forEach(x => { if (!(x in this.argText)) this.argText[x] = ''; });
       }));
       return;
@@ -1309,10 +1369,11 @@ class Workbench {
     if (!this.cfg.editable) return;
     const f = findStmt(this.prog.body, id); if (!f) return;
     const s = f.s;
-    const vals = s.t === 'assign' ? { target: s.target, expr: s.expr } : (s.t === 'if' || s.t === 'while') ? { cond: s.cond } : { expr: s.expr };
+    const vals = s.t === 'assign' ? { target: s.target, expr: s.expr } : s.t === 'for' ? { target: s.target, iter: s.iter } : (s.t === 'if' || s.t === 'while') ? { cond: s.cond } : { expr: s.expr };
     Editor.open(s.t, vals, v => this.mutate(() => Object.assign(s, v)), () => this.mutate(() => f.list.splice(f.i, 1)), countInside(s));
   }
   check() {
+    if (this.prog.script) return this.checkScript();
     const tests = this.cfg.tests; let pass = 0; const items = [];
     for (const t of tests) {
       const call = `${this.prog.name}(${t.args.join(', ')})`;
@@ -1331,7 +1392,37 @@ class Workbench {
     if (all && this.cfg.onPass) this.cfg.onPass();
     if (this.cfg.onCheck) this.cfg.onCheck(all, pass, tests.length);
   }
-  pngHeader(extra) { return [extra, `${this.prog.name}(${this.prog.params.join(', ')})`].filter(Boolean).join('   ·   '); }
+  // A plain program has no inputs: run it once and compare what it prints.
+  // tests = [{ out: 'line 1\nline 2', need: [{ re: '%', msg: 'Use the % operator.' }] }]
+  checkScript() {
+    const items = []; let pass = 0;
+    const py = toPython(this.prog).map(l => l.text).join('\n');
+    for (const t of this.cfg.tests) {
+      // t.set = { n: '7' }: change the first top-level Assign block for n, so the program is tried with other values too.
+      let prog = this.prog, withTxt = '';
+      if (t.set) {
+        prog = clone(this.prog);
+        for (const [k, v] of Object.entries(t.set)) { const a = prog.body.find(x => x.t === 'assign' && x.target === k); if (a) a.expr = v; }
+        withTxt = 'with ' + Object.entries(t.set).map(([k, v]) => `${k} = ${v}`).join(', ') + ': ';
+      }
+      const r = runToEnd(prog, []);
+      const got = r.error ? null : r.out.join('\n');
+      const miss = (t.need || []).find(n => !new RegExp(n.re).test(py));
+      const show = v => v === '' ? '(nothing printed)' : v.split('\n').map(x => `"${x}"`).join(', then ');
+      if (r.error) items.push(`<li class="no">✗ ${esc(withTxt)}expected ${esc(show(t.out))}, but got ${esc(errText(r.error))}</li>`);
+      else if (got.trim() !== t.out.trim()) items.push(`<li class="no">✗ ${esc(withTxt)}expected it to print ${esc(show(t.out))}, but it printed ${esc(show(got))}</li>`);
+      else if (miss) items.push(`<li class="no">✗ it prints the right thing, but: ${esc(miss.msg)}</li>`);
+      else { pass++; items.push(`<li class="ok">✓ ${esc(withTxt)}it prints ${esc(show(got))}</li>`); }
+    }
+    const tests = this.cfg.tests;
+    this.q('.tlist').innerHTML = items.join('');
+    const all = pass === tests.length;
+    const sum = this.q('.tsum'); sum.textContent = all ? (tests.length > 1 ? `All ${tests.length} tries pass. Well done!` : 'Correct. Well done!') : (tests.length > 1 ? `${pass} of ${tests.length} tries pass` : 'Not yet');
+    sum.style.color = all ? 'var(--ok)' : 'var(--bad)';
+    if (all && this.cfg.onPass) this.cfg.onPass();
+    if (this.cfg.onCheck) this.cfg.onCheck(all, pass, tests.length);
+  }
+  pngHeader(extra) { return [extra, this.prog.script ? 'program' : `${this.prog.name}(${this.prog.params.join(', ')})`].filter(Boolean).join('   ·   '); }
   async exportPNG(filename, header) {
     const r = svgRender(this.prog, { pal: PAL_LIGHT, uid: 'x' + this.uid, editable: false, exporting: true, header });
     const img = new Image();
@@ -1350,64 +1441,118 @@ function download(blob, name) {
 // ---------- lesson content ----------
 const A = (target, expr) => ({ t: 'assign', target, expr });
 const PR = expr => ({ t: 'output', expr });
+const SC = body => ({ script: true, name: 'program', params: [], body });
 const IF = (cond, yes = [], no = []) => ({ t: 'if', cond, yes, no });
 const WH = (cond, body = []) => ({ t: 'while', cond, body });
+const FOR = (target, iter, body = []) => ({ t: 'for', target, iter, body });
 const R = expr => ({ t: 'return', expr });
 const fn = (name, params, body) => ({ name, params, body });
 
 const LESSONS = [
   {
     id: 'lesson-1', title: 'What is a flowchart?',
-    lede: 'A flowchart is a picture of the steps a program follows. Before you write code, you draw the steps. Then each block becomes one line of Python.',
+    lede: 'A flowchart is a picture of the steps a program follows. Each block becomes one line of Python.',
+    goals: ['Run a flowchart one step at a time', 'Add a Print block', 'Predict what a program prints'],
     blocks: [
       { type: 'text', html: `
-        <p>Read a flowchart from top to bottom and follow the arrows. Each shape means one kind of step:</p>
+        <p>Read a flowchart from top to bottom and follow the arrows. This lesson uses three shapes:</p>
         <table class="t"><thead><tr><th>Shape</th><th>Block</th><th>What it does</th><th>Python</th></tr></thead><tbody>
-          <tr><td><span class="shape sh-term"></span></td><td>Start / end</td><td>Where the function starts and ends. Start shows the name and the parameters.</td><td><code>def f2c(f):</code></td></tr>
-          <tr><td><span class="shape sh-assign"></span></td><td>Assign</td><td>Calculate a value and store it in a variable.</td><td><code>c = (f - 32) * 5 / 9</code></td></tr>
-          <tr><td><span class="shape sh-output"></span></td><td>Print</td><td>Show a value on the screen.</td><td><code>print(c)</code></td></tr>
-          <tr><td><span class="shape sh-if"></span></td><td>If</td><td>Ask a True / False question and take one of two paths.</td><td><code>if c &gt; 30:</code></td></tr>
-          <tr><td><span class="shape sh-while"></span></td><td>While</td><td>Repeat some blocks while a question is True.</td><td><code>while i &lt;= n:</code></td></tr>
-          <tr><td><span class="shape sh-ret"></span></td><td>Return</td><td>Send the answer back and stop.</td><td><code>return c</code></td></tr>
+          <tr><td><span class="shape sh-term"></span></td><td>Start / end</td><td>Where the program starts and ends.</td><td><span class="muted">(no line)</span></td></tr>
+          <tr><td><span class="shape sh-assign"></span></td><td>Assign</td><td>Calculate a value and store it in a variable.</td><td><code>name = "Mali"</code></td></tr>
+          <tr><td><span class="shape sh-output"></span></td><td>Print</td><td>Show a value on the screen.</td><td><code>print(name)</code></td></tr>
         </tbody></table>
-        <p>In Flowchart Lab every flowchart is a <b>function</b>: values come in through the parameters and the answer goes out with Return. Your lab works the same way.</p>
-        <p><b>Try it:</b> press <b>Step</b> to run one block. The yellow outline shows the block that just ran, the <b>Variables</b> tab shows what is stored now, and the <b>Python</b> tab shows the same program in Python.</p>` },
-      { type: 'example', title: 'Fahrenheit to Celsius', note: 'Change the value of f and run it again.', program: fn('f2c', ['f'], [A('c', '(f - 32) * 5 / 9'), R('round(c, 1)')]), args: ['212'] },
-      { type: 'predict', key: 'p1', q: 'What does <code>f2c(50)</code> return? Work it out on paper first, then type your answer.', program: fn('f2c', ['f'], [A('c', '(f - 32) * 5 / 9'), R('round(c, 1)')]), args: ['50'] },
-      { type: 'text', html: `<p>A computer is very fast, but it only does exactly what the steps say, in that order. A flowchart helps you see every step before you type any code.</p>` },
+        <details class="more"><summary>The other shapes (later lessons)</summary>
+        <table class="t"><tbody>
+          <tr><td><span class="shape sh-if"></span></td><td>If</td><td>Ask a True / False question and take one of two paths. (Lesson 4)</td><td><code>if x &gt; 30:</code></td></tr>
+          <tr><td><span class="shape sh-ret"></span></td><td>Return</td><td>Send an answer back from a function. (Lesson 5)</td><td><code>return c</code></td></tr>
+          <tr><td><span class="shape sh-while"></span></td><td>While</td><td>Repeat some blocks while a question is True. (Module 2)</td><td><code>while i &lt;= n:</code></td></tr>
+          <tr><td><span class="shape sh-for"></span></td><td>For</td><td>Repeat some blocks once for each value. (Module 2)</td><td><code>for i in range(5):</code></td></tr>
+        </tbody></table></details>` },
+      { type: 'example', title: 'Say hello', steps: ['Press <b>Step</b>. The yellow outline shows the block that just ran.', 'Look at the <b>Variables</b> table. It shows what is stored now.', 'Press <b>Step</b> again, then open the <b>Output</b> tab.', 'Open the <b>Python</b> tab: the same program in Python.'], program: SC([A('name', '"Mali"'), PR('"Hello,", name')]) },
+      { type: 'build', key: 'h1', q: 'This program stores a name but prints nothing. Make it print <code>Hello, Mali</code>.',
+        steps: ['Click the <b>+</b> on the arrow under <code>name = "Mali"</code>.', 'Choose <b>Print</b>.', 'Press <b>Check my flowchart</b>.'],
+        program: SC([A('name', '"Mali"')]),
+        tests: [{ out: 'Hello, Mali', need: [{ re: 'print\\(.*\\bname\\b', msg: 'print the variable name, not only the text "Mali".' }] }],
+        hint: 'In the Print block, type <code>"Hello,", name</code>. A comma between two values prints them with one space between.' },
+      { type: 'predict', key: 'h2', q: 'What does this program print? Work it out first, then type your answer.', program: SC([A('a', '3'), A('b', 'a + 4'), PR('a, b')]) },
+      { type: 'build', key: 'h3', q: 'Add two blocks: an Assign block <code>c = (f - 32) * 5 / 9</code>, then a Print block that prints <code>c</code>. The program should print <code>100.0</code>.',
+        program: SC([A('f', '212')]),
+        tests: [{ out: '100.0', need: [{ re: '\\bf\\b', msg: 'calculate c from the variable f.' }] }],
+        hint: 'The order matters. The Assign block must come before the Print block, because you cannot print c before it has a value.' },
+      { type: 'text', html: `<p class="muted">A computer does exactly what the steps say, in that order. A flowchart lets you see every step before you type code.</p>` },
     ],
   },
   {
-    id: 'lesson-2', title: 'Sequence and variables',
-    lede: 'Blocks run one after another. Variables are named boxes that keep values between the steps.',
+    id: 'lesson-2', title: 'Variables and operators',
+    lede: 'Variables are named boxes that keep values between the steps.',
+    goals: ['See how an Assign block works', 'Predict two programs', 'Build an average'],
     blocks: [
       { type: 'text', html: `
-        <p>An Assign block such as <code>total = price * qty</code> works <b>right side first</b>: Python calculates <code>price * qty</code>, then puts the result into the box called <code>total</code>. If the box already had a value, the old value is replaced.</p>
-        <p>Order matters. You cannot use a variable before you give it a value.</p>` },
-      { type: 'example', title: 'Price with 7% VAT', note: 'Step through it and watch the Variables tab: one new box per Assign block.', program: fn('total_price', ['price', 'qty'], [A('subtotal', 'price * qty'), A('vat', 'subtotal * 7 / 100'), A('total', 'subtotal + vat'), R('total')]), args: ['100', '3'] },
+        <p>An Assign block such as <code>total = price * qty</code> works <b>right side first</b>: Python calculates <code>price * qty</code>, then stores the result in <code>total</code>. An old value in <code>total</code> is replaced.</p>
+        <div class="watch">You cannot use a variable before you give it a value. Order matters.</div>` },
+      { type: 'example', title: 'Price with 7% VAT', steps: ['Press <b>Step</b> one block at a time.', 'Watch the Variables table: one new box for each Assign block.'], program: SC([A('price', '100'), A('qty', '3'), A('subtotal', 'price * qty'), A('vat', 'subtotal * 7 / 100'), A('total', 'subtotal + vat'), PR('"total:", total')]) },
       { type: 'text', html: `
-        <p>Operators you will use a lot:</p>
         <table class="t"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
           <tr><td><code>+ - *</code></td><td>add, subtract, multiply</td><td><code>2 * 3 + 1</code></td><td><code>7</code></td></tr>
           <tr><td><code>/</code></td><td>divide (always gives a float)</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
           <tr><td><code>//</code></td><td>divide and round down</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
-          <tr><td><code>%</code></td><td>remainder</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+          <tr><td><code>%</code></td><td>remainder (next lesson)</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
           <tr><td><code>**</code></td><td>power</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr>
-        </tbody></table>` },
-      { type: 'predict', key: 'p1', q: 'The same variable <code>x</code> is changed twice. What does <code>mystery(5)</code> return?', program: fn('mystery', ['x'], [A('x', 'x + 3'), A('x', 'x * 2'), R('x')]), args: ['5'] },
-      { type: 'predict', key: 'p2', q: '<code>//</code> and <code>%</code> can split a number into digits. What does <code>digits(47)</code> return?', program: fn('digits', ['n'], [A('tens', 'n // 10'), A('ones', 'n % 10'), R('tens + ones')]), args: ['47'] },
-      { type: 'build', key: 'b1', q: 'Make <code>average3(a, b, c)</code> return the average of the three numbers. Click the Return block and replace <code>???</code>. You can also add an Assign block with the <b>+</b> buttons.',
-        program: fn('average3', ['a', 'b', 'c'], [R('???')]), args: ['2', '4', '6'],
-        tests: [{ args: ['1', '2', '3'], expect: '2.0' }, { args: ['2', '4', '6'], expect: '4.0' }, { args: ['1', '1', '2'], expect: '1.3333333333333333' }],
+        </tbody></table>
+        <div class="watch">Python does <code>**</code> first, then <code>* / // %</code>, then <code>+ -</code>. Use brackets for a different order.</div>` },
+      { type: 'predict', key: 'v1', q: 'The same variable <code>x</code> is changed twice. What does this program print?', program: SC([A('x', '5'), A('x', 'x + 3'), A('x', 'x * 2'), PR('x')]) },
+      { type: 'predict', key: 'v2', q: '<code>/</code> and <code>//</code> are not the same. What does this program print?', program: SC([A('a', '7 / 2'), A('b', '7 // 2'), PR('a, b')]) },
+      { type: 'build', key: 'v3', q: 'Make the program print the average of <code>a</code>, <code>b</code> and <code>c</code>. It should print <code>4.0</code>. Add an Assign block for the average, then a Print block.',
+        program: SC([A('a', '2'), A('b', '4'), A('c', '6')]),
+        tests: [{ out: '4.0', need: [{ re: '\\ba\\b[^\\n]*\\bb\\b[^\\n]*\\bc\\b', msg: 'calculate the average from a, b and c.' }] }],
         hint: '<code>a + b + c / 3</code> is not the same as <code>(a + b + c) / 3</code>. Python does <code>/</code> before <code>+</code>.' },
     ],
   },
   {
-    id: 'lesson-3', title: 'Decisions: if / else',
-    lede: 'A diamond asks a question with a True or False answer, and the program takes one of two paths.',
+    id: 'lesson-mod', title: 'The remainder operator %',
+    lede: '% gives the remainder after a division. You will use it all through this course.',
+    goals: ['Split a number into digits', 'Predict a clock and a circle', 'Build two small programs'],
     blocks: [
       { type: 'text', html: `
-        <p>The <b>left</b> arrow is the <b>True</b> path. The <b>right</b> arrow is the <b>False</b> path. Both paths meet again below the diamond, and the program goes on.</p>
+        <p><code>17 % 5</code> is <code>2</code>, because 17 = 5 × 3 + <b>2</b>. The answer is always from 0 up to one less than the number on the right.</p>
+        <table class="t"><thead><tr><th>Pattern</th><th>Example</th><th>Result</th><th>Use it for</th></tr></thead><tbody>
+          <tr><td><code>n % 2</code></td><td><code>7 % 2</code></td><td><code>1</code></td><td>0 means even, 1 means odd</td></tr>
+          <tr><td><code>n % 10</code></td><td><code>472 % 10</code></td><td><code>2</code></td><td>the last digit</td></tr>
+          <tr><td><code>n // 10</code></td><td><code>472 // 10</code></td><td><code>47</code></td><td>remove the last digit</td></tr>
+          <tr><td><code>(hour + k) % 24</code></td><td><code>(22 + 5) % 24</code></td><td><code>3</code></td><td>a clock that goes past midnight</td></tr>
+        </tbody></table>
+        <details class="more"><summary>Two more patterns (used later in this course)</summary>
+        <table class="t"><tbody>
+          <tr><td><code>(i + 1) % size</code></td><td><code>(4 + 1) % 5</code></td><td><code>0</code></td><td>go to the next seat in a circle (circular queue)</td></tr>
+          <tr><td><code>key % size</code></td><td><code>1234 % 10</code></td><td><code>4</code></td><td>pick one of <code>size</code> boxes (hash table)</td></tr>
+        </tbody></table></details>` },
+      { type: 'example', title: 'Split a number into digits', steps: ['Press <b>Run</b>.', 'Change <code>n</code> to another 3-digit number and run it again.'], program: SC([A('n', '472'), A('ones', 'n % 10'), A('tens', 'n // 10 % 10'), A('hundreds', 'n // 100'), PR('hundreds, tens, ones')]) },
+      { type: 'predict', key: 'm1', q: 'It is 22:00 now. What hour is it 5 hours later?', program: SC([A('hour', '22'), A('later', '(hour + 5) % 24'), PR('later')]) },
+      { type: 'predict', key: 'm2', q: 'Five people sit in a circle, in seats 0 to 4. The turn moves to the next seat. What does this program print?', program: SC([A('size', '5'), A('i', '4'), A('i', '(i + 1) % size'), PR('i')]) },
+      { type: 'build', key: 'm3', q: 'A film is <code>total = 135</code> minutes long. Make the program print the hours and the minutes left over: <code>2 15</code>. Use <code>//</code> for the hours and <code>%</code> for the minutes.',
+        program: SC([A('total', '135')]),
+        tests: [{ out: '2 15', need: [{ re: 'total\\s*//\\s*60', msg: 'calculate the hours with total // 60.' }, { re: 'total\\s*%\\s*60', msg: 'calculate the minutes with total % 60.' }] }],
+        hint: 'One hour is 60 minutes. Add <code>hours = total // 60</code>, then <code>minutes = total % 60</code>, then print <code>hours, minutes</code>.' },
+      { type: 'build', key: 'm4', q: 'A hash table has <code>size = 10</code> boxes. A key goes into box <code>key % size</code>. Make the program print the box for <code>key = 1234</code>.',
+        program: SC([A('size', '10'), A('key', '1234')]),
+        tests: [{ out: '4', need: [{ re: 'key\\s*%\\s*size', msg: 'use key % size.' }] }],
+        hint: 'Add <code>box = key % size</code>, then print <code>box</code>.' },
+      { type: 'text', html: '<details class="more"><summary>Negative numbers and %</summary><p>With a negative number on the left, Python still gives an answer from 0 up. <code>-7 % 3</code> is <code>2</code>, because -7 = 3 × (-3) + 2. Other languages, like C, can give a negative answer.</p></details>' },
+    ],
+  },
+  {
+    id: 'lesson-3', title: 'Decisions: if / else',
+    lede: 'A diamond asks a True / False question, and the program takes one of two paths.',
+    goals: ['Watch which path lights up', 'Predict a ticket price', 'Build three decisions'],
+    blocks: [
+      { type: 'text', html: `
+        <p>The <b>left</b> arrow is the <b>True</b> path. The <b>right</b> arrow is the <b>False</b> path. Both paths meet again below the diamond.</p>
+        <div class="watch"><code>a == b</code> (two = signs) asks "is a equal to b?". One <code>=</code> is an Assign.</div>` },
+      { type: 'example', title: 'The bigger of two numbers', steps: ['Press <b>Run</b>.', 'Click the block <code>b = 8</code> and change it to <code>b = 1</code>.', 'Run it again. Which path lights up now?'], program: SC([A('a', '3'), A('b', '8'), IF('a > b', [PR('a')], [PR('b')])]) },
+      { type: 'example', title: 'Positive, negative or zero', note: 'A diamond inside the False path of another diamond becomes elif in Python. Open the Python tab to see it.', program: SC([A('n', '-4'), IF('n > 0', [PR('"positive"')], [IF('n < 0', [PR('"negative"')], [PR('"zero"')])])]) },
+      { type: 'predict', key: 'q1', q: 'Children under 12 pay 50 baht, people aged 60 or more pay 60, everyone else pays 100. What does this program print?', program: SC([A('age', '60'), IF('age < 12', [PR('50')], [IF('age >= 60', [PR('60')], [PR('100')])])]) },
+      { type: 'text', html: `
+        <details class="more"><summary>All comparison and logic operators</summary>
         <table class="t"><thead><tr><th>Write</th><th>Means</th></tr></thead><tbody>
           <tr><td><code>a == b</code></td><td>a is equal to b (two = signs!)</td></tr>
           <tr><td><code>a != b</code></td><td>a is not equal to b</td></tr>
@@ -1415,74 +1560,117 @@ const LESSONS = [
           <tr><td><code>x &gt; 0 and y &gt; 0</code></td><td>True only when <b>both</b> are True</td></tr>
           <tr><td><code>x &lt; 0 or x &gt; 100</code></td><td>True when <b>at least one</b> is True</td></tr>
           <tr><td><code>not done</code></td><td>flips True and False</td></tr>
-        </tbody></table>` },
-      { type: 'example', title: 'The bigger of two numbers', note: 'Try 3 and 8, then 8 and 3. Which path lights up?', program: fn('max_of_two', ['a', 'b'], [IF('a > b', [R('a')], [R('b')])]), args: ['3', '8'] },
-      { type: 'example', title: 'Positive, negative or zero', note: 'A diamond inside the False path of another diamond becomes elif in Python. Open the Python tab to see it.', program: fn('sign', ['n'], [IF('n > 0', [R('"positive"')], [IF('n < 0', [R('"negative"')], [R('"zero"')])])]), args: ['-4'] },
-      { type: 'predict', key: 'p1', q: 'Children under 12 pay 50 baht, people aged 60 or more pay 60, everyone else pays 100. What does <code>ticket(60)</code> return?', program: fn('ticket', ['age'], [IF('age < 12', [R('50')], [IF('age >= 60', [R('60')], [R('100')])])]), args: ['60'] },
-      { type: 'build', key: 'b1', q: '<code>is_even(n)</code> should return <code>True</code> when n is even and <code>False</code> when it is odd. Click the diamond and write the condition.',
-        program: fn('is_even', ['n'], [IF('???', [R('True')], [R('False')])]), args: ['4'],
-        tests: [{ args: ['4'], expect: 'True' }, { args: ['7'], expect: 'False' }, { args: ['0'], expect: 'True' }, { args: ['-3'], expect: 'False' }],
+        </tbody></table></details>
+        <div class="watch">From now on, <b>Check my flowchart</b> also tries other values in the first Assign blocks. Your program must work for every value, not only the one you see.</div>` },
+      { type: 'build', key: 'q2', q: 'Print <code>even</code> when n is even and <code>odd</code> when it is odd. Click the diamond and write the condition.',
+        program: SC([A('n', '4'), IF('???', [PR('"even"')], [PR('"odd"')])]),
+        tests: [{ set: { n: '4' }, out: 'even' }, { set: { n: '7' }, out: 'odd' }, { set: { n: '0' }, out: 'even' }, { set: { n: '-3' }, out: 'odd' }],
         hint: '<code>n % 2</code> is the remainder when n is divided by 2. What is it for an even number?' },
-      { type: 'build', key: 'b2', q: 'Build it yourself: <code>gap(a, b)</code> returns how far apart two numbers are, always 0 or more. Do not use <code>abs()</code>. Start from the empty flowchart and use the <b>+</b> buttons.',
-        program: fn('gap', ['a', 'b'], []), args: ['3', '5'],
-        tests: [{ args: ['5', '3'], expect: '2' }, { args: ['3', '5'], expect: '2' }, { args: ['4', '4'], expect: '0' }, { args: ['-2', '3'], expect: '5' }],
-        hint: 'Which number is bigger? Subtract the smaller one from the bigger one. That is one diamond and two Return blocks.' },
+      { type: 'build', key: 'q3', q: 'Build it yourself: print how far apart <code>a</code> and <code>b</code> are, always 0 or more. Do not use <code>abs()</code>. Use the <b>+</b> buttons under the two Assign blocks.',
+        program: SC([A('a', '3'), A('b', '5')]),
+        tests: [{ set: { a: '5', b: '3' }, out: '2' }, { set: { a: '3', b: '5' }, out: '2' }, { set: { a: '4', b: '4' }, out: '0' }, { set: { a: '-2', b: '3' }, out: '5' }],
+        hint: 'Which number is bigger? Subtract the smaller one from the bigger one. That is one diamond and two Print blocks.' },
+      { type: 'build', key: 'q4', q: 'A year is a <b>leap year</b> when it can be divided by 4, except years that can be divided by 100. But years that can be divided by 400 are leap years again. Print <code>leap</code> or <code>not leap</code>.',
+        program: SC([A('year', '2024')]),
+        tests: [{ set: { year: '2024' }, out: 'leap' }, { set: { year: '2023' }, out: 'not leap' }, { set: { year: '1900' }, out: 'not leap' }, { set: { year: '2000' }, out: 'leap' }],
+        hint: '"Can be divided by 4" means <code>year % 4 == 0</code>. Ask about 400 first, then 100, then 4. Or use one condition: <code>year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)</code>.' },
     ],
   },
   {
     id: 'lesson-4', title: 'Functions: input → output',
-    lede: 'A function is a small machine. Values go in through the parameters. One answer comes out with return.',
+    lede: 'A function gets values through its parameters and sends one answer back with return.',
+    goals: ['Read a def block', 'Fix print → return', 'Build is_divisible'],
     blocks: [
       { type: 'text', html: `
+        <p>Until now, values were fixed in Assign blocks like <code>n = 4</code>. A <b>function</b> gets them from outside. The start block becomes <code>def name(parameters):</code>, and the answer leaves through a <b>Return</b> block.</p>
 <pre><code><span class="py-k">def</span> total_price(price, qty):    <span class="muted"># price and qty are parameters</span>
     subtotal = price * qty
     <span class="py-k">return</span> subtotal               <span class="muted"># the answer goes back to the caller</span>
 
 answer = total_price(<span class="py-n">100</span>, <span class="py-n">3</span>)       <span class="muted"># the caller gives 100 and 3</span></code></pre>
-        <p><b>In the labs you never use <code>input()</code>.</b> The test file is the caller. It calls your function with many different values and compares what you return with the right answer:</p>
+        <div class="watch"><b>print is not return.</b> print only shows text for a person to read. The caller cannot see it. A function that never reaches a Return block gives back <code>None</code>.</div>
+        <details class="more"><summary>Why the labs never use input()</summary>
+        <p>The test file is the caller. It calls your function with many different values and compares what you return with the right answer:</p>
 <pre><code>result = grade(<span class="py-n">85</span>)
-<span class="py-k">if</span> result == <span class="py-s">"A"</span>:  PASS   <span class="py-k">else</span>:  FAIL</code></pre>
-        <p><b>print is not return.</b> <code>print</code> only shows text on the screen for a person to read. The caller cannot see it. A function that never reaches a Return block gives back <code>None</code>.</p>` },
-      { type: 'example', title: 'Body Mass Index', note: '<code>**</code> runs before <code>/</code>, so this is weight ÷ (height²).', program: fn('bmi', ['weight', 'height'], [R('weight / height ** 2')]), args: ['60', '1.75'] },
+<span class="py-k">if</span> result == <span class="py-s">"A"</span>:  PASS   <span class="py-k">else</span>:  FAIL</code></pre></details>` },
+      { type: 'example', title: 'Body Mass Index', steps: ['Type other values next to <b>Call</b> and press <b>Run</b>.', 'Note: <code>**</code> runs before <code>/</code>, so this is weight ÷ (height²).'], program: fn('bmi', ['weight', 'height'], [R('weight / height ** 2')]), args: ['60', '1.75'] },
       { type: 'build', key: 'b1', q: 'This function <b>prints</b> the answer instead of returning it. Press <b>Check my flowchart</b> to see what the test gets. Then fix it.',
         program: fn('double', ['n'], [A('result', 'n * 2'), PR('result')]), args: ['3'],
         tests: [{ args: ['3'], expect: '6' }, { args: ['0'], expect: '0' }, { args: ['-4'], expect: '-8' }],
         hint: 'Add a Return block after the Print block. You can keep the Print block or delete it.' },
       { type: 'predict', key: 'p1', q: 'Careful: what does <code>half(7)</code> <b>return</b>? (Not what it prints.)', program: fn('half', ['n'], [PR('n / 2'), R('n // 2')]), args: ['7'] },
+      { type: 'build', key: 'b2', q: '<code>is_divisible(a, b)</code> should return <code>True</code> when a can be divided by b with nothing left over, and <code>False</code> when it cannot. Use <code>%</code>.',
+        program: fn('is_divisible', ['a', 'b'], [R('???')]), args: ['12', '4'],
+        tests: [{ args: ['12', '4'], expect: 'True' }, { args: ['13', '4'], expect: 'False' }, { args: ['0', '5'], expect: 'True' }, { args: ['7', '7'], expect: 'True' }, { args: ['10', '3'], expect: 'False' }],
+        hint: 'Nothing left over means the remainder is 0. <code>a % b == 0</code> is already True or False, so you can return it straight away.' },
     ],
   },
   {
     id: 'lesson-5', title: 'Loops: while',
     lede: 'A while diamond asks its question again and again. While the answer is True, the blocks below it run once more.',
+    goals: ['Step through a loop', 'Predict halvings(16)', 'Fix one loop and build one'],
     blocks: [
       { type: 'text', html: `
-        <p>After the loop body runs, the arrow goes back up and asks the question again. When the answer is False, the program leaves the loop through the right arrow.</p>
-        <p><b>Something inside the loop must change the answer</b>, or the loop never ends. Flowchart Lab stops a program after 10,000 steps.</p>
-        <p>Two patterns you will use all the time:</p>
+        <p>After the loop body runs, the arrow goes back up to the question. When the answer is False, the program leaves the loop through the right arrow.</p>
         <ul><li><b>Counter:</b> <code>i = 1</code> before the loop, <code>i = i + 1</code> inside it.</li>
-            <li><b>Accumulator:</b> <code>total = 0</code> before the loop, <code>total = total + something</code> inside it.</li></ul>` },
-      { type: 'example', title: 'Sum from 1 to n', note: 'Step through it with n = 4 and watch i and total. How many times does the diamond say True?', program: fn('sum_to', ['n'], [A('total', '0'), A('i', '1'), WH('i <= n', [A('total', 'total + i'), A('i', 'i + 1')]), R('total')]), args: ['4'] },
+            <li><b>Accumulator:</b> <code>total = 0</code> before the loop, <code>total = total + something</code> inside it.</li></ul>
+        <div class="watch">Something inside the loop must change the answer, or the loop never ends. Flowchart Lab stops a program after 10,000 steps.</div>` },
+      { type: 'example', title: 'Sum from 1 to n', steps: ['Press <b>Step</b> again and again with n = 4.', 'Watch <code>i</code> and <code>total</code> in the Variables table.', 'Count: how many times does the diamond say True?'], program: fn('sum_to', ['n'], [A('total', '0'), A('i', '1'), WH('i <= n', [A('total', 'total + i'), A('i', 'i + 1')]), R('total')]), args: ['4'] },
       { type: 'predict', key: 'p1', q: 'The loop halves n until it is 1 and counts the steps. What does <code>halvings(16)</code> return?', program: fn('halvings', ['n'], [A('count', '0'), WH('n > 1', [A('n', 'n // 2'), A('count', 'count + 1')]), R('count')]), args: ['16'] },
-      { type: 'text', html: '<p>16 needs only 4 halvings. Try 1000000: it needs only 19. Counting how many steps a program takes is the idea behind <b>Big-O</b>, which you will meet later.</p>' },
+      { type: 'text', html: '<p class="muted">16 needs only 4 halvings, and 1,000,000 needs only 19. Counting steps is the idea behind <b>Big-O</b> (Module 3).</p>' },
       { type: 'build', key: 'b1', q: '<code>factorial(n)</code> should return 1 × 2 × … × n. This loop never ends. Press <b>Check my flowchart</b>, then fix it with one block.',
         program: fn('factorial', ['n'], [A('result', '1'), A('i', '1'), WH('i <= n', [A('result', 'result * i')]), R('result')]), args: ['5'],
         tests: [{ args: ['5'], expect: '120' }, { args: ['1'], expect: '1' }, { args: ['0'], expect: '1' }, { args: ['6'], expect: '720' }],
         hint: 'The counter i never changes, so <code>i &lt;= n</code> is always True. Add <code>i = i + 1</code> inside the loop.' },
+      { type: 'build', key: 'b2', q: '<code>digit_sum(n)</code> returns the sum of the digits of n. For example <code>digit_sum(472)</code> is 4 + 7 + 2 = 13. Use <code>%</code> and <code>//</code> from lesson 3 inside a while loop.',
+        program: fn('digit_sum', ['n'], [A('total', '0'), R('total')]), args: ['472'],
+        tests: [{ args: ['472'], expect: '13' }, { args: ['5'], expect: '5' }, { args: ['0'], expect: '0' }, { args: ['1009'], expect: '10' }, { args: ['99999'], expect: '45' }],
+        hint: 'While <code>n &gt; 0</code>: add the last digit <code>n % 10</code> to total, then remove it with <code>n = n // 10</code>.' },
+    ],
+  },
+  {
+    id: 'lesson-for', title: 'Loops: for',
+    lede: 'A for loop gives a variable each value in turn and runs its body once for every value. No counter needed.',
+    goals: ['Read range()', 'Predict two loops', 'Build two for loops'],
+    blocks: [
+      { type: 'text', html: `
+        <p>The six-sided <b>For</b> block counts for you. When there are no more values, the program leaves the loop through the <b>done</b> arrow.</p>
+        <table class="t"><thead><tr><th>Write</th><th>Values</th><th>Remember</th></tr></thead><tbody>
+          <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>starts at 0</td></tr>
+          <tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td><td>to include n, write <code>range(1, n + 1)</code></td></tr>
+          <tr><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8</td><td>the third number is the step</td></tr>
+          <tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td><td>a negative step counts down</td></tr>
+          <tr><td><code>"cat"</code></td><td>"c", "a", "t"</td><td>a string gives its letters</td></tr>
+        </tbody></table>
+        <div class="watch"><code>range</code> stops <b>before</b> the end number. <code>range(1, 5)</code> has no 5.</div>` },
+      { type: 'example', title: 'Sum from 1 to n, with for', steps: ['Step through it and watch <code>i</code>.', 'Compare with the while version in lesson 6: no <code>i = 1</code> and no <code>i = i + 1</code>.'], program: fn('sum_to', ['n'], [A('total', '0'), FOR('i', 'range(1, n + 1)', [A('total', 'total + i')]), R('total')]), args: ['4'] },
+      { type: 'predict', key: 'p1', q: 'How many numbers from 1 to 30 can be divided by 7? What does <code>count7(30)</code> return?', program: fn('count7', ['n'], [A('count', '0'), FOR('i', 'range(1, n + 1)', [IF('i % 7 == 0', [A('count', 'count + 1')], [])]), R('count')]), args: ['30'] },
+      { type: 'predict', key: 'p2', q: 'A for loop can go over the letters of a string. What does <code>spell("dog")</code> print? (Write each printed line, separated by spaces.)', program: fn('spell', ['word'], [FOR('ch', 'word', [PR('ch')])]), args: ['"dog"'], printed: true },
+      { type: 'build', key: 'b1', q: '<code>count_a(word)</code> returns how many times the letter <code>"a"</code> is in word. Add a For block that goes over <code>word</code>, with a diamond inside it.',
+        program: fn('count_a', ['word'], [A('count', '0'), R('count')]), args: ['"banana"'],
+        tests: [{ args: ['"banana"'], expect: '3' }, { args: ['"apple"'], expect: '1' }, { args: ['"sky"'], expect: '0' }, { args: ['""'], expect: '0' }, { args: ['"aaaa"'], expect: '4' }],
+        hint: 'For block: variable <code>ch</code>, go over <code>word</code>. Inside it, a diamond <code>ch == "a"</code>, and on its True path <code>count = count + 1</code>.' },
+      { type: 'build', key: 'b2', q: '<code>sum_3_or_5(n)</code> returns the sum of all numbers from 1 to n that can be divided by 3 or by 5. For example <code>sum_3_or_5(10)</code> is 3 + 5 + 6 + 9 + 10 = 33.',
+        program: fn('sum_3_or_5', ['n'], [A('total', '0'), R('total')]), args: ['10'],
+        tests: [{ args: ['10'], expect: '33' }, { args: ['1'], expect: '0' }, { args: ['5'], expect: '8' }, { args: ['15'], expect: '60' }],
+        hint: 'Use <code>range(1, n + 1)</code>. Inside the loop, ask <code>i % 3 == 0 or i % 5 == 0</code>.' },
+      { type: 'text', html: '<p><b>for or while?</b> Use <b>for</b> when you know the values (1 to n, the letters of a word). Use <b>while</b> when you only know when to stop (until n is 0).</p>' },
     ],
   },
   {
     id: 'lesson-6', title: 'From problem to flowchart',
     lede: 'Stuck on a problem? Do not start with code. Use these five steps.',
+    goals: ['Learn the five steps', 'Fix diamonds in the wrong order', 'Build is_prime'],
     blocks: [
       { type: 'text', html: `
         <ol class="steps">
-          <li><b>Inputs and output.</b> What goes in (the parameters)? What comes out (the return value)? Is it a number, a string, or True / False?</li>
-          <li><b>Do it by hand.</b> Pick 2–3 example inputs and work out the answers on paper. Include one value right on a boundary, such as 0 or exactly 25.</li>
-          <li><b>Find the questions.</b> While you worked by hand, what did you ask yourself? Every question is a diamond.</li>
+          <li><b>Inputs and output.</b> What goes in (the parameters)? What comes out: a number, a string, or True / False?</li>
+          <li><b>Do it by hand.</b> Work out 2–3 examples on paper. Include one on a boundary, such as 0 or exactly 25.</li>
+          <li><b>Find the questions.</b> Every question you asked yourself is a diamond. A step you did again and again is a loop.</li>
           <li><b>Draw a small version first.</b> Make one example work. Then add the rest.</li>
-          <li><b>Step, then translate.</b> Step through your examples. When they work, write each block as one line of Python.</li>
+          <li><b>Step, then translate.</b> When your examples work, write each block as one line of Python.</li>
         </ol>
-        <h2>Worked example: BMI category</h2>
+        <details class="more"><summary>Worked example: BMI category (steps 1–3)</summary>
         <p>Return <code>"underweight"</code> if the BMI is below 18.5, <code>"normal"</code> below 25, <code>"overweight"</code> below 30, otherwise <code>"obese"</code>. BMI = weight ÷ height².</p>
         <p><b>1. Inputs and output.</b> In: <code>weight</code> (kg) and <code>height</code> (m). Out: a string.</p>
         <p><b>2. By hand.</b></p>
@@ -1490,14 +1678,17 @@ answer = total_price(<span class="py-n">100</span>, <span class="py-n">3</span>)
           <tr><td>50, 1.70</td><td>17.3</td><td>underweight</td></tr><tr><td>65, 1.70</td><td>22.5</td><td>normal</td></tr>
           <tr><td>80, 1.70</td><td>27.7</td><td>overweight</td></tr><tr><td>BMI exactly 25</td><td>25.0</td><td>overweight (25 is not below 25)</td></tr>
         </tbody></table>
-        <p><b>3. The questions.</b> "Is it below 18.5?" "Is it below 25?" "Is it below 30?" That is three diamonds.</p>
-        <p><b>4–5. Draw, step, translate.</b></p>` },
-      { type: 'example', title: 'bmi_category', note: 'Run it with the values from the table. Then read the Python tab line by line.', program: fn('bmi_category', ['weight', 'height'], [A('bmi', 'weight / height ** 2'), IF('bmi < 18.5', [R('"underweight"')], [IF('bmi < 25', [R('"normal"')], [IF('bmi < 30', [R('"overweight"')], [R('"obese"')])])])]), args: ['65', '1.7'] },
-      { type: 'text', html: '<p><b>Order matters.</b> The diamonds go from the smallest boundary up. If you ask "below 30?" first, a BMI of 17 also says True, and you return <code>"overweight"</code>.</p>' },
+        <p><b>3. The questions.</b> "Is it below 18.5?" "Is it below 25?" "Is it below 30?" That is three diamonds. Steps 4–5 are the flowchart below.</p></details>` },
+      { type: 'example', title: 'bmi_category (steps 4–5)', steps: ['Run it with the values from the worked example.', 'Read the Python tab line by line.'], program: fn('bmi_category', ['weight', 'height'], [A('bmi', 'weight / height ** 2'), IF('bmi < 18.5', [R('"underweight"')], [IF('bmi < 25', [R('"normal"')], [IF('bmi < 30', [R('"overweight"')], [R('"obese"')])])])]), args: ['65', '1.7'] },
+      { type: 'text', html: '<div class="watch"><b>Order matters.</b> The diamonds go from the smallest boundary up. If you ask "below 30?" first, a BMI of 17 also says True, and you return <code>"overweight"</code>.</div>' },
       { type: 'build', key: 'b1', q: '<code>life_stage(age)</code>: under 13 is <code>"child"</code>, under 20 is <code>"teen"</code>, under 60 is <code>"adult"</code>, otherwise <code>"senior"</code>. The diamonds are in the wrong order. Fix them. (Click a diamond to change its condition, and a Return block to change its value.)',
         program: fn('life_stage', ['age'], [IF('age < 60', [R('"adult"')], [IF('age < 20', [R('"teen"')], [IF('age < 13', [R('"child"')], [R('"senior"')])])])]), args: ['8'],
         tests: [{ args: ['8'], expect: '"child"' }, { args: ['13'], expect: '"teen"' }, { args: ['15'], expect: '"teen"' }, { args: ['35'], expect: '"adult"' }, { args: ['60'], expect: '"senior"' }, { args: ['70'], expect: '"senior"' }],
         hint: 'Put the smallest boundary first: <code>age &lt; 13</code>, then <code>age &lt; 20</code>, then <code>age &lt; 60</code>. Each Return must match its diamond.' },
+      { type: 'build', key: 'b2', q: 'Use the five steps on a problem with a loop. <code>is_prime(n)</code> returns <code>True</code> when n is a prime number (it can only be divided by 1 and by itself) and <code>False</code> when it is not. Numbers below 2 are not prime.',
+        program: fn('is_prime', ['n'], []), args: ['7'],
+        tests: [{ args: ['7'], expect: 'True' }, { args: ['2'], expect: 'True' }, { args: ['1'], expect: 'False' }, { args: ['9'], expect: 'False' }, { args: ['97'], expect: 'True' }, { args: ['100'], expect: 'False' }],
+        hint: 'By hand: to check 9, you try 2, 3, … and stop when one divides it (<code>n % d == 0</code>). That is a For block over <code>range(2, n)</code> with a diamond inside. Return False as soon as one divides n. If the loop ends, return True. Put a diamond <code>n &lt; 2</code> before the loop.' },
       { type: 'text', html: '<p><b>Ready?</b> Open the <a href="#sandbox">Sandbox</a> and draw the flowchart for your lab problem. When it works, write the Python version in your lab file and run the tests.</p>' },
     ],
   },
@@ -1522,11 +1713,16 @@ function renderNav() {
     return `<li><a href="#${L.id}" class="${cur === L.id ? 'on' : ''}"><span class="num">${i + 1}</span><span>${esc(L.title)}</span><span class="prog${p.done === p.total && p.total ? ' done' : ''}">${p.done === p.total && p.total ? '✓' : `${p.done}/${p.total}`}</span></a></li>`;
   };
   let html = '';
-  for (const w of Site.CFG.weeks) {
+  for (const w of Site.CFG.modules) {
     if (!Site.isOpen(w.n)) continue;
-    html += `<li class="nav-wk">Week ${w.n} · ${esc(w.title)}</li>`;
+    html += `<li class="nav-wk">Module ${w.n} · ${esc(w.title)}</li>`;
     for (const st of w.steps) {
       if (st.kind === 'lessons') st.lessons.forEach(id => { const L = LESSONS.find(x => x.id === id); if (L) html += lessonItem(L); });
+      else if (st.kind === 'guides') st.pages.forEach(id => {
+        const p = Site.get('guide', id), g = { kind: 'guide', id };
+        const prog = p ? (p.seen && p.done >= p.total ? '<span class="prog done">✓</span>' : `<span class="prog">${p.done}/${p.total}</span>`) : '';
+        html += `<li><a href="${Site.url(g)}"><span class="num">Py</span><span>${esc(Site.guideTitle(id))}</span>${prog}</a></li>`;
+      });
       else if (!Site.LABS[st.lab]) html += `<li><a aria-disabled="true" style="opacity:.55"><span class="num">${st.kind === 'flow' ? '✎' : '&lt;/&gt;'}</span><span>${Site.labNo(st.lab)} · ${st.kind === 'flow' ? 'Flowchart' : 'Python'} (soon)</span></a></li>`;
       else if (st.kind === 'flow') {
         const n = Site.flowCount(st), t = Site.flowProblems(st).length;
@@ -1535,66 +1731,107 @@ function renderNav() {
     }
   }
   $('#nav').innerHTML = html + `<li class="nav-sep" aria-hidden="true"></li><li><a href="#sandbox" class="${cur === 'sandbox' ? 'on' : ''}"><span class="num">✎</span><span>Free Sandbox</span></a></li>`;
+  // Fold the modules this page is not in.
+  const lm = /^lab\/(\w+)/.exec(cur);
+  const st = lm ? Site.STEPS.find(x => x.kind === 'flow' && x.lab === lm[1]) : Site.STEPS.find(x => x.kind === 'lesson' && x.id === cur);
+  Site.foldNav($('#nav'), st ? st.module : Site.nowModule());
 }
-function card(tag, tagClass, inner) { const d = document.createElement('section'); d.className = 'card'; d.innerHTML = `<span class="tag ${tagClass}">${tag}</span>${inner}`; return d; }
+function card(tag, tagClass, inner, cls = '') { const d = document.createElement('section'); d.className = 'card ' + cls; d.innerHTML = `<span class="tag ${tagClass}">${tag}</span>${inner}`; return d; }
+// Short numbered steps on a card ("1. Press Step 2. …").
+const doList = steps => steps && steps.length ? `<ol class="do">${steps.map(t => `<li>${t}</li>`).join('')}</ol>` : '';
+// Practice cards wear the "Your turn" frame. When solved, the frame turns green and the bar at the top moves.
+function markCardSolved(c, L) {
+  c.classList.add('solved'); const t = c.querySelector('.tag'); t.textContent = '✓ Solved'; t.className = 'tag solved';
+  const p = lessonProgress(L); Site.setProgress($('#main'), p.done, p.total, 'practice done');
+}
 function renderLesson(main, L, idx) {
-  const step = lessonStep(L) || { kind: 'lesson', id: L.id, week: 1 };
-  if (!Site.isOpen(step.week)) { main.innerHTML = Site.lockedPage(step); return; }
+  const step = lessonStep(L) || { kind: 'lesson', id: L.id, module: 1 };
+  if (!Site.isOpen(step.module)) { main.innerHTML = Site.lockedPage(step); return; }
   saveLessonProgress(L);
   const prog = lessonProgress(L);
   const left = prog.total - prog.done;
-  main.innerHTML = `<header><p class="kicker">Week ${step.week} · Lesson ${idx + 1} of ${LESSONS.length}</p><h1>${esc(L.title)}</h1><p class="lede">${L.lede}</p></header><div class="lesson-body"></div>
+  main.innerHTML = `<header><p class="kicker">Module ${step.module} · Lesson ${idx + 1} of ${LESSONS.length}</p><h1>${esc(L.title)}</h1><p class="lede">${L.lede}</p>${Site.goals(L.goals)}${Site.progress(prog.done, prog.total, 'practice done')}</header><div class="lesson-body"></div>
     <div style="max-width:var(--page-w);margin:0 auto">${Site.nextBar(step, { why: left > 0 ? `${left} practice ${left === 1 ? 'question' : 'questions'} left in this lesson.` : 'You finished this lesson.' })}</div>`;
   const body = main.querySelector('.lesson-body');
   const solved = solvedSet();
   for (const b of L.blocks) {
     if (b.type === 'text') { const d = document.createElement('div'); d.className = 'prose'; d.innerHTML = b.html; body.appendChild(d); continue; }
     if (b.type === 'example') {
-      const c = card('Example', 'ex', `<h3>${esc(b.title)}</h3><p>${b.note || ''}</p><div class="host"></div><div class="under"><button type="button" class="btn ghost" data-copy>Open a copy in the Sandbox</button></div>`);
-      body.appendChild(c);
+      const c = card('Example', '', `<h3>${esc(b.title)}</h3>${b.steps ? doList(b.steps) : `<p>${b.note || ''}</p>`}<div class="host"></div><div class="under"><button type="button" class="btn ghost" data-copy>Open a copy in the Sandbox</button></div>`);
+      c.classList.add('plain'); body.appendChild(c);
       new Workbench(c.querySelector('.host'), { program: b.program, args: b.args, python: 'show' });
       c.querySelector('[data-copy]').addEventListener('click', () => { store.set('sandbox', stripIds(b.program)); store.set('sandbox-args', b.args); location.hash = 'sandbox'; });
       continue;
     }
     const key = L.id + ':' + b.key, isSolved = !!solved[key];
     if (b.type === 'predict') {
-      const c = card(isSolved ? 'Practice · solved' : 'Practice · predict', isSolved ? 'solved' : '', `<p>${b.q}</p><div class="host"></div>
-        <div class="answer"><label for="ans-${key}"><b>Your answer:</b></label><input id="ans-${key}" spellcheck="false" autocomplete="off" placeholder="e.g. 10 or 'text'"><button type="button" class="btn primary" data-chk>Check</button><button type="button" class="btn ghost" data-show hidden>Show answer</button></div>
-        <div class="fb" aria-live="polite"></div>`);
+      const c = card(isSolved ? '✓ Solved' : 'Your turn · predict', isSolved ? 'solved' : '', `<p>${b.q}</p>${doList(b.steps)}<div class="host"></div>
+        <div class="answer"><label for="ans-${key}"><b>Your answer:</b></label><input id="ans-${key}" spellcheck="false" autocomplete="off" placeholder="${b.program.script || b.printed ? 'what it prints, e.g. 3 7' : "e.g. 10 or 'text'"}"><button type="button" class="btn primary" data-chk>Check</button><button type="button" class="btn ghost" data-show hidden>Show answer</button></div>
+        <div class="fb" aria-live="polite"></div>`, 'turn' + (isSolved ? ' solved' : ''));
       body.appendChild(c);
       new Workbench(c.querySelector('.host'), { program: b.program, args: b.args, python: 'show' });
       const inp = c.querySelector('.answer input'), fb = c.querySelector('.fb');
-      const expected = () => { const r = runToEnd(withIds(clone(b.program)), b.args.map(evalLiteral)); return r.error ? null : r.result; };
+      const isSc = !!b.program.script || !!b.printed;
+      const expected = () => { const r = runToEnd(withIds(clone(b.program)), (b.args || []).map(evalLiteral)); return r.error ? null : isSc ? r.out.join('\n') : r.result; };
+      const norm = t => t.trim().split('\n').map(x => x.trim().replace(/\s+/g, ' ')).join('\n');
       const doCheck = () => {
         const raw = inp.value.trim(); if (!raw) { fb.className = 'fb no'; fb.textContent = 'Type an answer first.'; return; }
+        if (isSc) {
+          const exp = expected();
+          const toks = t => t.split(/[\s\/]+/).filter(Boolean).join(' ');
+          if (norm(raw) === norm(exp) || toks(raw) === toks(exp)) { fb.className = 'fb ok'; fb.textContent = `Correct! It prints ${exp.split('\n').join(' / ')}.`; markSolved(key); markCardSolved(c, L); }
+          else { fb.className = 'fb no'; fb.textContent = 'Not quite. Press Step and follow the program one block at a time to see why.'; c.querySelector('[data-show]').hidden = false; }
+          return;
+        }
         let got; try { got = evalLiteral(raw); } catch (e) { got = raw.replace(/^["']|["']$/g, ''); }
         const exp = expected();
         const ok = isStr(exp) ? pyStr(got) === exp : looseEq(exp, got) || (isNum(exp) && isNum(got) && !isBool(got) && looseEq(exp, got));
-        if (ok) { fb.className = 'fb ok'; fb.textContent = `Correct! It returns ${repr(exp)}.`; markSolved(key); c.querySelector('.tag').textContent = 'Practice · solved'; c.querySelector('.tag').className = 'tag solved'; }
+        if (ok) { fb.className = 'fb ok'; fb.textContent = `Correct! It returns ${repr(exp)}.`; markSolved(key); markCardSolved(c, L); }
         else { fb.className = 'fb no'; fb.textContent = 'Not quite. Press Step and follow the program one block at a time to see why.'; c.querySelector('[data-show]').hidden = false; }
       };
       c.querySelector('[data-chk]').addEventListener('click', doCheck);
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
-      c.querySelector('[data-show]').addEventListener('click', () => { fb.className = 'fb'; fb.textContent = `The answer is ${repr(expected())}.`; });
+      c.querySelector('[data-show]').addEventListener('click', () => { fb.className = 'fb'; fb.textContent = isSc ? `It prints ${expected().split('\n').join(' / ')}.` : `The answer is ${repr(expected())}.`; });
       continue;
     }
     if (b.type === 'build') {
-      const c = card(isSolved ? 'Practice · solved' : 'Practice · build', isSolved ? 'solved' : '', `<p>${b.q}</p><div class="host"></div>
-        <div class="under"><button type="button" class="btn ghost" data-restart>Start over</button></div>${b.hint ? `<details><summary>Hint</summary><p>${b.hint}</p></details>` : ''}`);
+      const c = card(isSolved ? '✓ Solved' : 'Your turn · build', isSolved ? 'solved' : '', `<p>${b.q}</p>${doList(b.steps)}<div class="host"></div>
+        <div class="under"><button type="button" class="btn ghost" data-restart>Start over</button></div>${b.hint ? `<details><summary>Hint</summary><p>${b.hint}</p></details>` : ''}`, 'turn' + (isSolved ? ' solved' : ''));
       body.appendChild(c);
       const saved = store.get('ex:' + key);
       const wb = new Workbench(c.querySelector('.host'), {
         program: validProgram(saved) ? saved : b.program, args: b.args, editable: true, python: 'show', tests: b.tests,
         onChange: p => store.set('ex:' + key, stripIds(p)),
-        onPass: () => { markSolved(key); const t = c.querySelector('.tag'); t.textContent = 'Practice · solved'; t.className = 'tag solved'; },
+        onPass: () => { markSolved(key); markCardSolved(c, L); },
       });
       c.querySelector('[data-restart]').addEventListener('click', () => wb.setProgram(b.program));
     }
   }
 }
 const DEFAULT_SANDBOX = fn('my_function', ['x'], [R('x')]);
-function renderSandbox(main) {
-  const saved = store.get('sandbox');
+// Lab Flowchart: the first sentence and the Call / Returns table of a problem, with the whole problem folded under it.
+function labBrief(p, num) {
+  const t = document.createElement('div'); t.innerHTML = p.html;
+  const first = t.querySelector('p');
+  const calls = [...t.querySelectorAll('table')].find(x => /^\s*Call/.test((x.querySelector('th') || {}).textContent || ''));
+  if (!first) return `<details class="lab-problem" open><summary>Problem ${num} — ${esc(p.title)}</summary>${p.html}</details>`;
+  return `<div class="lab-brief">${first.outerHTML}${calls ? `<div class="tw">${calls.outerHTML}</div>` : ''}
+    <details class="lab-problem"><summary>Read the whole problem (from the lab sheet)</summary>${p.html}</details></div>`;
+}
+function renderSandbox(main, h = 'sandbox') {
+  // #sandbox/new/<name>/<p1,p2> comes from the "Draw it first?" button in Python Lab:
+  // start a flowchart with that function name and parameters (unless the Sandbox already holds that function).
+  let saved = store.get('sandbox'), startNote = '';
+  const nm = /^sandbox\/new\/([A-Za-z_]\w*)\/?([\w,]*)$/.exec(h);
+  if (nm) {
+    const params = nm[2] ? nm[2].split(',').filter(Boolean) : [];
+    if (!(validProgram(saved) && saved.name === nm[1])) {
+      if (validProgram(saved) && JSON.stringify(saved) !== JSON.stringify(DEFAULT_SANDBOX)) store.set('sandbox-prev', saved);
+      saved = fn(nm[1], params, []); store.set('sandbox', saved); store.set('sandbox-args', params.map(() => ''));
+      startNote = `Started a new flowchart for ${nm[1]}(${params.join(', ')}).`;
+    }
+    history.replaceState(null, '', '#sandbox');
+  }
   const prog = validProgram(saved) ? saved : DEFAULT_SANDBOX;
   const savedArgs = store.get('sandbox-args');
   main.innerHTML = `<div class="sb-page"><header><p class="kicker">Sandbox</p><h1>Draw your own flowchart</h1>
@@ -1620,6 +1857,12 @@ function renderSandbox(main) {
   });
   window.__sandbox = wb;
   const msg = t => { $('#sbmsg').textContent = t; };
+  const prev = store.get('sandbox-prev');
+  if (startNote) {
+    $('#sbmsg').innerHTML = esc(startNote) + (validProgram(prev) ? ` Your other flowchart (${esc(prev.name || 'program')}) is kept: <button type="button" class="btn ghost" id="sbprev">Open it again</button>` : '');
+    const bp = $('#sbprev');
+    if (bp) bp.addEventListener('click', () => { const cur = stripIds(wb.prog); wb.setProgram(prev); store.set('sandbox-prev', cur); msg(`Opened ${prev.name || 'program'} again. Use Undo to go back.`); });
+  }
   $('#png').addEventListener('click', async () => {
     const id = Site.sid();
     try { await wb.exportPNG(`${wb.prog.name}_${id.replace(/[^\w-]/g, '')}.png`, wb.pngHeader('Student ID: ' + id)); msg('Picture saved to your Downloads folder.'); }
@@ -1650,7 +1893,7 @@ function renderLabFlow(main, labId, num) {
   const step = Site.STEPS.find(s => s.kind === 'flow' && s.lab === labId);
   const lab = Site.LABS[labId];
   if (!step || !lab) { main.innerHTML = '<div class="site-lock"><h1>Not found</h1><p><a href="../index.html">Back to the roadmap</a></p></div>'; return; }
-  if (!Site.isOpen(step.week)) { main.innerHTML = Site.lockedPage(step); return; }
+  if (!Site.isOpen(step.module)) { main.innerHTML = Site.lockedPage(step); return; }
   const nums = Site.flowProblems(step);
   if (!nums.includes(num)) { renderLabFlowList(main, step, lab, nums); return; }
   const p = lab.problems.find(x => x.num === num);
@@ -1666,11 +1909,10 @@ function renderLabFlow(main, labId, num) {
   // The green Next button goes to the next problem. Only the last problem's button goes on to the next step.
   const nextNum = at < nums.length - 1 ? nums[at + 1] : null;
   const back = at > 0 ? { href: `#lab/${labId}/p${nums[at - 1]}`, title: `Problem ${nums[at - 1]}` } : { href: `#lab/${labId}`, title: 'All problems' };
-  main.innerHTML = `<div class="sb-page"><a class="backlink" href="#lab/${labId}">← All problems</a><header><p class="kicker">Week ${step.week} · ${Site.labNo(labId)} · Flowchart · Problem ${num}</p>
+  main.innerHTML = `<div class="sb-page"><a class="backlink" href="#lab/${labId}">← All problems</a><header><p class="kicker">Module ${step.module} · ${Site.labNo(labId)} · Flowchart · Problem ${num}</p>
       <h1>Problem ${num}: ${esc(p.title)}</h1>
-      <p class="lede">Draw the flowchart for <code>${esc(sig)}</code>, then press <b>Check my flowchart</b> under the chart. It runs your flowchart with the test values. Your flowchart does not need to look like anyone else's. It only needs the right answers.</p></header>
-    <details class="lab-problem"${Site.get('flow', labId) && (Site.get('flow', labId)[num]) ? '' : ' open'}><summary>Read problem ${num} — ${esc(p.title)} (from the lab sheet)</summary>${p.html}</details>
-    <ul class="checklist" id="chk"></ul>
+      <p class="lede">Draw <code>${esc(sig)}</code>, then press <b>Check my flowchart</b>. It only needs the right answers.</p></header>
+    ${labBrief(p, num)}
     <div class="sb-tools">
       <button type="button" class="btn primary" id="png">Save PNG</button>
       <button type="button" class="btn" id="savej">Save .json</button>
@@ -1679,6 +1921,7 @@ function renderLabFlow(main, labId, num) {
       <button type="button" class="btn warn" id="newp">Start over</button>
     </div>
     <p class="muted" id="sbmsg" aria-live="polite"></p>
+    <ul class="checklist" id="chk" aria-label="To finish this problem"></ul>
     <div id="sbwb"></div>
     <div id="labnext"></div></div>`;
   const msg = t => { $('#sbmsg').textContent = t; };
@@ -1687,10 +1930,10 @@ function renderLabFlow(main, labId, num) {
   function paint() {
     const s = st(), ok = sigOk();
     const li = (y, t) => `<li class="${y ? 'y' : 'n'}">${y ? '✓' : '○'} ${t}</li>`;
-    $('#chk').innerHTML = `<li><b>To finish problem ${num}:</b></li>`
-      + li(ok, ok ? `Name and parameters: <code>${esc(sig)}</code>` : `Click the blue <b>def</b> block. Set the name and parameters to <code>${esc(sig)}</code>`)
-      + li(!!s.pass, s.pass ? `Right answer for all ${tests.length} tests` : `Press <b>Check my flowchart</b> under the chart. All ${tests.length} tests must pass`)
-      + li(!!s.png, s.png ? `Picture saved: <code>p${num}_${Site.sid()}.png</code>` : `Press <b>Save PNG</b> after the tests pass. Submit <code>p${num}_${Site.sid()}.png</code>`);
+    $('#chk').innerHTML = `<li class="h">To finish:</li>`
+      + li(ok, ok ? `<code>${esc(sig)}</code>` : `Set the blue <b>def</b> block to <code>${esc(sig)}</code>`)
+      + li(!!s.pass, s.pass ? `All ${tests.length} tests pass` : `<b>Check my flowchart</b>: ${tests.length} tests pass`)
+      + li(!!s.png, s.png ? `PNG saved` : `<b>Save PNG</b> and submit it`);
     const done = nums.filter(isDone).length;
     const why = done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`;
     $('#labnext').innerHTML = nextNum
@@ -1744,7 +1987,7 @@ function renderLabFlowList(main, step, lab, nums) {
     return { href: `#lab/${step.lab}/p${n}`, num: n, title: p.title, sub: `<code>${esc(p.fn)}(${esc(p.params.join(', '))})</code> · ${esc(p.when || '')}`, status };
   });
   const done = Site.flowCount(step);
-  main.innerHTML = `<div class="sb-page"><header><p class="kicker">Week ${step.week} · ${Site.labNo(step.lab)} · Flowchart</p>
+  main.innerHTML = `<div class="sb-page"><header><p class="kicker">Module ${step.module} · ${Site.labNo(step.lab)} · Flowchart</p>
       <h1>${Site.labNo(step.lab)} flowcharts</h1>
       <p class="lede">Draw a flowchart for each problem. A problem is done when your flowchart gives the right answer for every test, and you save the picture (PNG) for your TA.</p></header>
     ${Site.problemList(rows)}
@@ -1757,11 +2000,11 @@ function route() {
   const idx = LESSONS.findIndex(L => L.id === h);
   const lm = /^lab\/(lab\d\d)(?:\/p(\d+))?$/.exec(h);
   if (lm) renderLabFlow(main, lm[1], lm[2] ? +lm[2] : 0);
-  else if (h === 'sandbox') renderSandbox(main);
+  else if (h === 'sandbox' || h.startsWith('sandbox/new/')) renderSandbox(main, h);
   else if (idx >= 0) renderLesson(main, LESSONS[idx], idx);
   else { renderLesson(main, LESSONS[0], 0); }
   renderNav(); window.scrollTo(0, 0); store.set('last', h || 'lesson-1');
-  document.title = (lm ? Site.labNo(lm[1]) + ' Flowchart' : h === 'sandbox' ? 'Sandbox' : (LESSONS[Math.max(0, idx)] || LESSONS[0]).title) + ' · Flowchart Lab';
+  document.title = (lm ? Site.labNo(lm[1]) + ' Flowchart' : h.startsWith('sandbox') ? 'Sandbox' : (LESSONS[Math.max(0, idx)] || LESSONS[0]).title) + ' · Flowchart Lab';
 }
 
 LESSONS.forEach(L => { window.SITE_LESSON_TITLES[L.id] = L.title; });

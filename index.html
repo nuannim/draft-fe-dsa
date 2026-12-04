@@ -12,13 +12,13 @@
   color-scheme:light dark;
   --sans:"IBM Plex Sans Thai Looped","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   --mono:"IBM Plex Mono",Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;
-  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e3e6eb; --soft:#eef0f4;
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#4b5462; --line:#cfd5de; --soft:#e4e8ef;
   --accent:#4338ca; --accent-ink:#ffffff; --ok:#1f8a4c; --ok-soft:#e5f5eb; --bad:#c3313d; --bad-soft:#fbe7e8;
   --warn:#8a5a00; --warn-soft:#fff4d6; --star:#c48a00; --star-off:#d5d8de;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#9aa3b2; --line:#2a2f38; --soft:#20242c;
+    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#a7b0bf; --line:#3a414d; --soft:#272c37;
     --accent:#818cf8; --accent-ink:#0f1115; --ok:#5ccb8b; --ok-soft:#183324; --bad:#ff7b84; --bad-soft:#3a1e22;
     --warn:#f0c454; --warn-soft:#3a3218; --star:#f0c454; --star-off:#3a404b;
   }
@@ -56,23 +56,30 @@ h1{font-size:30px;line-height:1.2;margin:0 0 4px;letter-spacing:-.015em}
 .rm-head > div{flex:1 1 300px}
 .prog{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:8px 0 0;max-width:420px}
 .prog i{display:block;height:100%;background:var(--ok)}
-.week{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
-.week:first-of-type{border-top:0}
+.module{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.module:first-of-type{border-top:0}
 .wk{font-size:13px;color:var(--muted);padding-top:6px}
 .wk b{display:block;font-size:17px;color:var(--ink)}
-.week.locked .wk b{color:var(--muted)}
+.module.locked .wk b{color:var(--muted)}
 .steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
 .arrow{align-self:center;color:var(--muted)}
-.step{display:block;width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+.step{display:block;flex:1 1 0;min-width:150px;max-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
 a.step:hover{border-color:var(--accent)}
 .step .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .step .nm{font-weight:700;margin:2px 0 6px;line-height:1.3}
 .step .st{font-size:13px;color:var(--muted)}
-.step.done{background:var(--ok-soft);border-color:var(--ok)}
+.step.done{background:var(--d-bg,var(--ok-soft));border-color:var(--d-line,var(--ok))}
 .step.done .st{color:var(--ok);font-weight:700}
-.step.now{border:2px solid var(--ink);padding:11px 13px}
+.step.now{border:2px solid var(--accent);padding:11px 13px;box-shadow:0 2px 10px rgba(67,56,202,.15)}
 .step.lock{background:transparent;border-style:dashed;color:var(--muted)}
 .step.lock .nm{color:var(--muted)}
+.module.here{background:var(--t-bg);border:1px solid var(--t-line);border-radius:14px;padding:18px 16px;margin:6px 0}
+.module.here + .module{border-top:0}
+.wk .you{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent-ink,#fff);background:var(--accent);border-radius:99px;padding:1px 9px}
+.module.mdone{padding:12px 0}
+.module.mdone details > summary{cursor:pointer;color:var(--ok);font-weight:700;padding:6px 0}
+.module.mdone details[open] > summary{margin-bottom:10px}
+.module.locked .steps{opacity:.8}
 
 /* ---------- results ---------- */
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
@@ -103,10 +110,10 @@ a.step:hover{border-color:var(--accent)}
   .top{padding:10px 16px}
   main{padding:20px 16px 60px}
   h1{font-size:25px}
-  .week{grid-template-columns:1fr;gap:8px}
+  .module{grid-template-columns:1fr;gap:8px}
   .wk{padding:0}
   .steps{flex-direction:column}
-  .step{width:100%}
+  .step{width:100%;max-width:none;flex:none}
   .arrow{display:none}
   .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
   .tbl thead{display:none}
@@ -167,8 +174,8 @@ function renderGate() {
 }
 
 /* ---------- roadmap ---------- */
-function stepCard(st, weekOpen, isNow) {
-  const ready = st.kind === "lessons" || Site.exists(st);
+function stepCard(st, moduleOpen, isNow) {
+  const ready = st.kind === "lessons" || st.kind === "guides" || Site.exists(st);
   let k, nm, status, done = false, href = Site.url(st);
   if (st.kind === "lessons") {
     const total = st.items.length;
@@ -177,6 +184,12 @@ function stepCard(st, weekOpen, isNow) {
     k = "Lessons"; nm = `Flowchart ${nums[0]}–${nums[nums.length - 1]}`;
     done = n === total; status = done ? "✓ Done" : `${n} of ${total} lessons done`;
     href = Site.url(st.items.find((s) => !Site.lessonDone(s.id)) || st.items[0]);
+  } else if (st.kind === "guides") {
+    const total = st.items.length;
+    const n = st.items.filter((s) => Site.guideDone(s.id)).length;
+    k = "Python guide"; nm = total > 1 ? `${Site.guideTitle(st.items[0].id)} + ${total - 1} more pages` : Site.guideTitle(st.items[0].id);
+    done = n === total; status = done ? "✓ Done" : `${n} of ${total} pages done`;
+    href = Site.url(st.items.find((s) => !Site.guideDone(s.id)) || st.items[0]);
   } else if (st.kind === "flow") {
     k = Site.labNo(st.lab) + " · Flowchart";
     const ps = Site.flowProblems(st);
@@ -192,7 +205,7 @@ function stepCard(st, weekOpen, isNow) {
       status = `${done ? "✓ " : ""}${a}/${ic.length} in class · ${b}/${all.length} total`;
     } else nm = "6 problems";
   }
-  if (!weekOpen) return `<div class="step lock"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">🔒 Opens before the class</div></div>`;
+  if (!moduleOpen) return `<div class="step lock"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">🔒 Opens before the class</div></div>`;
   if (!ready) return `<div class="step lock"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">Not ready yet</div></div>`;
   return `<a class="step${done ? " done" : ""}${isNow ? " now" : ""}" href="${href}"><div class="k">${k}</div><div class="nm">${esc(nm)}</div><div class="st">${status}</div></a>`;
 }
@@ -200,29 +213,36 @@ function renderRoadmap() {
   $("#crumb").innerHTML = "<b>Roadmap</b>";
   $("#topright").innerHTML = `<a class="btn" href="#results">Results</a>${Site.whoHtml()}`;
   const cur = Site.current();
-  // group lessons of a week into one card
-  const weeks = Site.CFG.weeks.map((w) => {
+  // group lessons of a module into one card
+  const modules = Site.CFG.modules.map((w) => {
     const cards = [];
     w.steps.forEach((s) => {
-      if (s.kind === "lessons") cards.push({ kind: "lessons", week: w.n, items: s.lessons.map((id) => ({ kind: "lesson", id, week: w.n })) });
-      else cards.push({ kind: s.kind, lab: s.lab, problems: s.problems, week: w.n });
+      if (s.kind === "lessons") cards.push({ kind: "lessons", module: w.n, items: s.lessons.map((id) => ({ kind: "lesson", id, module: w.n })) });
+      else if (s.kind === "guides") cards.push({ kind: "guides", module: w.n, items: s.pages.map((id) => ({ kind: "guide", id, module: w.n })) });
+      else cards.push({ kind: s.kind, lab: s.lab, problems: s.problems, module: w.n });
     });
     return { w, cards };
   });
-  const open = Site.STEPS.filter((s) => Site.isOpen(s.week) && Site.exists(s));
+  const open = Site.STEPS.filter((s) => Site.isOpen(s.module) && Site.exists(s));
   const doneN = open.filter((s) => Site.stepDone(s)).length;
-  const isNowCard = (c) => cur && (c.kind === "lessons" ? c.items.some((s) => Site.same(s, cur)) : Site.same(c, cur));
+  const isNowCard = (c) => cur && (c.items ? c.items.some((s) => Site.same(s, cur)) : Site.same(c, cur));
   const cont = cur
     ? `<a class="site-go" href="${Site.url(cur)}">Continue: ${esc(Site.label(cur))} →</a>`
     : `<a class="site-go" href="#results">All open steps done · See results →</a>`;
   $("#app").innerHTML = `<main>
     <div class="rm-head"><div><h1>Your roadmap</h1>
-      <p class="sub">${doneN} of ${open.length} open steps done · Weeks open: ${Math.min(Site.CFG.openWeeks, Site.CFG.weeks.length)} of ${Site.CFG.weeks.length}</p>
+      <p class="sub">${doneN} of ${open.length} open steps done · Modules open: ${Math.min(Site.CFG.openModules, Site.CFG.modules.length)} of ${Site.CFG.modules.length}</p>
       <div class="prog"><i style="width:${open.length ? Math.round((doneN / open.length) * 100) : 0}%"></i></div></div>${cont}</div>
-    ${weeks.map(({ w, cards }) => {
+    ${modules.map(({ w, cards }) => {
       const op = Site.isOpen(w.n);
-      return `<section class="week${op ? "" : " locked"}"><div class="wk">Week ${w.n}<b>${op ? "" : "🔒 "}${esc(w.title)}</b></div>
-        <div class="steps">${cards.map((c) => stepCard(c, op, isNowCard(c))).join('<span class="arrow" aria-hidden="true">→</span>')}</div></section>`;
+      const mine = Site.STEPS.filter((s) => s.module === w.n && Site.exists(s));
+      const allDone = op && mine.length > 0 && mine.every((s) => Site.stepDone(s));
+      const here = op && cur && cur.module === w.n;
+      const steps = `<div class="steps">${cards.map((c) => stepCard(c, op, isNowCard(c))).join('<span class="arrow" aria-hidden="true">→</span>')}</div>`;
+      // A finished module folds to one row; the module of the next step stands out.
+      if (allDone) return `<section class="module mdone"><div class="wk">Module ${w.n}<b>${esc(w.title)}</b></div><details><summary>✓ Module ${w.n} done · show its steps</summary>${steps}</details></section>`;
+      return `<section class="module${op ? "" : " locked"}${here ? " here" : ""}"><div class="wk">Module ${w.n}<b>${op ? "" : "🔒 "}${esc(w.title)}</b>${here ? '<span class="you">You are here</span>' : ""}</div>
+        ${steps}</section>`;
     }).join("")}
   </main>`;
 }
@@ -244,13 +264,13 @@ function renderResults() {
   $("#topright").innerHTML = `<a class="btn on" href="#results">Results</a>${Site.whoHtml()}`;
   const count = { pass: 0, late: 0, fail: 0, error: 0, none: 0 };
   const rows = [];
-  Site.CFG.weeks.forEach((w) => {
+  Site.CFG.modules.forEach((w) => {
     const labs = w.steps.filter((s) => s.kind === "python").map((s) => s.lab);
     labs.forEach((labId) => {
       const lab = Site.LABS[labId];
-      if (!Site.isOpen(w.n)) { rows.push(`<tr class="wkrow"><td colspan="4">🔒 Week ${w.n} · ${Site.labNo(labId)} · opens before the class</td></tr>`); return; }
-      if (!lab) { rows.push(`<tr class="wkrow"><td colspan="4">Week ${w.n} · ${Site.labNo(labId)} · not ready yet</td></tr>`); return; }
-      rows.push(`<tr class="wkrow"><td colspan="4">Week ${w.n} · ${esc(lab.title)}</td></tr>`);
+      if (!Site.isOpen(w.n)) { rows.push(`<tr class="wkrow"><td colspan="4">🔒 Module ${w.n} · ${Site.labNo(labId)} · opens before the class</td></tr>`); return; }
+      if (!lab) { rows.push(`<tr class="wkrow"><td colspan="4">Module ${w.n} · ${Site.labNo(labId)} · not ready yet</td></tr>`); return; }
+      rows.push(`<tr class="wkrow"><td colspan="4">Module ${w.n} · ${esc(lab.title)}</td></tr>`);
       const saved = Site.get("py", labId) || {};
       lab.problems.forEach((p) => {
         const code = Site.get("pycode", labId + ":" + p.num);

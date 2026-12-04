@@ -21,31 +21,38 @@
 - ตัดสินแล้ว: **F** ไม่ใช้ Supabase · ผลเก็บในเบราว์เซอร์แยกตามรหัส หายได้ · ถามรหัสทุกครั้งที่เปิดเว็บ + ปุ่ม "Not you?" · ไม่ทำ Export/Import รอบแรก
 - [ ] **นายลองเดินทั้งเส้นทาง** (รหัส → Roadmap → lesson 1–4 → Lab 01 Flowchart → Lab 01 Python → Results) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
 - [ ] **ใส่วันคาบ / deadline จริงของ lab01** ใน `lab01/lab01.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 12:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
-- [ ] **ก่อนคาบ week 2:** แก้ `openWeeks: 2` ใน `site-config.js` แล้ว push (ต้องมี lab02 ก่อน ไม่งั้นการ์ดขึ้น "not ready yet")
+- [ ] **ก่อนคาบจริง: ตั้ง `requireId: true`** ใน `site-config.js` แล้ว push
+- [ ] **ใส่วันคาบ / deadline จริงของ lab03–04** (ตอนนี้ค่าสมมติ: lab03 ในคาบ 2026-12-24 16:00 · การบ้าน 2026-12-31 23:59 · lab04 ในคาบ 2027-01-07 16:00 · การบ้าน 2027-01-14 23:59)
+- [ ] **ก่อนคาบแรกจริง:** ลด `openModules` จาก 4 (เปิดให้อาจารย์ตรวจ) เป็น 2
+- [ ] **นายลองเดิน Module 3–4** (หน้า guide 8 หน้า → Lab 03 → Lab 04) ครั้งแรกที่รันกราฟต้องรอโหลด matplotlib 10–20 วินาที
+- [ ] **ใส่วันคาบ / deadline จริงของ lab02** ใน `lab02/lab02.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 16:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
+- [ ] **นายลองเดินช่วงบ่าย** (บทที่ 6–8 → Lab 02 Flowchart → Python guide A1–A5 → Lab 02 Python) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
 
 ### เว็บทำ lab (อ่านโจทย์ · ใส่โค้ด · รันเทส) · spec: `docs/lab-web-spec.md`
 
 - [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ repo แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
 - [ ] **แก้ `lab01.md` ให้บอกน้องว่ารันเทสในเว็บได้** แล้วรัน `python tools/build_lab_data.py`
-- [ ] **อัปเดต `README.md`:** เพิ่มเว็บรวม (`index.html` · `site*.js` · `lab-data.js` · `lab-web/`) ในแผนที่โฟลเดอร์และวิธีใช้
-- [ ] **เขียนขั้นตอนเอาหน้าเว็บขึ้น GitHub Pages ของอาจารย์** (เอาไปเฉพาะ `index.html` · `site.js` · `site-config.js` · `lab-data.js` · `flowchart-web/` · `lab-web/` · ห้ามเอา `ta-only/`)
-
-### lab02 — loop (มี flowchart)
-
-ข้อที่เลือกไว้แล้ว: `is_harshad` · `fizzbuzz` · `to_binary` · ต้องหาเพิ่มอีก 3 ข้อ
-
-- [ ] **เลือกโจทย์ครบ 6 ข้อ:** เรียงจากง่ายไปยาก ข้อ 1–2 (ส่งในคาบ) ต้องวาด flowchart ใน Sandbox ได้โดยไม่ยาวเกินจอ
-- [ ] **`lab02/lab02.md`:** โจทย์ภาษาอังกฤษง่าย ๆ + ตัวอย่าง input/output + hint 3 ชั้นต่อข้อ (แบบเดียวกับ `lab01/lab01.md`)
-- [ ] **`lab02/lab02_p1.py` … `lab02_p6.py` + `lab02/test_lab02.py`:** stub ไฟล์ละข้อ กับ test แบบเดียวกับ lab01
-- [ ] **เฉลย `ta-only/`:** `lab02_solution/` (ไฟล์ละข้อ ต้องผ่าน test ทุกข้อ) · `lab02_flowcharts/p1.json`, `p2.json` · เติม `ta-notes.md`
-- [ ] **อัปเดต `README.md`:** ตาราง lab เปลี่ยนสถานะ lab02 เป็น ready
-
-### lab03 – lab04 (Python ล้วน ไม่มี flowchart) · ทำหลัง lab02
-
-- [ ] **lab03:** matplotlib + Big-O · เตรียมไป lab `timeit`
-- [ ] **lab04:** basic OOP
+- [ ] **เขียนขั้นตอนเอาหน้าเว็บขึ้น GitHub Pages ของอาจารย์** (เอาไปเฉพาะ `index.html` · `site.js` · `site-config.js` · `lab-data.js` · `flowchart-web/` · `guide-web/` · `lab-web/` · `lab01/`–`lab04/` · ห้ามเอา `ta-only/`)
 
 ## Done
+
+### 2026-12-04
+
+- [x] ปรับหน้าตาให้อ่านง่ายตามแผน (Claude Doc) · กรอบ "Your turn" · กล่อง Watch out · "You will" + แถบความคืบหน้าบนหัวบท · เมนูซ้ายพับ module อื่น · บทเรียน Flowchart 8 บทย่อข้อความ + ตัวอย่างเป็นขั้นมีเลข + ตารางรองพับไว้ · Python guide 13 หน้า (Cheat sheet พับใต้ explorer · Big-O ทีละข้อ) · Python Lab ขั้นตอน ① ② ③ + วิธีใช้พับหลังครั้งแรก + ปุ่ม Download ที่เดียว · Lab Flowchart ผังขึ้นจอแรก · Roadmap การ์ดสูงเท่ากัน + module ที่เสร็จพับ + "You are here"
+- [x] เปลี่ยน Week เป็น Module ทั้งเว็บ (ข้อความ + `modules` / `openModules` ในโค้ด) · `openModules: 4` ให้อาจารย์ตรวจได้ทุก module
+- [x] matplotlib ใน Python Lab และ Python guide (โหลดเมื่อ import · ไม่นับในเวลา 5 วินาที)
+- [x] Python guide Module 3 (`py-plots` · `py-steps` · `py-bigo` · `py-timeit`) และ Module 4 (`py-classes` · `py-methods` · `py-objlists` · `py-inherit`)
+- [x] lab03 (count_pairs · linear_search · halvings · binary_search · has_duplicate · two_sum) + เทส 100,000 ตัวบังคับ Big-O + เฉลย + `ta-notes.md`
+- [x] lab04 (Rectangle · BankAccount · Clock · Stack · CircularQueue · HashTable) + เทสแบบ class + เฉลย + `ta-notes.md`
+- [x] ปิดหน้ากรอกรหัสชั่วคราว (`requireId: false`) เพื่อส่งให้อาจารย์ดู · ก่อนคาบจริงต้องเปิดกลับ
+- [x] แผน interactive guide ตาม feedback อาจารย์ (Claude Doc) · ตัดสินแล้ว: Module แทน week · dict อยู่ Module 2 · กฎ lab เดิม · ไม่เทียบภาษา C · เพิ่มบล็อก for
+- [x] บทเรียน Flowchart ใหม่: บท 1–3 เริ่มแบบไม่มี function (โหมด script · บล็อก Print ตั้งแต่บทแรก) · บท `%` ใหม่ · บท 4–6, 8 แทรกโจทย์ `%` · บทที่ 7 For loop ใหม่ + บล็อก For ในผัง
+- [x] `openWeeks: 2` (Module 1–2 สอนวันเดียวกัน)
+- [x] Python guide `guide-web/` 5 หน้า (str · list · tuple · dict · function) รันโค้ดได้ มีแบบฝึกตรวจอัตโนมัติ · อยู่ใน Roadmap week 2
+- [x] ปุ่ม "Draw it first?" ใน Python Lab (lab01 ข้อ 3–6) เปิด Sandbox พร้อมผังเปล่าของ function นั้น
+- [x] lab02 ครบ 6 ข้อ (is_harshad · to_binary · fizzbuzz · letter_count · rotate · top_word) + stub + test + เฉลย + flowchart เฉลยข้อ 1–2 + `ta-notes.md`
+- [x] อัปเดต `README.md` (ตาราง lab · แผนที่โฟลเดอร์รวมเว็บรวม + guide-web) และ `CLAUDE.md`
+- [x] ตรวจ checklist ใน `CLAUDE.md` ที่ 1280px / 375px ครบทุกข้อ (Flowchart · Python Lab · Python guide) ไม่มี console error
 
 ### 2026-12-03
 
