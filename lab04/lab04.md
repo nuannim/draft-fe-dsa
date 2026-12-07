@@ -13,7 +13,7 @@ Like the other labs, you will **not** use `input()`. Each problem is a **class**
 1. Read the problem. Write down the **attributes** (what each object remembers, set in `__init__`) and the **methods** (what each one returns).
 2. Work out an example by hand: make an object, call the methods one by one, and write down what each returns.
 3. Write the Python. Each problem has its own file: `lab04_p1.py` for problem 1, and so on.
-4. Run the tests:
+4. Run the tests. **On the website:** open **Lab 04 · Python** on the Roadmap, open a problem, upload your file and press **Run problem N**. **On your computer:** put your files in the same folder as `test_lab04.py`, then run:
 
    ```
    python test_lab04.py        # all problems you have files for

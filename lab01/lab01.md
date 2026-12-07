@@ -14,7 +14,7 @@ You will **not** use `input()` in this lab. Each problem is a **function**. It g
 2. Work out 2–3 examples by hand.
 3. Draw the flowchart in the **Sandbox** of the Flowchart Lab website. Run it with the examples.
 4. Translate the flowchart into Python, one block at a time. Each problem has its own file: `lab01_p1.py` for problem 1, `lab01_p2.py` for problem 2, and so on.
-5. Run the tests:
+5. Run the tests. **On the website:** open **Lab 01 · Python** on the Roadmap, open a problem, upload your file and press **Run problem N**. **On your computer:** put your files in the same folder as `test_lab01.py`, then run:
 
    ```
    python test_lab01.py        # all problems you have files for

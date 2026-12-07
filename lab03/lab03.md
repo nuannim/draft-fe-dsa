@@ -13,7 +13,7 @@ Like the other labs, you will **not** use `input()`. Each problem is a **functio
 1. Read the problem. Write down the **inputs** (parameters) and the **output** (what you return).
 2. Work out 2–3 examples by hand. For the "steps" problems, count the steps on paper too.
 3. Write the Python. Each problem has its own file: `lab03_p1.py` for problem 1, `lab03_p2.py` for problem 2, and so on.
-4. Run the tests:
+4. Run the tests. **On the website:** open **Lab 03 · Python** on the Roadmap, open a problem, upload your file and press **Run problem N**. **On your computer:** put your files in the same folder as `test_lab03.py`, then run:
 
    ```
    python test_lab03.py        # all problems you have files for

@@ -14,7 +14,7 @@ Like Lab 01, you will **not** use `input()`. Each problem is a **function**: it 
 2. Work out 2–3 examples by hand. Write down every step you repeat: that is your loop.
 3. Problems 1–2: draw the flowchart in the **Lab Flowchart** page first. Problems 3–6 use lists, dictionaries and tuples, which a flowchart cannot hold: plan the steps on paper first.
 4. Write the Python. Each problem has its own file: `lab02_p1.py` for problem 1, `lab02_p2.py` for problem 2, and so on.
-5. Run the tests:
+5. Run the tests. **On the website:** open **Lab 02 · Python** on the Roadmap, open a problem, upload your file and press **Run problem N**. **On your computer:** put your files in the same folder as `test_lab02.py`, then run:
 
    ```
    python test_lab02.py        # all problems you have files for

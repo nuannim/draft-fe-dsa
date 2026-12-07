@@ -19,7 +19,7 @@
 - ตัดสินแล้ว: **B** ใน week เดียวกันไม่ล็อก Lab Python เปิดได้เลย ปุ่ม Next ใน week เขียวเสมอ · ล็อกเฉพาะข้าม week
 - ตัดสินแล้ว: **D** สถานะ = "ทำแล้ว" ในเครื่อง ผล final คือตอน TA เดินตรวจ · **E** ดาว + deadline เขียนใน `labNN.md` แล้ว build ดึงไป · **G** เว็บเดียว หลายไฟล์ HTML (`index.html` = รหัส + Roadmap + Results) แชร์ความก้าวหน้าเดียวกัน
 - ตัดสินแล้ว: **F** ไม่ใช้ Supabase · ผลเก็บในเบราว์เซอร์แยกตามรหัส หายได้ · ถามรหัสทุกครั้งที่เปิดเว็บ + ปุ่ม "Not you?" · ไม่ทำ Export/Import รอบแรก
-- [ ] **นายลองเดินทั้งเส้นทาง** (รหัส → Roadmap → lesson 1–4 → Lab 01 Flowchart → Lab 01 Python → Results) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
+- [ ] **นายลองเดินทั้งเส้นทาง** (รหัส → Roadmap → lesson 1–5 → Lab 01 Flowchart → Lab 01 Python → Results) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
 - [ ] **ใส่วันคาบ / deadline จริงของ lab01** ใน `lab01/lab01.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 12:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
 - [ ] **ก่อนคาบจริง: ตั้ง `requireId: true`** ใน `site-config.js` แล้ว push
 - [ ] **ใส่วันคาบ / deadline จริงของ lab03–04** (ตอนนี้ค่าสมมติ: lab03 ในคาบ 2026-12-24 16:00 · การบ้าน 2026-12-31 23:59 · lab04 ในคาบ 2027-01-07 16:00 · การบ้าน 2027-01-14 23:59)
@@ -31,9 +31,7 @@
 ### เว็บทำ lab (อ่านโจทย์ · ใส่โค้ด · รันเทส) · spec: `docs/lab-web-spec.md`
 
 - [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ repo แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
-- [ ] **แก้ `lab01.md` ให้บอกน้องว่ารันเทสในเว็บได้** แล้วรัน `python tools/build_lab_data.py`
-- [ ] **เขียนขั้นตอนเอาหน้าเว็บขึ้น GitHub Pages ของอาจารย์** (เอาไปเฉพาะ `index.html` · `site.js` · `site-config.js` · `lab-data.js` · `flowchart-web/` · `guide-web/` · `lab-web/` · `lab01/`–`lab04/` · ห้ามเอา `ta-only/`)
-  - ตอนนี้: เว็บร่างขึ้นที่ GitHub Pages ของนาย (`nuannim.github.io/draft-fe-dsa`, ลิงก์อยู่ใน `README.md`) · ยังไม่มีไฟล์ขั้นตอนใน `docs/` · ยังไม่ได้ย้ายไป GitHub ของอาจารย์
+- [ ] **เอาเว็บขึ้น GitHub Pages ของอาจารย์** ตามขั้นตอนใน `docs/deploy-github-pages.md` (รอ repo ของอาจารย์ · ทำหลังตั้ง `requireId` / `openModules` / deadline จริงแล้ว) · ตอนนี้มีแค่เว็บร่างที่ `nuannim.github.io/draft-fe-dsa`
 
 ## Done
 
@@ -42,6 +40,8 @@
 - [x] ตรวจคอมเมนต์อาจารย์รอบแรกกับของจริง: แก้ครบแล้ว (ฝึกสร้างผังตั้งแต่บทแรก เพิ่ม Print เอง · บท `%` + โจทย์ `%` แทรกในบท · บทแรก ๆ ไม่มี function · ปุ่ม "Draw it first?" ใน lab01 Python ข้อ 3–6 · Module 1 = เช้า Module 2 = บ่าย · หน้า guide str/list/tuple/dict · หน้า function return หลายค่า + default)
 - [x] อาจารย์ถาม "from the lab sheet" แปลว่าอะไร: ตัดออกจาก Lab Flowchart ("Read the whole problem" · Sandbox: "Try every example in the lab problem")
 - [x] เลขบทใน `lab01/lab01.md` ให้ตรงลำดับใหม่ (lessons 1–5 · Lesson 8 เมื่อติด) + build `lab-data.js` ใหม่
+- [x] ใบโจทย์บอกน้องว่ารันเทสในเว็บได้ (ขั้น "Run the tests" ของ `lab01.md`–`lab04.md`: บนเว็บ = Lab 0N · Python → อัปไฟล์ → Run problem N · ในเครื่อง = `python test_lab0N.py`) + build `lab-data.js` ใหม่
+- [x] ขั้นตอนเอาเว็บขึ้น GitHub Pages ของอาจารย์: `docs/deploy-github-pages.md` (เตรียม · รายการไฟล์ที่เอา/ห้ามเอา · คำสั่ง PowerShell คัดลอก (ทดสอบแล้วได้ 39 ไฟล์) · เปิด Pages · เช็คหลังขึ้น · อัปก่อนคาบถัดไป)
 
 ### 2026-12-04
 
