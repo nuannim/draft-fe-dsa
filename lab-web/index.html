@@ -183,6 +183,12 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .lstep.done .sn::before{content:"✓";font-size:14px}
 .lstep.done:not(.now) .dlbody .btn.primary{background:var(--panel);color:var(--ink);border-color:var(--line);font-weight:400}
 .runbar{background:var(--panel)}
+.upwarn{margin:0 14px 12px;padding:10px 12px;border:1px solid var(--bad);border-radius:10px;background:var(--bad-soft);color:var(--ink);font-size:14.5px;line-height:1.5}
+.upwarn[hidden]{display:none}
+.upwarn b{font-family:var(--mono)}
+.upwarn .why{display:block;font-weight:700;color:var(--bad);margin-bottom:2px}
+.upnote{display:block;margin-top:6px;padding:6px 10px;border:1px solid var(--w-line,#e7c66b);border-radius:8px;background:var(--w-bg,#fff8e1);color:var(--ink)}
+.drop.bad{border-color:var(--bad);background:var(--bad-soft)}
 .upinfo{margin:0 14px 12px;font-size:14px;color:var(--muted)}
 .upinfo b{color:var(--ink);font-family:var(--mono)}
 .codeview{margin:0 14px 14px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
@@ -285,6 +291,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
         <span>or drop the file here · upload again after every change</span>
         <input type="file" id="filein" accept=".py,text/x-python,text/plain" class="sr" tabindex="-1">
       </div>
+      <div class="upwarn" id="upwarn" role="alert" hidden></div>
       <div class="upinfo" id="upinfo">No file yet.</div>
       <details class="codeview" id="codeview" hidden><summary>Show the code</summary><pre id="codepre"></pre></details>
     </div>
@@ -559,6 +566,38 @@ function loadEditor(n) {
 }
 
 // The upload box of the problem page: which file, when, and the code (read only).
+// Gentle notes under the upload box. Nothing is blocked: the tests run on any file.
+// The one thing the tests really need is the function (or class) with the right name, so that is checked first.
+function uploadNotes(n, fname, code) {
+  const p = lab.problems.find((x) => x.num === n), want = fileName(n), notes = [];
+  const labWord = (id) => id.replace("lab", "Lab ").replace(/ 0+/, " ");
+  const isClass = p.kind === "class";
+  const head = isClass ? `class ${p.fn}` : `def ${p.fn}(${(p.params || []).join(", ")}):`;
+  // 1. The function / class the tests call
+  const defs = [...code.matchAll(/^(def|class)[ \t]+([A-Za-z_]\w*)[ \t]*(?:\(([^)]*)\))?/gm)].map((m) => ({ kind: m[1], name: m[2], args: m[3] }));
+  const hit = defs.find((d) => d.name === p.fn && d.kind === (isClass ? "class" : "def"));
+  if (!hit) {
+    const found = defs.filter((d) => d.kind === (isClass ? "class" : "def")).map((d) => d.name);
+    const nearly = defs.find((d) => d.name.toLowerCase() === p.fn.toLowerCase());
+    notes.push(`The tests look for ${isClass ? "a class" : "a function"} named <b>${esc(p.fn)}</b>, but your file has ${found.length ? "<b>" + found.map(esc).join("</b>, <b>") + "</b>" : "none"}. ${nearly ? "Check the capital letters. " : ""}Write this line: <b>${esc(head)}</b>`);
+  } else if (!isClass && hit.args !== undefined) {
+    const got = hit.args.split(",").map((a) => a.trim()).filter(Boolean);
+    const need = (p.params || []).length, req = got.filter((a) => !a.includes("=") && !a.startsWith("*")).length;
+    if (!got.some((a) => a.startsWith("*")) && (got.length < need || req > need)) notes.push(`The tests call <b>${esc(p.fn)}</b> with ${need} value${need === 1 ? "" : "s"}, but your def line has ${got.length} parameter${got.length === 1 ? "" : "s"}. Use this line: <b>${esc(head)}</b>`);
+  }
+  // 2. The file name (it only matters for your own computer and for handing in)
+  const lower = fname.toLowerCase(), own = /^(lab\d+)_p(\d+)\.py$/.exec(lower);
+  if (!/\.py$/.test(lower)) {
+    notes.push(`<b>${esc(fname)}</b> ${/\.py\.txt$/.test(lower) ? "ends with <b>.txt</b> (Notepad adds it)" : "is not a .py file"}. The tests still ran on it. Save your code as <b>${esc(want)}</b> before you hand it in.`);
+  } else if (own && own[1] !== lab.id) {
+    notes.push(`<b>${esc(fname)}</b> is the name of a file for ${labWord(own[1])}. This page is ${labWord(lab.id)}, problem ${n} (<b>${esc(want)}</b>).`);
+  } else if (own && +own[2] !== n && lab.problems.some((x) => x.num === +own[2])) {
+    notes.push(`<b>${esc(fname)}</b> is the name of the file for problem ${own[2]}, but this page is problem ${n}. Meant problem ${own[2]}? Open that problem and upload it there.`);
+  } else if (lower !== want) {
+    notes.push(`The file name should be <b>${esc(want)}</b>. The tests ran on your code anyway, but save it with that name before you hand it in.`);
+  }
+  return notes;
+}
 function drawUpload() {
   if (current === 0) { updateRunButtons(); return; }
   const n = current, name = fileName(n);
@@ -569,8 +608,11 @@ function drawUpload() {
   $("#fname2").textContent = name;
   $("#dlname").textContent = name;
   $("#dlstarter").textContent = "Download " + name;
+  $("#upwarn").hidden = true; $("#drop").classList.remove("bad");
+  const notes = has ? uploadNotes(n, f ? f.name : name, code) : [];
   $("#upinfo").innerHTML = has
     ? `Uploaded <b>${esc(f ? f.name : name)}</b>${f ? " · " + esc(fmtTime(f.time)) : ""} · ${code.split("\n").length} lines. Changed your file? Upload it again.`
+      + notes.map((t) => `<span class="upnote">${t}</span>`).join("")
     : `No file yet. Write your code on your computer, save it as <b>${esc(name)}</b>, then upload it.`;
   $("#codeview").hidden = !has;
   $("#codepre").textContent = code;
@@ -720,10 +762,10 @@ function drawCard() {
   const r = card && card.results && card.results[current];
   const marks = r && r.marks ? r.marks : "";
   const okN = [...marks].filter((c) => c === ".").length;
-  $("#score").textContent = marks ? `${okN}/${marks.length} cases` : "Not run yet";
+  $("#score").textContent = marks ? `${okN}/${marks.length} cases` : r ? "0 cases pass" : "Not run yet";
   $("#chips").innerHTML = marks
     ? [...marks].map((c, i) => `<span class="case ${c === "." ? "pass" : "fail"}" title="Test case ${i + 1}: ${c === "." ? "pass" : "wrong"}"><i>${i + 1}</i><b>${c === "." ? "✓" : "✗"}</b></span>`).join("")
-    : `<span class="muted">${r ? "The tests could not run. Read the message below." : "Upload your file. A box for every test case shows here."}</span>`;
+    : `<span class="muted">${r ? esc((r.detail || "The tests could not run") + ". Read the message below.") : "Upload your file. A box for every test case shows here."}</span>`;
   $("#chipcap").textContent = `Each box is one test case. Lab total: ${passed}/${n} problems passed.`;
   $("#whenrun").textContent = card ? "Tests run: " + fmtTime(card.time) + (card.note ? " · " + card.note : "") : "Not run yet.";
   $("#stale").classList.toggle("show", staleAny());
@@ -922,16 +964,23 @@ function isUntouched() { const v = editor.getValue(); return !v.trim() || v === 
 function uploadPy(file) {
   if (!file || current === 0) return;
   const n = current, want = fileName(n);
-  // A file made for another problem: stop, so a student does not upload it to the wrong page.
-  const other = /_p(\d+)\.py$/i.exec(file.name);
-  if (other && +other[1] !== n && lab.problems.some((p) => p.num === +other[1])) {
-    $("#output").textContent = `That file is ${file.name}. This page is for problem ${n}, so upload ${want} here.`;
-    return;
-  }
+  // Stop a file that does not belong here, and say why, right under the upload box.
+  const stop = (why, text) => {
+    const w = $("#upwarn"), d = $("#drop");
+    w.innerHTML = `<span class="why">${esc(why)}</span>${text}`;
+    w.hidden = false; d.classList.add("bad");
+    $("#output").textContent = "";
+    setTimeout(() => d.classList.remove("bad"), 5000);
+  };
   const r = new FileReader();
   r.onload = () => {
     if (SHOW_EDITOR && !isUntouched() && !confirm(`Replace the code in the editor with ${file.name}?`)) return;
     const code = String(r.result).replace(/\r\n/g, "\n");
+    // Only a file that is not text (a Word file, a picture ...) cannot be run.
+    if (code.includes("\u0000") || (code.match(/\uFFFD/g) || []).length > Math.max(5, code.length * 0.02)) {
+      stop("This does not look like a text file.", `<b>${esc(file.name)}</b> is not Python code (it may be a Word file or a picture). Upload your <b>.py</b> file: <b>${esc(want)}</b>.`);
+      return;
+    }
     saveCode(n, code);
     Site.set("pyfile", ckey(n), { name: file.name, time: Date.now() });
     loadEditor(n);
