@@ -26,15 +26,22 @@
 - [ ] **ก่อนคาบแรกจริง:** ลด `openModules` จาก 4 (เปิดให้อาจารย์ตรวจ) เป็น 2
 - [ ] **นายลองเดิน Module 3–4** (หน้า guide 8 หน้า → Lab 03 → Lab 04) ครั้งแรกที่รันกราฟต้องรอโหลด matplotlib 10–20 วินาที
 - [ ] **ใส่วันคาบ / deadline จริงของ lab02** ใน `lab02/lab02.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 16:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
-- [ ] **นายลองเดินช่วงบ่าย** (บทที่ 6–8 → Lab 02 Flowchart → Python guide A1–A5 → Lab 02 Python) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
+- [ ] **นายลองเดินช่วงบ่าย** (บทที่ 6–8 → Lab 02 Flowchart → Python guide 5 หน้า (Strings … More about functions) → Lab 02 Python) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
 
 ### เว็บทำ lab (อ่านโจทย์ · ใส่โค้ด · รันเทส) · spec: `docs/lab-web-spec.md`
 
 - [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ repo แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
 - [ ] **แก้ `lab01.md` ให้บอกน้องว่ารันเทสในเว็บได้** แล้วรัน `python tools/build_lab_data.py`
 - [ ] **เขียนขั้นตอนเอาหน้าเว็บขึ้น GitHub Pages ของอาจารย์** (เอาไปเฉพาะ `index.html` · `site.js` · `site-config.js` · `lab-data.js` · `flowchart-web/` · `guide-web/` · `lab-web/` · `lab01/`–`lab04/` · ห้ามเอา `ta-only/`)
+  - ตอนนี้: เว็บร่างขึ้นที่ GitHub Pages ของนาย (`nuannim.github.io/draft-fe-dsa`, ลิงก์อยู่ใน `README.md`) · ยังไม่มีไฟล์ขั้นตอนใน `docs/` · ยังไม่ได้ย้ายไป GitHub ของอาจารย์
 
 ## Done
+
+### 2026-12-07
+
+- [x] ตรวจคอมเมนต์อาจารย์รอบแรกกับของจริง: แก้ครบแล้ว (ฝึกสร้างผังตั้งแต่บทแรก เพิ่ม Print เอง · บท `%` + โจทย์ `%` แทรกในบท · บทแรก ๆ ไม่มี function · ปุ่ม "Draw it first?" ใน lab01 Python ข้อ 3–6 · Module 1 = เช้า Module 2 = บ่าย · หน้า guide str/list/tuple/dict · หน้า function return หลายค่า + default)
+- [x] อาจารย์ถาม "from the lab sheet" แปลว่าอะไร: ตัดออกจาก Lab Flowchart ("Read the whole problem" · Sandbox: "Try every example in the lab problem")
+- [x] เลขบทใน `lab01/lab01.md` ให้ตรงลำดับใหม่ (lessons 1–5 · Lesson 8 เมื่อติด) + build `lab-data.js` ใหม่
 
 ### 2026-12-04
 

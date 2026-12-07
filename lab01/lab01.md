@@ -4,7 +4,7 @@
 
 You will **not** use `input()` in this lab. Each problem is a **function**. It gets its values from its **parameters** and gives the answer back with **`return`**. A test file calls your functions and checks the answers.
 
-> New to flowcharts? Read lessons 1–4 in the **Flowchart Lab** website first (`flowchart-web/index.html`). Lesson 6 shows what to do when you are stuck.
+> New to flowcharts? Read lessons 1–5 in the **Flowchart Lab** website first (`flowchart-web/index.html`). Lesson 8 shows what to do when you are stuck.
 
 ---
 

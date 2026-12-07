@@ -1816,7 +1816,7 @@ function labBrief(p, num) {
   const calls = [...t.querySelectorAll('table')].find(x => /^\s*Call/.test((x.querySelector('th') || {}).textContent || ''));
   if (!first) return `<details class="lab-problem" open><summary>Problem ${num} — ${esc(p.title)}</summary>${p.html}</details>`;
   return `<div class="lab-brief">${first.outerHTML}${calls ? `<div class="tw">${calls.outerHTML}</div>` : ''}
-    <details class="lab-problem"><summary>Read the whole problem (from the lab sheet)</summary>${p.html}</details></div>`;
+    <details class="lab-problem"><summary>Read the whole problem</summary>${p.html}</details></div>`;
 }
 function renderSandbox(main, h = 'sandbox') {
   // #sandbox/new/<name>/<p1,p2> comes from the "Draw it first?" button in Python Lab:
@@ -1839,7 +1839,7 @@ function renderSandbox(main, h = 'sandbox') {
     <div class="prose"><ol>
       <li>Click the blue <b>def … :</b> block to set the function name and parameters, the same as in the lab.</li>
       <li>Click a <b>+</b> on an arrow to add a block. Click a block to change or delete it.</li>
-      <li>Type values next to <b>Call</b> and press <b>Run</b> or <b>Step</b>. Try every example from the lab sheet.</li>
+      <li>Type values next to <b>Call</b> and press <b>Run</b> or <b>Step</b>. Try every example in the lab problem.</li>
       <li>Press <b>Export PNG</b> to save a picture with your student ID on it.</li>
     </ol></div>
     <div class="sb-tools">
