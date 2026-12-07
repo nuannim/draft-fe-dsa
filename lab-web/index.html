@@ -207,6 +207,10 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .output .pass{color:var(--ok);font-weight:600}
 .output .fail{color:var(--bad);font-weight:600}
 .output .warn{color:var(--warn);font-weight:600}
+/* A plain-English tip under an error line (Site.errorTip). */
+.output .tip{display:inline-block;margin:2px 0 4px;padding:4px 8px;border:1px solid var(--w-line,#e7c66b);border-radius:6px;background:var(--w-bg,#fff8e1);color:var(--ink);font-family:var(--sans);font-size:13.5px;white-space:pre-wrap}
+/* Small screens: the steps (download · upload · run) are far below the problem. This button jumps there. */
+.jump{display:none}
 .output:empty::before{content:"Press Run all tests. The results show here.";color:var(--muted);font-family:var(--sans)}
 .msg{font-size:13.5px;color:var(--bad);min-height:0;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -228,6 +232,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
   .right{position:static}
   .sheet{padding:18px 16px}
   .edwrap{height:360px}
+  .jump{display:flex;margin:10px 0 0;width:100%;justify-content:center}
 }
 @media (max-width:480px){
   .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -261,7 +266,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
       <div class="bar"><span class="sn" aria-hidden="true">1</span><span class="stt">Get the starter file</span></div>
       <div class="dlbody">
         <button class="btn primary" id="dlstarter" type="button">Download starter</button>
-        <span class="muted">Open it in IDLE or VS Code and fill in the function. Keep the name <b id="dlname">lab01_p1.py</b>.</span>
+        <span class="muted">Open it in IDLE or VS Code and fill in the function. Keep the name <b id="dlname">lab01_p1.py</b>. New to Python? <a id="setuplink" href="../guide-web/index.html#py-setup">Set up Python</a> first.</span>
       </div>
     </div>
 
@@ -609,7 +614,7 @@ function howtoHtml(inColumn) {
       : `<li>Each problem has its own starter file: <code>${L}_p1.py</code> for problem 1, <code>${L}_p2.py</code> for problem 2, and so on. Open a problem and press <b>Download</b> to get it. Write your code in IDLE or VS Code. Keep the file name.</li>
          <li>On the same problem page, press the blue <b>Upload</b> button. Upload the file again after every change.</li>`;
   if (inColumn && !SHOW_EDITOR) return `<ol><li>Do steps <b>1 → 2 → 3</b> below for each problem. Each problem has its own file.</li>
-    <li>Read every <code>FAIL</code> line, fix your code, upload the file again and run again.</li>
+    <li>Read every <code>FAIL</code> line, fix your code, then upload the file again. The tests run by themselves after each upload.</li>
     <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, press <b>Save result PNG</b>.</li></ol>`;
   return `${inColumn ? "" : "<b>On this website</b>"}<ol>${steps}
     <li>Press <b>Run problem ${inColumn ? current : "N"}</b> (or <b>Run all tests</b> for every file you uploaded). Read every <code>FAIL</code> line, fix your code, and run again.</li>
@@ -637,7 +642,9 @@ function renderSheet() {
     const inClass = /class/i.test(p.when);
     sheet.innerHTML = `<p class="kicker">Problem ${p.num} of ${lab.problems.length}</p><h1>${esc(p.title)}</h1>
       ${p.when ? `<span class="when${inClass ? " inclass" : ""}">${esc(p.when)}</span>` : ""}<span class="duesm">${Site.starsText(p.stars)} · due ${esc(p.due)}</span>
+      <button type="button" class="btn jump" id="jumpsteps">↓ Go to the steps: download · upload · run</button>
       ${p.html}`;
+    $("#jumpsteps").addEventListener("click", () => $("#dlbox").scrollIntoView({ block: "start" }));
     // A download button right under the "def ..." box, where the student reads the function name.
     const def = [...sheet.querySelectorAll("pre")].find((el) => /^\s*def\s/.test(el.textContent));
     if (def) {
@@ -655,6 +662,12 @@ function renderSheet() {
         box.innerHTML = `<span><b>Draw it first?</b> Not sure how to start? Draw the flowchart in the Sandbox, run it with the examples, then write the Python.</span><a class="btn" href="${href}">Open the Sandbox →</a>`;
         row.after(box);
       }
+    }
+    // The last hint is close to the answer: a short nudge at its top to try the first hints and run the code first.
+    const hints = [...sheet.querySelectorAll("details")].filter((d) => /^\s*Hint \d/.test((d.querySelector("summary") || {}).textContent || ""));
+    if (hints.length >= 3) {
+      const last = hints[hints.length - 1], s = last.querySelector("summary");
+      s.insertAdjacentHTML("afterend", `<p class="muted hintnudge">Did you read Hints 1 and 2 and run your code? The FAIL lines often show what to fix. Then try to explain each line of this hint in your own words.</p>`);
     }
   }
   $("#howto").innerHTML = current ? Site.howTo("pylab", "How this page works", `<div class="howto">${howtoHtml(true)}</div>`) : "";
@@ -752,7 +765,13 @@ function parseOutput(out) {
 }
 
 function showOutput(out) {
+  const tipped = new Set(); // one tip per kind of error, not one per test case
   const html = esc(out).split("\n").map((line) => {
+    const e = /\b(\w+(?:Error|Exception)): (.*)$/.exec(line);
+    if (e && !tipped.has(e[1])) {
+      const tip = Site.errorTip(e[1], e[2]);
+      if (tip) { tipped.add(e[1]); return line + `\n    <span class="tip">💡 ${esc(tip)}</span>`; }
+    }
     if (/\sPASS$/.test(line)) return line.replace(/PASS$/, '<span class="pass">PASS</span>');
     if (/\s(FAIL|NOT DONE|MISSING|NO FILE|TIMEOUT)\s/.test(line)) return line.replace(/(FAIL|NOT DONE|MISSING|NO FILE|TIMEOUT)/, '<span class="fail">$1</span>');
     if (/^Score:/.test(line)) return `<b>${line}</b>`;
@@ -901,7 +920,10 @@ function uploadPy(file) {
     loadEditor(n);
     drawUpload();
     drawCard();
-    $("#output").textContent = `Loaded ${file.name}. Press Run problem ${n}.`;
+    // Upload = run: the student uploads after every change, so run the tests of this problem right away.
+    if (runner.job) { $("#output").textContent = `Loaded ${file.name}. Press Run problem ${n} when the tests above finish.`; return; }
+    $("#output").textContent = runner.ready ? `Loaded ${file.name}. Running the tests…` : `Loaded ${file.name}. The tests run when Python is ready…`;
+    runner.whenReady().then(() => { if (current === n && !runner.job) runTests(n); });
   };
   r.readAsText(file);
 }

@@ -1452,7 +1452,7 @@ const LESSONS = [
   {
     id: 'lesson-1', title: 'What is a flowchart?',
     lede: 'A flowchart is a picture of the steps a program follows. Each block becomes one line of Python.',
-    goals: ['Run a flowchart one step at a time', 'Add a Print block', 'Predict what a program prints'],
+    goals: ['Run a flowchart one step at a time', 'Predict what a program prints', 'Add a Print block'],
     blocks: [
       { type: 'text', html: `
         <p>Read a flowchart from top to bottom and follow the arrows. This lesson uses three shapes:</p>
@@ -1469,12 +1469,12 @@ const LESSONS = [
           <tr><td><span class="shape sh-for"></span></td><td>For</td><td>Repeat some blocks once for each value. (Module 2)</td><td><code>for i in range(5):</code></td></tr>
         </tbody></table></details>` },
       { type: 'example', title: 'Say hello', steps: ['Press <b>Step</b>. The yellow outline shows the block that just ran.', 'Look at the <b>Variables</b> table. It shows what is stored now.', 'Press <b>Step</b> again, then open the <b>Output</b> tab.', 'Open the <b>Python</b> tab: the same program in Python.'], program: SC([A('name', '"Mali"'), PR('"Hello,", name')]) },
+      { type: 'predict', key: 'h2', q: 'What does this program print? Work it out first, then type your answer.', program: SC([A('a', '3'), A('b', 'a + 4'), PR('a, b')]) },
       { type: 'build', key: 'h1', q: 'This program stores a name but prints nothing. Make it print <code>Hello, Mali</code>.',
         steps: ['Click the <b>+</b> on the arrow under <code>name = "Mali"</code>.', 'Choose <b>Print</b>.', 'Press <b>Check my flowchart</b>.'],
         program: SC([A('name', '"Mali"')]),
         tests: [{ out: 'Hello, Mali', need: [{ re: 'print\\(.*\\bname\\b', msg: 'print the variable name, not only the text "Mali".' }] }],
         hint: 'In the Print block, type <code>"Hello,", name</code>. A comma between two values prints them with one space between.' },
-      { type: 'predict', key: 'h2', q: 'What does this program print? Work it out first, then type your answer.', program: SC([A('a', '3'), A('b', 'a + 4'), PR('a, b')]) },
       { type: 'build', key: 'h3', q: 'Add two blocks: an Assign block <code>c = (f - 32) * 5 / 9</code>, then a Print block that prints <code>c</code>. The program should print <code>100.0</code>.',
         program: SC([A('f', '212')]),
         tests: [{ out: '100.0', need: [{ re: '\\bf\\b', msg: 'calculate c from the variable f.' }] }],
@@ -1594,11 +1594,11 @@ answer = total_price(<span class="py-n">100</span>, <span class="py-n">3</span>)
 <pre><code>result = grade(<span class="py-n">85</span>)
 <span class="py-k">if</span> result == <span class="py-s">"A"</span>:  PASS   <span class="py-k">else</span>:  FAIL</code></pre></details>` },
       { type: 'example', title: 'Body Mass Index', steps: ['Type other values next to <b>Call</b> and press <b>Run</b>.', 'Note: <code>**</code> runs before <code>/</code>, so this is weight ÷ (height²).'], program: fn('bmi', ['weight', 'height'], [R('weight / height ** 2')]), args: ['60', '1.75'] },
+      { type: 'predict', key: 'p1', q: 'Careful: what does <code>half(7)</code> <b>return</b>? (Not what it prints.)', program: fn('half', ['n'], [PR('n / 2'), R('n // 2')]), args: ['7'] },
       { type: 'build', key: 'b1', q: 'This function <b>prints</b> the answer instead of returning it. Press <b>Check my flowchart</b> to see what the test gets. Then fix it.',
         program: fn('double', ['n'], [A('result', 'n * 2'), PR('result')]), args: ['3'],
         tests: [{ args: ['3'], expect: '6' }, { args: ['0'], expect: '0' }, { args: ['-4'], expect: '-8' }],
         hint: 'Add a Return block after the Print block. You can keep the Print block or delete it.' },
-      { type: 'predict', key: 'p1', q: 'Careful: what does <code>half(7)</code> <b>return</b>? (Not what it prints.)', program: fn('half', ['n'], [PR('n / 2'), R('n // 2')]), args: ['7'] },
       { type: 'build', key: 'b2', q: '<code>is_divisible(a, b)</code> should return <code>True</code> when a can be divided by b with nothing left over, and <code>False</code> when it cannot. Use <code>%</code>.',
         program: fn('is_divisible', ['a', 'b'], [R('???')]), args: ['12', '4'],
         tests: [{ args: ['12', '4'], expect: 'True' }, { args: ['13', '4'], expect: 'False' }, { args: ['0', '5'], expect: 'True' }, { args: ['7', '7'], expect: 'True' }, { args: ['10', '3'], expect: 'False' }],
@@ -1914,7 +1914,7 @@ function renderLabFlow(main, labId, num) {
       <p class="lede">Draw <code>${esc(sig)}</code>, then press <b>Check my flowchart</b>. It only needs the right answers.</p></header>
     ${labBrief(p, num)}
     <div class="sb-tools">
-      <button type="button" class="btn primary" id="png">Save PNG</button>
+      <button type="button" class="btn" id="png">Save PNG</button>
       <button type="button" class="btn" id="savej">Save .json</button>
       <label class="btn">Open .json<input type="file" id="openj" accept=".json,application/json" hidden></label>
       <span class="grow"></span>
@@ -1925,6 +1925,7 @@ function renderLabFlow(main, labId, num) {
     <div id="sbwb"></div>
     <div id="labnext"></div></div>`;
   const msg = t => { $('#sbmsg').textContent = t; };
+  const shown = [...main.querySelectorAll('.lab-brief > .tw tr')].filter(r => r.querySelector('td')).length; // examples in the Call / Returns table
   let wb = null;
   const sigOk = () => !!wb && wb.prog.name === p.fn && wb.prog.params.join(',') === p.params.join(',');
   function paint() {
@@ -1932,8 +1933,10 @@ function renderLabFlow(main, labId, num) {
     const li = (y, t) => `<li class="${y ? 'y' : 'n'}">${y ? '✓' : '○'} ${t}</li>`;
     $('#chk').innerHTML = `<li class="h">To finish:</li>`
       + li(ok, ok ? `<code>${esc(sig)}</code>` : `Set the blue <b>def</b> block to <code>${esc(sig)}</code>`)
-      + li(!!s.pass, s.pass ? `All ${tests.length} tests pass` : `<b>Check my flowchart</b>: ${tests.length} tests pass`)
-      + li(!!s.png, s.png ? `PNG saved` : `<b>Save PNG</b> and submit it`);
+      + li(!!s.pass, s.pass ? `All ${tests.length} tests pass` : `<b>Check my flowchart</b>: ${tests.length} tests pass${shown && shown < tests.length ? ` (the ${shown} examples above + ${tests.length - shown} more)` : ''}`)
+      + li(!!s.png, s.png ? `PNG saved` : `<b>Save PNG</b> of your flowchart`);
+    // Save PNG is the main button only when it is the next thing to do (after all tests pass).
+    $('#png').classList.toggle('primary', !!s.pass && !s.png);
     const done = nums.filter(isDone).length;
     const why = done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`;
     $('#labnext').innerHTML = nextNum

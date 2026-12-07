@@ -24,11 +24,15 @@ window.SITE_LESSON_TITLES = {
 };
 // Titles of the Python guide pages (guide-web/index.html). Keep in sync with PAGES in that file.
 window.SITE_GUIDE_TITLES = {
-  "py-strings": "Strings", "py-lists": "Lists", "py-tuples": "Tuples", "py-dicts": "Dictionaries", "py-functions": "More about functions",
+  "py-setup": "Set up Python", "py-strings": "Strings", "py-lists": "Lists", "py-tuples": "Tuples", "py-dicts": "Dictionaries", "py-functions": "More about functions",
   "py-plots": "Graphs with matplotlib", "py-steps": "Counting steps", "py-bigo": "Big-O", "py-timeit": "Measuring time with timeit",
   "py-classes": "Classes and objects", "py-methods": "Methods", "py-objlists": "Objects that hold a list", "py-inherit": "Inheritance (short)",
 };
 window.SITE_CONFIG = {
+  // Left menu: true = show only the module of this page (less to read). false = the old look: every module in the menu, the others folded.
+  sideCurrentModuleOnly: true,
+  // The "You will: 1 2 3" row under each page title. "text" = one quiet line (not like buttons) · "boxes" = the old three white cards · "off" = hide it.
+  goalsStyle: "text",
   requireId: false,
   openModules: 4, // all open so the lecturer can check every module (set 2 for the first class: Modules 1-2 are taught the same day)
   modules: [
@@ -37,6 +41,7 @@ window.SITE_CONFIG = {
       steps: [
         { kind: "lessons", lessons: ["lesson-1", "lesson-2", "lesson-mod", "lesson-3", "lesson-4"] },
         { kind: "flow", lab: "lab01", problems: [1, 2] },
+        { kind: "guides", pages: ["py-setup"] }, // install Python, open / save / upload a .py file
         { kind: "python", lab: "lab01" },
       ],
     },

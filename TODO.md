@@ -33,9 +33,17 @@
 - [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ repo แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
 - [ ] **เอาเว็บขึ้น GitHub Pages ของอาจารย์** ตามขั้นตอนใน `docs/deploy-github-pages.md` (รอ repo ของอาจารย์ · ทำหลังตั้ง `requireId` / `openModules` / deadline จริงแล้ว) · ตอนนี้มีแค่เว็บร่างที่ `nuannim.github.io/draft-fe-dsa`
 
+### หลังจบเทอม (ยังไม่ต้องทำ)
+
+- [ ] **ย้าย `docs/ux-research-user-journey.md` ไป "my personal researcher 2"** ให้เป็น single source of truth (ส่วนหลักที่ใช้ได้ทั่วไป) · ระหว่างเทอมเก็บไว้ที่เดิมก่อน เพื่อน TA จะได้อ่านด้วย (นายสั่ง 2026-12-07)
+
 ## Done
 
 ### 2026-12-07
+
+- [x] UX research + user journey (`docs/ux-research-user-journey.md`) · ทำแล้วจากข้อเสนอ: อัปโหลดแล้วรันเทสเอง · ปุ่ม "Go to the steps" บนมือถือ · คำแนะนำ error ภาษาง่าย (`Site.errorTip`, Python Lab + guide) · Lab Flowchart: Save PNG เป็นปุ่มรองจนเทสผ่าน + บอกจำนวนเทสเทียบตัวอย่าง · บท 1 และบท 5 (Functions) ข้อ predict มาก่อน build · hint ชั้น 3 มีบรรทัดเตือน · guide: ข้อความ "10–20 seconds" โชว์กล่องเดียว
+- [x] เมนูซ้ายโชว์เฉพาะ module ปัจจุบัน (`sideCurrentModuleOnly`) + แถว "You will" เป็นข้อความธรรมดา ไม่ใช่กล่องเหมือนปุ่ม (`goalsStyle`) · สลับกลับแบบเดิมได้ที่ `site-config.js`
+- [x] หน้า guide "Set up Python" (`py-setup`) ใน Module 1 ก่อน Lab 01 Python + ลิงก์จากขั้น ① ของ Python Lab · นายตัดสิน: เลขบท / Your turn / glossary คงแบบเดิม ไม่แก้
 
 - [x] ตรวจคอมเมนต์อาจารย์รอบแรกกับของจริง: แก้ครบแล้ว (ฝึกสร้างผังตั้งแต่บทแรก เพิ่ม Print เอง · บท `%` + โจทย์ `%` แทรกในบท · บทแรก ๆ ไม่มี function · ปุ่ม "Draw it first?" ใน lab01 Python ข้อ 3–6 · Module 1 = เช้า Module 2 = บ่าย · หน้า guide str/list/tuple/dict · หน้า function return หลายค่า + default)
 - [x] อาจารย์ถาม "from the lab sheet" แปลว่าอะไร: ตัดออกจาก Lab Flowchart ("Read the whole problem" · Sandbox: "Try every example in the lab problem")

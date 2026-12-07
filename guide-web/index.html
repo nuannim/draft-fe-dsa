@@ -141,6 +141,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .code .bar .st{font-size:13px;color:var(--muted);margin-left:auto}
 .out{margin:0;border-top:1px solid var(--line);background:var(--panel);border-radius:0;font-size:14px;white-space:pre-wrap;word-break:break-word;min-height:44px;color:var(--ink)}
 .out .err{color:var(--bad)}
+.out .tip,.res .tip{display:inline-block;margin-top:6px;padding:4px 8px;border:1px solid var(--w-line,#e7c66b);border-radius:6px;background:var(--w-bg,#fff8e1);color:var(--ink);font-family:var(--sans);white-space:pre-wrap}
 .out .ok{color:var(--ok)}
 .out .muted{color:var(--muted)}
 .graphs{background:#fff;border-top:1px solid var(--line)}.graphs:empty{display:none}
@@ -238,6 +239,60 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
               The student finishes the code. Check runs it, then each call, and compares with expected.
    ===================================================================== */
 const PAGES = [
+  {
+    id: "py-setup", title: "Set up Python",
+    lede: "You write the lab code on your own computer, in a .py file. Set up Python once. It takes about 10 minutes.",
+    goals: ["Install Python", "Open and save a .py file", "Upload it to the Python Lab"],
+    blocks: [
+      { type: "text", html: `
+        <p>On a lab computer, Python may be there already: look for <b>IDLE</b> in the Start menu. If you find it, go to step 2.</p>
+        <h3>1 · Install Python</h3>
+        <ol>
+          <li>Go to <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> and press the yellow <b>Download Python 3…</b> button.</li>
+          <li>Open the file you downloaded.</li>
+          <li>On the first screen, tick <b>Add python.exe to PATH</b> (at the bottom). Then press <b>Install Now</b>.</li>
+        </ol>
+        <div class="watch">Do not skip the <b>PATH</b> box. Without it, the command <code>python</code> does not work in the terminal.</div>
+        <details class="more"><summary>On a Mac</summary>
+        <p>Download the macOS installer from the same page and open the <code>.pkg</code> file. Press Continue until it finishes. IDLE is in <b>Applications → Python 3…</b>.</p></details>
+
+        <h3>2 · Open the starter file</h3>
+        <ol>
+          <li>On a problem page of the Python Lab, press <b>Download lab01_p1.py</b> (step ①). The file goes to your <b>Downloads</b> folder.</li>
+          <li>Move it to one folder for the lab, for example <b>Documents\\lab01</b>.</li>
+          <li>Open <b>IDLE</b>, then <b>File → Open…</b> and choose the file. (In VS Code: <b>File → Open File…</b>)</li>
+        </ol>
+        <div class="watch">Do not double-click the <code>.py</code> file. A black window opens and closes at once. Right-click it and choose <b>Edit with IDLE</b>, or open it from IDLE.</div>
+
+        <h3>3 · Write and save</h3>
+        <ol>
+          <li>Write your code under the <code>"""…"""</code> line of the function.</li>
+          <li>Press <b>Ctrl + S</b> to save. Keep the same name: <code>lab01_p1.py</code>.</li>
+          <li>Want to check for typing mistakes? In IDLE press <b>F5</b>. Nothing prints, and that is OK: the function only runs when the tests call it.</li>
+        </ol>
+        <div class="watch">Do not use Notepad. It can save the file as <code>lab01_p1.py.txt</code>, and the upload will not work. To see the real name: File Explorer → <b>View → Show → File name extensions</b>.</div>
+
+        <h3>4 · Upload</h3>
+        <ol>
+          <li>Go back to the problem page. Press <b>Upload</b> (step ②) and choose your file. The tests run by themselves.</li>
+          <li>Changed your code? Save it, then upload it again.</li>
+        </ol>
+
+        <details class="more"><summary>Stuck? Common problems</summary>
+        <div class="tw"><table class="t"><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody>
+          <tr><td>I cannot find the downloaded file.</td><td>In the browser, press <b>Ctrl + J</b> and click <b>Show in folder</b>.</td></tr>
+          <tr><td>The name is <code>lab01_p1 (1).py</code>.</td><td>You downloaded it twice. Rename it to <code>lab01_p1.py</code>.</td></tr>
+          <tr><td>The page says "That file is lab01_p2.py".</td><td>You are on the page of another problem. Open the problem with the same number.</td></tr>
+          <tr><td>A black window opens and closes.</td><td>Right-click the file → <b>Edit with IDLE</b>.</td></tr>
+          <tr><td><code>'python' is not recognized</code> in the terminal.</td><td>Run the installer again and tick <b>Add python.exe to PATH</b>. Or use IDLE: you do not need the terminal.</td></tr>
+        </tbody></table></div></details>
+
+        <details class="more"><summary>Run the tests on your computer (not needed)</summary>
+        <p>Put <code>test_lab01.py</code> in the same folder as your files. Open it in IDLE and press <b>F5</b>. You see the same PASS / FAIL lines as on the website.</p></details>` },
+      { type: "quiz", key: "q1", q: "Your file is called <code>lab01_p1.py.txt</code>. What happened?", options: ["It is fine, upload it", "It was saved from Notepad: save it again from IDLE as lab01_p1.py", "Python is not installed"], answer: 1, why: "The name must end with <code>.py</code>. Notepad adds <code>.txt</code>. Open the file in IDLE and save it as <code>lab01_p1.py</code>." },
+      { type: "quiz", key: "q2", q: "You fixed a bug and saved the file. What do you do next on the website?", options: ["Nothing, the website sees the change", "Upload the file again", "Download the starter file again"], answer: 1, why: "The website only has the copy you uploaded. Upload again after every change, and the tests run by themselves." },
+    ],
+  },
   {
     id: "py-strings", title: "Strings",
     lede: "A string is text inside quotes. Python numbers every character, so you can read one character or a part.",
@@ -1106,7 +1161,7 @@ function makeObjects(host) {
 
 /* ---------- multiple-choice question ---------- */
 function makeQuiz(host, b, isDone, onSolved) {
-  host.innerHTML = `<pre class="qcode"><code>${esc(b.code)}</code></pre><div class="qopts" role="group" aria-label="Answers">${b.options.map((o, i) => `<button type="button" class="btn" data-i="${i}">${esc(o)}</button>`).join("")}</div><p class="qfb" aria-live="polite"></p>`;
+  host.innerHTML = `${b.code ? `<pre class="qcode"><code>${esc(b.code)}</code></pre>` : ""}<div class="qopts" role="group" aria-label="Answers">${b.options.map((o, i) => `<button type="button" class="btn" data-i="${i}">${esc(o)}</button>`).join("")}</div><p class="qfb" aria-live="polite"></p>`;
   const fb = $(".qfb", host);
   if (isDone) { fb.className = "qfb ok"; fb.innerHTML = `Solved: <b>${esc(b.options[b.answer])}</b>. ${b.why}`; }
   host.addEventListener("click", (e) => {
@@ -1252,7 +1307,9 @@ const runner = {
 };
 function paintStatus() {
   const t = runner.failed ? runner.failed : runner.job ? (runner.loading ? "Loading matplotlib… (the first time can take 10–20 seconds)" : "Running…") : runner.ready ? "Python is ready." : "Loading Python… (the first time can take 10–20 seconds)";
-  document.querySelectorAll(".pystat").forEach((el) => { el.textContent = t; el.classList.toggle("ready", !!runner.ready && !runner.job && !runner.failed); });
+  // The long "first time can take 10–20 seconds" note shows once (the first box on the page), not in every box.
+  const short = t.replace(/ \(the first time can take 10–20 seconds\)/, "");
+  document.querySelectorAll(".pystat").forEach((el, i) => { el.textContent = i === 0 ? t : short; el.classList.toggle("ready", !!runner.ready && !runner.job && !runner.failed); });
 }
 
 /* ---------- progress ---------- */
@@ -1267,6 +1324,12 @@ function saveProgress(pg) {
 }
 
 /* ---------- code box ---------- */
+// A plain-English tip under an error ("line 3: NameError: name 'x' is not defined" -> Site.errorTip).
+function errTipHtml(err) {
+  const e = /\b(\w+(?:Error|Exception)): (.*)/.exec(err || "");
+  const tip = e && Site.errorTip(e[1], e[2]);
+  return tip ? `\n<span class="tip">💡 ${esc(tip)}</span>` : "";
+}
 function codeBox(host, code, opts) {
   host.innerHTML = `<div class="code"><textarea spellcheck="false" autocomplete="off" aria-label="Python code" rows="${Math.max(3, code.split("\n").length + 1)}"></textarea>
     <div class="bar"><button type="button" class="btn primary" data-run>${opts.checks ? "Run and check" : "Run"}</button><button type="button" class="btn ghost" data-reset>Reset code</button><span class="st pystat"></span></div>
@@ -1282,12 +1345,15 @@ function codeBox(host, code, opts) {
     const out = $(".out", host);
     out.innerHTML = '<span class="muted">Running…</span>';
     const r = await runner.run(ta.value, opts.checks || []);
-    out.innerHTML = (r.out ? esc(r.out) : "") + (r.err ? `<span class="err">${esc(r.err)}</span>` : "") || (r.pics && r.pics.length ? '<span class="muted">(nothing printed · the graph is below)</span>' : '<span class="muted">(nothing printed)</span>');
+    out.innerHTML = (r.out ? esc(r.out) : "") + (r.err ? `<span class="err">${esc(r.err)}</span>${errTipHtml(r.err)}` : "") || (r.pics && r.pics.length ? '<span class="muted">(nothing printed · the graph is below)</span>' : '<span class="muted">(nothing printed)</span>');
     const gr = $(".graphs", host); gr.innerHTML = (r.pics || []).map((b) => `<img alt="The graph your code drew" src="data:image/png;base64,${b}">`).join("");
     if (opts.checks) {
       const ul = $(".res", host);
       if (r.err) { ul.innerHTML = `<li class="no">✗ Fix the error above first.</li>`; opts.onResult && opts.onResult(false, 0); return; }
       ul.innerHTML = r.results.map(([call, ok, got, exp]) => ok ? `<li class="ok">✓ ${esc(call)} → ${esc(got)}</li>` : `<li class="no">✗ ${esc(call)} → expected ${esc(exp)}, got ${esc(got)}</li>`).join("");
+      // A check that crashed: one plain-English tip for the first error.
+      const crash = r.results.find(([, ok, got]) => !ok && /\b\w+(?:Error|Exception): /.test(String(got)));
+      if (crash) { const t = errTipHtml(String(crash[2])); if (t) ul.insertAdjacentHTML("beforeend", `<li class="no">${t.trim()}</li>`); }
       const pass = r.results.filter((x) => x[1]).length, all = pass === r.results.length && r.results.length > 0;
       ul.insertAdjacentHTML("beforeend", `<li class="${all ? "ok" : "no"}"><b>${all ? "All " + pass + " checks pass. Well done!" : pass + " of " + r.results.length + " checks pass"}</b></li>`);
       opts.onResult && opts.onResult(all, pass);

@@ -368,8 +368,18 @@ table.t code{white-space:nowrap}
 .lede{color:var(--ink);opacity:.82;line-height:1.6}
 .card > p,.card .do li,.prose p,.prose li{line-height:1.7}
 @media (max-width:600px){table.t{font-size:14.5px}table.t th,table.t td{padding:7px 8px}table.t code{white-space:normal}main table.t{display:block;overflow-x:auto}}
-@media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .pstars{margin-left:48px}.plist .ps{margin-left:auto}.plist .pt + .ps{margin-left:48px}}`;
+@media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .pstars{margin-left:48px}.plist .ps{margin-left:auto}.plist .pt + .ps{margin-left:48px}}
+/* "You will" row, style set by goalsStyle in site-config.js (html[data-goals]):
+   boxes = three white cards (looks like buttons) · text = one quiet line, no boxes (default) · off = hidden */
+html[data-goals="off"] .site-goals{display:none}
+html[data-goals="text"] .site-goals{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:2px 0 12px;padding:0;background:none;border:0}
+html[data-goals="text"] .site-goals li{display:inline;padding:0;background:none;border:0;border-radius:0;font-weight:400;font-size:14.5px;color:var(--muted);line-height:1.5}
+html[data-goals="text"] .site-goals li.h{display:inline;font-weight:700;color:var(--muted)}
+html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";display:inline;width:auto;height:auto;margin:0 4px 0 0;background:none;color:var(--muted);font:inherit;font-weight:700;opacity:1}
+@media (max-width:600px){html[data-goals="text"] .site-goals{grid-template-columns:none}}`;
   function injectCss() {
+    // Which style the "You will" row uses (see the CSS above). Set before the style tag exists.
+    document.documentElement.setAttribute("data-goals", CFG.goalsStyle || "text");
     if (document.getElementById("site-css")) return;
     const s = document.createElement("style"); s.id = "site-css"; s.textContent = CSS; document.head.appendChild(s);
   }
@@ -473,6 +483,44 @@ table.t code{white-space:nowrap}
   // 2.5 -> "★★½"
   function starsText(n) { return "★".repeat(Math.floor(n || 0)) + ((n || 0) % 1 ? "½" : ""); }
 
+  // ---------- plain-English tips for Python errors ----------
+  // errorTip("TypeError", "unsupported operand type(s) for +: 'int' and 'str'") -> one short sentence, or "".
+  // Shown under the first error line of each kind (Python Lab output, Python guide output).
+  function errorTip(kind, msg) {
+    msg = String(msg || "");
+    const name = (/name '(\w+)'/.exec(msg) || [])[1];
+    switch (kind) {
+      case "SyntaxError":
+        if (/expected ':'/.test(msg)) return "Add : at the end of the if / elif / else / def / for / while line.";
+        if (/unterminated string|EOL while scanning/.test(msg)) return "A string has no closing quote. Check \" and ' on that line.";
+        if (/was never closed|unexpected EOF/.test(msg)) return "A ( or [ is never closed. Count the brackets on that line.";
+        if (/Maybe you meant '=='/.test(msg)) return "In a condition, use == to compare. One = gives a value to a variable.";
+        if (/'return' outside function/.test(msg)) return "return must be inside the function: indent it under def.";
+        return "Python cannot read this line. Look for a missing :, a missing bracket or quote, or = where you need ==. The error is often on the line above.";
+      case "IndentationError":
+      case "TabError":
+        return "The spaces at the start of a line are wrong. Every line inside def / if / for / while needs 4 more spaces than the line above it. Do not mix Tab and spaces.";
+      case "UnboundLocalError":
+        return `You use ${name ? "'" + name + "'" : "a variable"} before you give it a value in this function. Give it a start value first (for example 0).`;
+      case "NameError":
+        return `Python does not know ${name ? "'" + name + "'" : "this name"}. Check the spelling (big and small letters are different), and give the variable a value before you use it. Text needs quotes: "A".`;
+      case "TypeError":
+        if (/NoneType/.test(msg)) return "A value is None. Did a function forget return?";
+        if (/can only concatenate str|'int' and 'str'|'str' and 'int'|'float' and 'str'|'str' and 'float'/.test(msg)) return "You mix text and numbers. Use str(x) to make text, or int(x) / float(x) to make a number.";
+        if (/positional argument/.test(msg)) return "The number of values in the call does not match the parameters in your def line. Check the def line against the problem.";
+        if (/not subscriptable|not iterable/.test(msg)) return "You use [ ] or a for loop on a value that is not a list, string, tuple or dict. Print the value to see what it is.";
+        return "A value has the wrong type for this operation. Print the values on that line to see their types.";
+      case "ZeroDivisionError": return "You divide by 0 (or use % 0). Check the value before you divide.";
+      case "IndexError": return "The index is outside the list or string. The last index is len(x) - 1. Check the loop range.";
+      case "KeyError": return "This key is not in the dictionary. Check with if key in d: first, or use d.get(key, 0).";
+      case "AttributeError": return "This value has no such method or attribute. Check the spelling. Inside a class, use self.name.";
+      case "ValueError": return "A function got a value it cannot use, for example int(\"abc\"). Print the value to check it.";
+      case "RecursionError": return "The function calls itself again and again and never stops.";
+      case "ModuleNotFoundError": return "This module cannot be imported here. The problem does not need it.";
+      default: return "";
+    }
+  }
+
   // ---------- reading aids ----------
   // "You will: (1) … (2) … (3) …" under a page title. items: short strings (HTML allowed).
   function goals(items) {
@@ -533,6 +581,8 @@ table.t code{white-space:nowrap}
       g.items = [...new Set(g.items)];
       const subs = []; let el = g.head.nextElementSibling;
       while (el && !el.classList.contains("nav-wk") && !el.classList.contains("nav-sep")) { subs.push(el); el = el.nextElementSibling; }
+      // sideCurrentModuleOnly (site-config.js): the menu shows only the module of this page. false = the old look (other modules folded).
+      if (CFG.sideCurrentModuleOnly && !here) { g.head.style.display = "none"; subs.forEach((li) => { li.style.display = "none"; }); return; }
       g.head.className = "nav-wk fold" + (here ? " here" : "") + (allDone ? " alldone" : "");
       g.head.innerHTML = `<button type="button"><span class="mb" aria-hidden="true">${allDone ? "✓" : n}</span><span class="mt"><small>Module ${n}</small>${esc(title)}</span>${total ? `<span class="fd${allDone ? " done" : ""}">${done}/${total}</span>` : ""}<span class="car" aria-hidden="true">▸</span></button>`;
       const btn = g.head.querySelector("button");
@@ -634,6 +684,6 @@ table.t code{white-space:nowrap}
     moduleOf, isOpen, exists, same, find, url, label, labNo, lessonNum, guideNum, guideTitle, inClass, flowProblems,
     lessonDone, guideDone, flowDone, flowCount, pyResults, pyPassed, stepDone, current, dueDate, pyStatus,
     nextBar, backBtn, prevStep, sideNav, initSide, lockedPage, whoHtml, injectCss, problemList, starsText,
-    goals, progress, setProgress, foldNav, nowModule, howTo, hlPy,
+    goals, progress, setProgress, foldNav, nowModule, howTo, hlPy, errorTip,
   };
 })();

@@ -188,7 +188,7 @@ function stepCard(st, moduleOpen, isNow) {
     const total = st.items.length;
     const n = st.items.filter((s) => Site.guideDone(s.id)).length;
     k = "Python guide"; nm = total > 1 ? `${Site.guideTitle(st.items[0].id)} + ${total - 1} more pages` : Site.guideTitle(st.items[0].id);
-    done = n === total; status = done ? "✓ Done" : `${n} of ${total} pages done`;
+    done = n === total; status = done ? "✓ Done" : `${n} of ${total} page${total === 1 ? "" : "s"} done`;
     href = Site.url(st.items.find((s) => !Site.guideDone(s.id)) || st.items[0]);
   } else if (st.kind === "flow") {
     k = Site.labNo(st.lab) + " · Flowchart";
