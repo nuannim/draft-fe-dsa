@@ -29,6 +29,8 @@ window.SITE_GUIDE_TITLES = {
   "py-classes": "Classes and objects", "py-methods": "Methods", "py-objlists": "Objects that hold a list", "py-inherit": "Inheritance (short)",
 };
 window.SITE_CONFIG = {
+  // Projector mode (the "Projector mode" button in the menu). false = hidden for now; the code is kept. Set true to bring it back.
+  projectorMode: false,
   // Left menu: true = show only the module of this page (less to read). false = the old look: every module in the menu, the others folded.
   sideCurrentModuleOnly: true,
   // The "You will: 1 2 3" row under each page title. "text" = one quiet line (not like buttons) · "boxes" = the old three white cards · "off" = hide it.

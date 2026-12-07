@@ -137,7 +137,9 @@ def check(number, name, cases):
 
     failures = []
     all_none = True
+    starts = []  # how many failures there were before each case (to know which cases failed)
     for args, expected in cases:
+        starts.append(len(failures))
         try:
             got = func(*copy.deepcopy(args))
         except Exception as error:
@@ -151,16 +153,19 @@ def check(number, name, cases):
             failures.append("%s -> expected %r, got %r"
                             % (call_text(name, args), expected, got))
 
+    starts.append(len(failures))
+    marks = "".join("x" if starts[i + 1] > starts[i] else "." for i in range(len(cases)))
     if all_none:
         print("%-24s NOT DONE (returns None - did you forget `return`?)" % title)
         return False
     if failures:
-        print("%-24s FAIL     (%d of %d cases wrong)"
-              % (title, len(failures), len(cases)))
+        print("%-24s FAIL     (%d/%d cases pass)"
+              % (title, len(cases) - len(failures), len(cases)))
+        print("    cases: %s  (. = pass, x = wrong)" % marks)
         for line in failures:
             print("    " + line)
         return False
-    print("%-24s PASS" % title)
+    print("%-24s PASS     (%d/%d cases)" % (title, len(cases), len(cases)))
     return True
 
 

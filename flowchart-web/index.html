@@ -153,8 +153,26 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .wb-py > summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px}
 .wb-py > summary .muted{font-weight:400}
 .wb-py .py-body{padding:0 12px 12px}
+/* "Check my flowchart" is green: this is the button that checks your work (same green as Next) */
+.btn.check{display:inline-flex;align-items:center;gap:8px;background:#1f8a4c;border-color:#1f8a4c;color:#fff;font-weight:700}
+.btn.check svg{width:16px;height:16px;flex:none}
+/* "Start over" deletes your blocks: red, with a trash icon */
+.btn.restart{color:var(--bad);border-color:var(--bad);background:var(--panel)}
+.btn.restart:hover:not(:disabled){background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.btn.ic{display:inline-flex;align-items:center;gap:7px}
+.btn.ic svg{width:15px;height:15px;flex:none}
+.btn.check:hover:not(:disabled){background:#187a41;border-color:#187a41;color:#fff}
+@media (prefers-color-scheme: dark){.btn.check{background:#2fa564;border-color:#2fa564;color:#0b1a11}.btn.check:hover:not(:disabled){background:#38b873;border-color:#38b873;color:#0b1a11}}
+.wb-ctrl .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:48px;padding:0 14px}
+.wb-ctrl .btn svg{width:18px;height:18px;flex:none}
+/* Back · Run/Pause · Step sit together like a video player; Reset stands apart */
+.wb-player{display:inline-flex;margin-right:8px}
+.wb-player .btn{border-radius:0;margin-left:-1px}
+.wb-player .btn:first-child{border-radius:10px 0 0 10px;margin-left:0}
+.wb-player .btn:last-child{border-radius:0 10px 10px 0}
+.wb-player .btn:focus-visible{position:relative;z-index:1}
 .speed{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:4px}
-.speed input{width:80px;accent-color:var(--accent)}
+.speed input{width:220px;max-width:42vw;height:24px;accent-color:var(--accent);cursor:pointer}
 .wb-main{display:grid;grid-template-columns:minmax(0,1fr) 300px}
 .wb-chart{overflow-x:auto;overflow-y:hidden;min-height:260px;padding:6px;background-color:var(--chart);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
 .wb-chart svg{display:block;margin:0 auto}
@@ -280,7 +298,7 @@ dialog.ed::backdrop{background:rgba(15,18,24,.45)}
     <div class="side-head"><div><p class="brand">Flowchart Lab</p>
     <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p></div>
     <button type="button" class="side-hide" id="sideHide" aria-label="Hide the menu" title="Hide the menu">«</button></div>
-    <a class="xlink" href="../index.html">← Roadmap</a>
+    <a class="xlink" href="../index.html">← Back to roadmap</a>
     <div id="who"></div>
     <ul class="nav" id="nav"></ul>
     <p class="side-foot">Your work is saved in this browser only, for your student ID. Use <b>Save .json</b> to keep a copy.</p>
@@ -1147,6 +1165,16 @@ function errText(e) { return e instanceof PyError ? `${e.kind}: ${e.message}` : 
 // ---------- workbench: chart + run controls + side panel ----------
 let wbCount = 0;
 const DELAYS = [0, 900, 520, 260, 90];
+// Icons for the Run / Step / Reset buttons (drawn in the text colour, so they follow the button).
+const _svg = (d, stroke) => `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">${stroke ? `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="${d}" fill="currentColor"/>`}</svg>`;
+const ICON = {
+  play: _svg('M4 2.5v11l9-5.5z'),
+  pause: _svg('M4 2.5h3v11H4zM9 2.5h3v11H9z'),
+  step: _svg('M2.5 2.5v11l7-5.5zM11 2.5h2.5v11H11z'),
+  back: _svg('M13.5 2.5v11l-7-5.5zM5 2.5H2.5v11H5z'),
+  reset: _svg('M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3', true),
+  trash: _svg('M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 8.5h6.6l.7-8.5M6.8 7v4M9.2 7v4', true),
+};
 class Workbench {
   constructor(host, cfg) {
     this.cfg = Object.assign({ editable: false, editSig: false, python: 'show', args: [], tests: null }, cfg);
@@ -1158,9 +1186,12 @@ class Workbench {
     this.el = document.createElement('div'); this.el.className = 'wb ' + (this.wide ? 'wb-wide' : 'wb-inline');
     const status = '<div class="wb-status" aria-live="polite"></div>';
     const ctrl = `<div class="wb-ctrl" role="group" aria-label="Run controls">
-          <button type="button" class="btn primary" data-a="run">Run</button>
-          <button type="button" class="btn" data-a="step">Step</button>
-          <button type="button" class="btn" data-a="reset">Reset</button>
+          <span class="wb-player">
+            <button type="button" class="btn" data-a="back" title="Back: go back one step" aria-label="Back: go back one step" disabled>${ICON.back}</button>
+            <button type="button" class="btn primary" data-a="run" title="Run" aria-label="Run">${ICON.play}</button>
+            <button type="button" class="btn" data-a="step" title="Step: run one block" aria-label="Step: run one block">${ICON.step}</button>
+          </span>
+          <button type="button" class="btn" data-a="reset" title="Reset: start again from the top" aria-label="Reset: start again from the top">${ICON.reset}</button>
           <label class="speed">Speed <input type="range" min="1" max="5" value="3" data-a="speed" aria-label="Run speed"></label>
           ${this.wide ? status : ''}</div>`;
     const vars = '<section class="wb-vars" aria-label="Variables"><h4 class="wb-h">Variables</h4><div class="vars-body"></div></section>';
@@ -1181,7 +1212,7 @@ class Workbench {
         ${ctrl}${this.wide ? '' : status}</div>
         ${side}</div>
       ${this.wide ? '<details class="wb-py"><summary>Python code <span class="muted">· try writing it yourself first, then open this to compare</span></summary><div class="py-body"></div></details>' : ''}
-      ${this.cfg.tests ? '<div class="wb-tests"><button type="button" class="btn primary" data-a="check">Check my flowchart</button><span class="tsum"></span><ul class="tlist"></ul></div>' : ''}`;
+      ${this.cfg.tests ? '<div class="wb-tests"><button type="button" class="btn check" data-a="check"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Check my flowchart</span></button><span class="tsum"></span><ul class="tlist"></ul></div>' : ''}`;
     host.appendChild(this.el);
     this.q = s => this.el.querySelector(s);
     this.el.addEventListener('click', e => this.onClick(e));
@@ -1192,9 +1223,12 @@ class Workbench {
     });
     // The flowchart is kept as wide as the box allows: fit it again when the box gets wider or narrower.
     if (window.ResizeObserver) {
-      let lastW = 0;
-      new ResizeObserver(() => { const w = this.q('.wb-chart').clientWidth; if (w !== lastW) { lastW = w; if (this.svgW) this.applyZoom(); } }).observe(this.q('.wb-chart'));
+      let lastW = '';
+      // (Also when the height changes: in projector mode the box has a fixed height and the flowchart has to fit it.)
+      new ResizeObserver(() => { const c = this.q('.wb-chart'), w = c.clientWidth + 'x' + (c.closest('.proj-fit') ? c.clientHeight : 0); if (w !== lastW) { lastW = w; if (this.svgW) this.applyZoom(); } }).observe(this.q('.wb-chart'));
     }
+    // Projector mode shows and hides slides: fit again whenever the window says its size may have changed.
+    window.addEventListener('resize', () => { if (this.svgW && this.el.isConnected) this.applyZoom(); });
     this.buildCall(); this.refresh();
   }
   onClick(e) {
@@ -1202,6 +1236,7 @@ class Workbench {
     if (a) {
       const act = a.dataset.a;
       if (act === 'run') this.run(); else if (act === 'step') { this.stopTimer(); this.stepCore(); this.refresh(); }
+      else if (act === 'back') this.back();
       else if (act === 'reset') this.reset(); else if (act === 'undo') this.undo(); else if (act === 'check') this.check();
       else if (act === 'zin') this.setZoom(this.zoom + 0.1); else if (act === 'zout') this.setZoom(this.zoom - 0.1);
       else if (act === 'fit') this.fit();
@@ -1242,11 +1277,11 @@ class Workbench {
   }
   stepCore() {
     if (this.state && (this.state.done || this.state.error)) return;
-    if (!this.state) { const args = this.readArgs(); if (!args) return; this.state = { gen: runProgram(this.prog, args), last: null, ctx: null }; }
+    if (!this.state) { const args = this.readArgs(); if (!args) return; this.state = { gen: runProgram(this.prog, args), last: null, ctx: null, n: 0 }; }
     try {
       const r = this.state.gen.next();
       if (r.done) this.state.done = true;
-      else { this.state.last = r.value; this.state.ctx = r.value.ctx; if (r.value.done) { this.state.done = true; this.state.result = r.value.result; } }
+      else { this.state.n++; this.state.last = r.value; this.state.ctx = r.value.ctx; if (r.value.done) { this.state.done = true; this.state.result = r.value.result; } }
     } catch (e) { this.state.error = e; if (!(e instanceof PyError)) console.error(e); }
   }
   run() {
@@ -1269,26 +1304,59 @@ class Workbench {
   isRunning() { const st = this.state; return !!st && !st.done && !st.error; }
   stopTimer() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
   reset() { this.stopTimer(); this.state = null; this.argErr = null; this.refresh(); }
+  // Go back one step. A generator cannot be rewound, but the program is the same every time:
+  // start again and run it to one step before (state.n counts the steps taken so far).
+  back() {
+    this.stopTimer();
+    const st = this.state; if (!st) return;
+    const target = st.error ? st.n : st.n - 1; // after an error, go back to the last good step
+    this.state = null;
+    for (let i = 0; i < target; i++) { this.stepCore(); if (!this.state || this.state.error || this.state.done) break; }
+    this.refresh();
+  }
   refresh() { this.note = null; this.el.classList.toggle('running', this.isRunning()); this.draw(); this.renderSide(); this.renderStatus(); this.renderButtons(); }
   // The widest zoom that still fits the box (null while the box is not on screen yet).
   maxZoom() {
     const chart = this.q('.wb-chart'); if (!chart || !this.svgW) return null;
     const cs = getComputedStyle(chart);
     const w = chart.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
-    return w > 0 ? Math.min(1.6, Math.floor((w / this.svgW) * 100) / 100) : null;
+    let z = w > 0 ? Math.min(1.6, Math.floor((w / this.svgW) * 100) / 100) : null;
+    // Projector mode gives the box a fixed height: the flowchart has to fit that too (no scrolling).
+    if (z !== null && chart.closest('.proj-fit') && this.svgH) {
+      const h = chart.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4;
+      if (h > 0) z = Math.max(0.3, Math.min(z, Math.floor((h / this.svgH) * 100) / 100));
+    }
+    return z;
   }
   applyZoom() {
     const svg = this.q('.wb-chart svg'); if (!svg) return;
     // The flowchart is shrunk to fit the width, so the box only has to grow taller (no scrollbars).
     const maxZ = this.maxZoom();
-    this.zoom = maxZ === null ? this.userZoom : Math.max(0.3, Math.min(this.userZoom, maxZ));
+    const proj = !!svg.closest('.proj-fit');
+    // Projector mode (a lecture room, people sit far away): the diagram is never smaller than a readable size.
+    // If the whole diagram fits the box, it is shown whole. If it does not, it is shown at the readable size, as wide as the box,
+    // and the box follows the block that is running (see draw()). + / − scale this starting size.
+    let base = maxZ === null ? 1 : maxZ;
+    if (proj) {
+      const chart = svg.parentElement, cs = getComputedStyle(chart);
+      const wFit = (chart.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4) / this.svgW;
+      const readable = 2 / (parseFloat(getComputedStyle(document.querySelector('main')).zoom) || 1); // 2x on the screen, whatever the text size
+      if (wFit > 0) base = Math.max(base, Math.min(readable, wFit, 3));
+    }
+    this.zoom = proj ? Math.round(Math.max(0.3, Math.min(3, base * (this.projMul || 1))) * 100) / 100
+      : (maxZ === null ? this.userZoom : Math.max(0.3, Math.min(this.userZoom, maxZ)));
     svg.style.width = Math.round(this.svgW * this.zoom) + 'px'; svg.style.height = Math.round(this.svgH * this.zoom) + 'px';
     const zl = this.q('.zl'); if (zl) zl.textContent = Math.round(this.zoom * 100) + '%';
     const zi = this.q('[data-a=zin]'), zo = this.q('[data-a=zout]');
-    if (zi) zi.disabled = this.zoom >= (maxZ === null ? 1.6 : maxZ) - 1e-9; if (zo) zo.disabled = this.zoom <= 0.3 + 1e-9;
+    if (zi) zi.disabled = this.zoom >= (proj ? 3 : (maxZ === null ? 1.6 : maxZ)) - 1e-9; if (zo) zo.disabled = this.zoom <= 0.3 + 1e-9;
   }
-  setZoom(z) { this.userZoom = Math.min(1.6, Math.max(0.3, Math.round(z * 10) / 10)); this.applyZoom(); }
-  fit() { this.userZoom = 1; this.applyZoom(); }
+  setZoom(z) {
+    const chart = this.q('.wb-chart');
+    // Projector mode: each + / − press changes the size by a quarter (the fitted diagram can be small, so steps of 10 points are too slow).
+    if (chart && chart.closest('.proj-fit')) { this.projMul = Math.max(0.2, Math.min(8, (this.projMul || 1) * (z > this.zoom ? 1.25 : 0.8))); this.applyZoom(); return; }
+    this.userZoom = Math.min(1.6, Math.max(0.3, Math.round(z * 10) / 10)); this.applyZoom();
+  }
+  fit() { this.userZoom = 1; this.projMul = 1; this.applyZoom(); }
   draw() {
     const st = this.state;
     const errorId = st && st.error ? st.error.blockId || null : null;
@@ -1297,7 +1365,13 @@ class Workbench {
     this.lists = r.lists; this.svgW = r.W; this.svgH = r.H;
     const chart = this.q('.wb-chart'); chart.innerHTML = r.svg; this.applyZoom();
     const act = chart.querySelector('[data-active]');
-    if (act) {
+    if (act && chart.closest('.proj-fit')) {
+      // Projector: keep the running block in the middle of the box (only the box moves, never the page).
+      const k = chart.getBoundingClientRect().height / (chart.clientHeight || 1) || 1; // screen pixels per css pixel (the page may be zoomed)
+      const a = act.getBoundingClientRect(), c = chart.getBoundingClientRect();
+      const target = chart.scrollTop + (a.top - c.top + a.height / 2) / k - chart.clientHeight / 2;
+      chart.scrollTop = Math.max(0, target);
+    } else if (act) {
       const b = act.getBoundingClientRect();
       if (b.top < 0 || b.bottom > window.innerHeight) act.scrollIntoView({ block: 'center' });
     }
@@ -1341,7 +1415,14 @@ class Workbench {
   renderButtons() {
     const st = this.state; const over = st && (st.done || st.error);
     this.q('[data-a=step]').disabled = !!over || !!this.timer;
-    this.q('[data-a=run]').textContent = this.timer ? 'Pause' : (over ? 'Run again' : (st ? 'Continue' : 'Run'));
+    this.q('[data-a=back]').disabled = !st;
+    const rb = this.q('[data-a=run]');
+    const lab = this.timer ? 'Pause' : (over ? 'Run again' : (st ? 'Continue' : 'Run'));
+    // Icon only: the name is in the tooltip and in aria-label (screen readers).
+    rb.innerHTML = this.timer ? ICON.pause : ICON.play;
+    const tip = lab + (this.timer ? '' : (over ? ': run the whole flowchart again' : (st ? ': keep running' : ': run the whole flowchart')));
+    rb.title = tip; rb.setAttribute('aria-label', tip);
+    rb.dataset.state = this.timer ? 'pause' : 'play';
     const u = this.q('[data-a=undo]'); if (u) u.disabled = !this.hist.length;
   }
   mutate(fn) {
@@ -1796,7 +1877,7 @@ function renderLesson(main, L, idx) {
     }
     if (b.type === 'build') {
       const c = card(isSolved ? '✓ Solved' : 'Your turn · build', isSolved ? 'solved' : '', `<p>${b.q}</p>${doList(b.steps)}<div class="host"></div>
-        <div class="under"><button type="button" class="btn ghost" data-restart>Start over</button></div>${b.hint ? `<details><summary>Hint</summary><p>${b.hint}</p></details>` : ''}`, 'turn' + (isSolved ? ' solved' : ''));
+        <div class="under"><button type="button" class="btn restart ic" data-restart>${ICON.trash}<span>Start over</span></button></div>${b.hint ? `<details><summary>Hint</summary><p>${b.hint}</p></details>` : ''}`, 'turn' + (isSolved ? ' solved' : ''));
       body.appendChild(c);
       const saved = store.get('ex:' + key);
       const wb = new Workbench(c.querySelector('.host'), {
@@ -1918,7 +1999,7 @@ function renderLabFlow(main, labId, num) {
       <button type="button" class="btn" id="savej">Save .json</button>
       <label class="btn">Open .json<input type="file" id="openj" accept=".json,application/json" hidden></label>
       <span class="grow"></span>
-      <button type="button" class="btn warn" id="newp">Start over</button>
+      <button type="button" class="btn restart ic" id="newp">${ICON.trash}<span>Start over</span></button>
     </div>
     <p class="muted" id="sbmsg" aria-live="polite"></p>
     <ul class="checklist" id="chk" aria-label="To finish this problem"></ul>
@@ -1974,8 +2055,9 @@ function renderLabFlow(main, labId, num) {
   });
   let armed = false;
   $('#newp').addEventListener('click', () => {
-    if (!armed) { armed = true; $('#newp').textContent = 'Click again to clear'; setTimeout(() => { armed = false; $('#newp').textContent = 'Start over'; }, 3000); return; }
-    armed = false; $('#newp').textContent = 'Start over'; wb.setProgram(start); msg('Started again. Use Undo if you did not mean it.');
+    const lbl = $('#newp span'); // the icon stays; only the words change
+    if (!armed) { armed = true; lbl.textContent = 'Click again to clear'; setTimeout(() => { armed = false; lbl.textContent = 'Start over'; }, 3000); return; }
+    armed = false; lbl.textContent = 'Start over'; wb.setProgram(start); msg('Started again. Use Undo if you did not mean it.');
   });
   window.__sandbox = wb;
   paint();

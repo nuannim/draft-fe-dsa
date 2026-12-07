@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/wireframe-roadmap.html"
+        ],
+        "createdAt": "2026-12-03T11:46:45.389Z",
+        "reason": "Claude: grey wireframe; faded text marks locked steps and empty stars on purpose"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/wireframe-roadmap.html"
+        ],
+        "createdAt": "2026-12-03T11:48:18.928Z",
+        "reason": "Claude: grey low-fidelity wireframe for TA review; small pills/inputs are placeholders, real spacing comes from Flowchart Lab styles"
+      }
+    ]
+  }
+}

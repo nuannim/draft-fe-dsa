@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowchart Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --sans:"IBM Plex Sans Thai Looped","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e3e6eb; --soft:#eef0f4;
+  --accent:#4338ca; --accent-ink:#ffffff; --ok:#1f8a4c; --ok-soft:#e5f5eb; --bad:#c3313d; --bad-soft:#fbe7e8;
+  --warn-soft:#fff4d6; --code:#f3f4f7; --chart:#fbfcfd; --dot:#e1e4ea;
+  --py-k:#8a3fb8; --py-s:#1f7a43; --py-n:#b3541e; --py-c:#4338ca; --py-b:#0f6f84;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#9aa3b2; --line:#2a2f38; --soft:#20242c;
+    --accent:#818cf8; --accent-ink:#0f1115; --ok:#5ccb8b; --ok-soft:#183324; --bad:#ff7b84; --bad-soft:#3a1e22;
+    --warn-soft:#3a3218; --code:#1c2028; --chart:#13161b; --dot:#232833;
+    --py-k:#d39bff; --py-s:#7fd6a0; --py-n:#ffb07a; --py-c:#a5b4fc; --py-b:#6fd3e6;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+code,pre,kbd,.mono{font-family:var(--mono)}
+code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em}
+pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.5;margin:12px 0}
+pre code{background:none;padding:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:24px 18px;background:var(--panel)}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.01em;margin:0}
+.brand-sub{color:var(--muted);font-size:13px;margin:2px 0 22px}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--soft);font-weight:600}
+.nav .num{color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.2em}
+.nav .prog{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.nav .prog.done{color:var(--ok);font-weight:600}
+.nav-sep{height:1px;background:var(--line);margin:12px 4px}
+.side-foot{margin-top:22px;font-size:12.5px;color:var(--muted)}
+
+main{padding:40px 32px 96px;min-width:0}
+main > header,.lesson-body > .prose,.pager,.sb-page > header,.sb-page > .prose{max-width:640px;margin-left:auto;margin-right:auto}
+.lesson-body{max-width:860px;margin:0 auto}
+.sb-page{max-width:940px;margin:0 auto}
+.sb-page > .sb-tools,.sb-page > #sbmsg{max-width:940px}
+.kicker{margin:0;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.2;margin:4px 0 8px;letter-spacing:-.015em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:62ch}
+h2{font-size:22px;margin:36px 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+.prose{max-width:640px}
+.prose p{margin:10px 0}
+.prose li{margin:4px 0}
+table.t{border-collapse:collapse;margin:12px 0;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 12px 7px 0;text-align:left;vertical-align:top}
+table.t th{font-size:13px;color:var(--muted);font-weight:600}
+.shape{display:inline-block;width:30px;height:18px;vertical-align:middle;border:2px solid}
+.sh-term{border-radius:10px;background:#e7efff;border-color:#3567c9}
+.sh-assign{background:#fff6dc;border-color:#c18a00;border-radius:2px}
+.sh-output{background:#e6f6ec;border-color:#2b8a52;transform:skewX(-18deg)}
+.sh-if{width:20px;height:20px;background:#fde9ee;border-color:#c23c62;transform:rotate(45deg);margin:0 5px}
+.sh-while{width:20px;height:20px;background:#efe8fd;border-color:#6f49c0;transform:rotate(45deg);margin:0 5px}
+.sh-ret{border-radius:10px;background:#e7efff;border-color:#3567c9;border-style:double;border-width:4px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:22px 0}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted);margin-bottom:8px}
+.card .tag.ex{background:var(--warn-soft);color:var(--ink)}
+.card .tag.solved{background:var(--ok-soft);color:var(--ok)}
+.card > p,.card > h3,.card > .tag{max-width:640px}
+.card > p{margin:6px 0 14px}
+.card details{margin:10px 0 0;max-width:70ch}
+.card summary{cursor:pointer;color:var(--accent);font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:70ch}
+.steps > li{counter-increment:s;position:relative;padding:6px 0 6px 42px;margin:6px 0}
+.steps > li::before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;gap:6px}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07);background:var(--accent)}
+.btn.ghost{background:transparent}
+.btn.warn{border-color:var(--bad);color:var(--bad)}
+.btn:focus-visible,.nav a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- workbench ---------- */
+.wb{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin-top:8px}
+.wb{--chart-h:440px}
+.wb-wide{--chart-h:600px}
+.wb-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.wb-call{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-family:var(--mono);font-size:14px}
+.wb-call .fn{font-weight:700}
+.wb-call input{width:96px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.wb-call .pn{color:var(--muted);font-size:12px}
+.wb-call .argbox{display:inline-flex;flex-direction:column;line-height:1.2}
+.wb-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.wb-left{display:flex;flex-direction:column;min-width:0}
+.wb-h{margin:0;padding:8px 12px 6px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.vars-body,.out-body{padding:0 12px 10px;font-size:14px;overflow:auto}
+.wb-inline .wb-vars{border-bottom:1px solid var(--line);max-height:220px;overflow:auto}
+.wb-inline .wb-side{max-height:calc(var(--chart-h) + 100px)}
+.wb-wide .wb-main{display:block}
+.wb-wide .wb-side{display:grid;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--line)}
+.wb-wide .wb-out{border-left:1px solid var(--line)}
+.wb-wide .vars-body,.wb-wide .out-body{max-height:240px}
+.wb-wide .wb-status{flex:1 1 260px;border-top:0;border-radius:8px;min-height:0;padding:6px 10px;margin-left:8px}
+.wb-py{border-top:1px solid var(--line)}
+.wb-py > summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px}
+.wb-py > summary .muted{font-weight:400}
+.wb-py .py-body{padding:0 12px 12px}
+.speed{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:4px}
+.speed input{width:80px;accent-color:var(--accent)}
+.wb-main{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.wb-chart{overflow:auto;height:var(--chart-h);padding:6px;background-color:var(--chart);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
+.wb-chart svg{display:block;margin:0 auto}
+.wb-stage{position:relative;min-width:0}
+.wb-tools{position:absolute;top:8px;right:8px;z-index:2;display:flex;gap:2px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.wb-tools .btn{padding:3px 9px;font-size:13px;border-color:transparent;background:transparent}
+.wb-tools .btn:hover:not(:disabled){background:var(--soft)}
+.wb-tools .zl{min-width:3.4em;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wb-tools .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 3px}
+.wb-chart.has-tools{padding-top:44px}
+.wb-chart .blk{cursor:pointer;outline:none}
+.wb-chart .blk:hover > :nth-child(2){filter:brightness(.95)}
+.wb-chart .blk:focus-visible > :nth-child(2){stroke:var(--accent);stroke-width:3.2}
+.wb-chart .plus{cursor:pointer;outline:none}
+.wb-chart .plus .hit{fill:transparent;pointer-events:all}
+.wb-chart .plus .dot{fill:var(--chart);stroke:var(--muted);stroke-width:1.3;opacity:.6;transition:r .12s ease-out,opacity .12s,fill .12s}
+.wb-chart .plus .bar{stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.75;transition:opacity .12s}
+.wb-chart .plus:hover .dot,.wb-chart .plus:focus-visible .dot{r:12px;opacity:1;fill:var(--accent);stroke:var(--accent)}
+.wb-chart .plus:hover .bar,.wb-chart .plus:focus-visible .bar{stroke:var(--accent-ink);opacity:1}
+.wb-chart .plus:focus-visible .dot{stroke:var(--ink);stroke-width:2}
+@media (pointer:coarse){
+  .wb-chart .plus .dot{r:11px;opacity:1;stroke:var(--accent);fill:var(--panel)}
+  .wb-chart .plus .bar{stroke:var(--accent);opacity:1}
+}
+.wb.running .wb-chart .plus{display:none}
+.wb.running .wb-chart .blk{cursor:not-allowed}
+.wb-status .hint{font-family:var(--sans);color:var(--muted)}
+.wb-status.note{background:var(--warn-soft)}
+::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+html{scrollbar-color:var(--line) transparent;accent-color:var(--accent)}
+.wb-side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:9px 6px;font-size:13.5px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.tab-body{padding:10px 12px;overflow:auto;flex:1;min-height:120px;font-size:14px}
+.tab-body .muted,.muted{color:var(--muted)}
+.vars{width:100%;border-collapse:collapse;font-size:14px}
+.vars th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
+.vars td{padding:5px 6px;border-bottom:1px solid var(--line);font-family:var(--mono);word-break:break-all}
+.vars tr.chg td{background:var(--warn-soft)}
+.vars td.ty{color:var(--muted);font-family:inherit;font-size:12px}
+.outbox{margin:0;white-space:pre-wrap}
+.pycode{margin:0;padding:8px 0;font-size:13.5px;background:var(--code)}
+.pycode .ln{display:block;padding:0 10px;white-space:pre}
+.pycode .ln.on{background:var(--warn-soft);box-shadow:inset 3px 0 0 #f59e0b}
+.py-k{color:var(--py-k);font-weight:600}.py-s{color:var(--py-s)}.py-n{color:var(--py-n)}.py-c{color:var(--py-c);font-weight:600}.py-b{color:var(--py-b)}
+.pyhidden{background:var(--soft);border-radius:10px;padding:12px;margin-top:2px}
+.pyhidden p{margin:0 0 10px}
+.wb-status{padding:9px 12px;border-top:1px solid var(--line);font-size:14px;min-height:40px;font-family:var(--mono)}
+.wb-status.err{background:var(--bad-soft);color:var(--bad)}
+.wb-status.done{background:var(--ok-soft)}
+.wb-status .lbl{font-family:var(--sans);font-weight:700;margin-right:6px}
+.wb-tests{padding:10px 12px;border-top:1px solid var(--line)}
+.wb-tests .tsum{margin-left:10px;font-weight:600}
+.tlist{list-style:none;margin:8px 0 0;padding:0;font-family:var(--mono);font-size:13.5px}
+.tlist li{padding:3px 0}
+.tlist .ok{color:var(--ok)}.tlist .no{color:var(--bad)}
+
+.answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.answer input{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px var(--mono);width:200px}
+.fb{margin-top:8px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.under{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:600}
+
+.sb-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.sb-tools input[type=text]{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;width:170px}
+.sb-tools .grow{flex:1}
+
+/* dialog + add menu */
+dialog.ed{border:1px solid var(--line);border-radius:14px;padding:0;width:min(460px,calc(100vw - 32px));background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.ed::backdrop{background:rgba(15,18,24,.45)}
+.ed-in{padding:18px 20px}
+.ed h3{margin:0 0 2px}
+.ed .help{color:var(--muted);font-size:14px;margin:0 0 14px}
+.ed label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.ed input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px var(--mono)}
+.ed input.bad{border-color:var(--bad)}
+.ed .ferr{color:var(--bad);font-size:13px;min-height:1.2em;margin-top:3px}
+.ed .prev{margin-top:12px;font-size:13px;color:var(--muted)}
+.ed .prev code{font-size:14px}
+.ed-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--line);background:var(--soft);border-radius:0 0 14px 14px}
+.ed-foot .left{margin-right:auto}
+.addmenu{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.2);padding:6px;width:230px}
+.addmenu[hidden]{display:none}
+.addmenu .am-title{font-size:12px;color:var(--muted);padding:4px 8px;font-weight:600}
+.addmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.addmenu button:hover,.addmenu button:focus-visible{background:var(--soft);outline:none}
+.addmenu small{margin-left:auto;color:var(--muted);font-family:var(--mono)}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  .brand-sub{margin-bottom:10px}
+  .nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .nav a{white-space:nowrap;padding:6px 10px}
+  .nav .prog{display:none}
+  .nav-sep,.side-foot{display:none}
+  main{padding:22px 16px 70px}
+  .wb{--chart-h:360px}
+  .wb-wide .wb-side{grid-template-columns:1fr}
+  .wb-wide .wb-out{border-left:0;border-top:1px solid var(--line)}
+  .wb-wide .wb-status{margin-left:0;flex-basis:100%}
+  .wb-inline .wb-side{max-height:none}
+  h1{font-size:26px}
+  .wb-main{grid-template-columns:1fr}
+  .wb-side{border-left:0;border-top:1px solid var(--line)}
+  .tab-body{max-height:300px}
+  .wb-left{min-width:0}
+  .card{padding:16px 14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <p class="brand">Flowchart Lab</p>
+    <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p>
+    <ul class="nav" id="nav"></ul>
+    <p class="side-foot">Your work is saved in this browser only. Use <b>Save .json</b> in the Sandbox to keep a copy.</p>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<dialog class="ed" id="ed">
+  <form method="dialog" class="ed-form">
+    <div class="ed-in">
+      <h3 id="ed-title"></h3>
+      <p class="help" id="ed-help"></p>
+      <div id="ed-fields"></div>
+      <div class="prev" id="ed-prev"></div>
+    </div>
+    <div class="ed-foot">
+      <button type="button" class="btn warn left" id="ed-del">Delete block</button>
+      <button type="button" class="btn" id="ed-cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="ed-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="addmenu" id="addmenu" hidden role="menu">
+  <div class="am-title">Add a block here</div>
+  <button type="button" data-type="assign"><span class="shape sh-assign"></span>Assign<small>x = …</small></button>
+  <button type="button" data-type="output"><span class="shape sh-output"></span>Print<small>print(…)</small></button>
+  <button type="button" data-type="if"><span class="shape sh-if"></span>If / else<small>if …:</small></button>
+  <button type="button" data-type="while"><span class="shape sh-while"></span>While loop<small>while …:</small></button>
+  <button type="button" data-type="return"><span class="shape sh-ret"></span>Return<small>return …</small></button>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Flowchart Lab — a tiny RAPTOR-style flowchart interpreter for teaching.
+   Single file, no network. Expressions use a hand-written parser
+   (no eval). Values follow Python rules: int (BigInt), float, str,
+   bool, None.
+   ===================================================================== */
+
+// ---------- small helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const clone = o => JSON.parse(JSON.stringify(o));
+const store = {
+  get(k) { try { const v = localStorage.getItem('fclab:' + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('fclab:' + k, JSON.stringify(v)); } catch (e) { /* storage blocked: work still runs */ } },
+};
+
+// ---------- Python-like values ----------
+class PyError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } }
+const isInt = v => typeof v === 'bigint';
+const isFloat = v => typeof v === 'number';
+const isBool = v => typeof v === 'boolean';
+const isStr = v => typeof v === 'string';
+const isNum = v => isInt(v) || isFloat(v) || isBool(v);
+const toInt = v => isBool(v) ? (v ? 1n : 0n) : v;
+const toFloat = v => isBool(v) ? (v ? 1 : 0) : isInt(v) ? Number(v) : v;
+function typeName(v) {
+  if (v === null) return 'NoneType';
+  if (isBool(v)) return 'bool'; if (isInt(v)) return 'int'; if (isFloat(v)) return 'float'; if (isStr(v)) return 'str';
+  return 'object';
+}
+function fmtFloat(x) {
+  if (Number.isNaN(x)) return 'nan';
+  if (!Number.isFinite(x)) return x > 0 ? 'inf' : '-inf';
+  // Python repr: plain digits for 1e-4 <= |x| < 1e16, scientific notation outside that range
+  const ax = Math.abs(x);
+  let s;
+  if (ax !== 0 && (ax < 1e-4 || ax >= 1e16)) s = x.toExponential();
+  else if (Number.isInteger(x)) s = x.toFixed(1);
+  else s = String(x);
+  if (Object.is(x, -0)) s = '-0.0';
+  return s.replace(/e([+-])(\d)$/, 'e$10$2');
+}
+function repr(v) {
+  if (v === null || v === undefined) return 'None';
+  if (isBool(v)) return v ? 'True' : 'False';
+  if (isInt(v)) return v.toString();
+  if (isFloat(v)) return fmtFloat(v);
+  if (isStr(v)) {
+    const q = v.includes("'") && !v.includes('"') ? '"' : "'";
+    let body = v.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t');
+    if (q === "'") body = body.replace(/'/g, "\\'");
+    return q + body + q;
+  }
+  return String(v);
+}
+const pyStr = v => isStr(v) ? v : repr(v);
+function truthy(v) {
+  if (v === null) return false;
+  if (isBool(v)) return v;
+  if (isInt(v)) return v !== 0n;
+  if (isFloat(v)) return v !== 0;
+  if (isStr(v)) return v.length > 0;
+  return true;
+}
+const zde = m => new PyError('ZeroDivisionError', m);
+function opErr(op, a, b) {
+  return new PyError('TypeError', `unsupported operand type(s) for ${op}: '${typeName(a)}' and '${typeName(b)}'`);
+}
+function numop(op, a, b) {
+  if (op === '/') {
+    const y = toFloat(b); if (y === 0) throw zde('division by zero');
+    return toFloat(a) / y;
+  }
+  if (!isFloat(a) && !isFloat(b)) {
+    const x = toInt(a), y = toInt(b);
+    switch (op) {
+      case '+': return x + y;
+      case '-': return x - y;
+      case '*': return x * y;
+      case '//': { if (y === 0n) throw zde('integer division by zero'); let q = x / y; if (x % y !== 0n && ((x < 0n) !== (y < 0n))) q -= 1n; return q; }
+      case '%': { if (y === 0n) throw zde('integer modulo by zero'); let r = x % y; if (r !== 0n && ((r < 0n) !== (y < 0n))) r += y; return r; }
+      case '**': {
+        if (y < 0n) return Math.pow(Number(x), Number(y));
+        if (y > 4096n && (x > 1n || x < -1n)) throw new PyError('OverflowError', 'this power is too big for Flowchart Lab');
+        return x ** y;
+      }
+    }
+  }
+  const x = toFloat(a), y = toFloat(b);
+  switch (op) {
+    case '+': return x + y;
+    case '-': return x - y;
+    case '*': return x * y;
+    case '//': if (y === 0) throw zde('float floor division by zero'); return Math.floor(x / y);
+    case '%': if (y === 0) throw zde('float modulo by zero'); return x - y * Math.floor(x / y);
+    case '**':
+      if (x < 0 && !Number.isInteger(y)) throw new PyError('ValueError', 'a negative number to a fractional power is not supported here');
+      if (x === 0 && y < 0) throw zde('0.0 cannot be raised to a negative power');
+      return Math.pow(x, y);
+  }
+  throw new PyError('SyntaxError', 'unknown operator ' + op);
+}
+function arith(op, a, b) {
+  if (op === '+') {
+    if (isStr(a) && isStr(b)) return a + b;
+    if (isNum(a) && isNum(b)) return numop(op, a, b);
+    if (isStr(a)) throw new PyError('TypeError', `can only concatenate str (not "${typeName(b)}") to str. Tip: use str(...) to turn a number into text.`);
+    throw opErr(op, a, b);
+  }
+  if (op === '*') {
+    if (isStr(a) && (isInt(b) || isBool(b))) return a.repeat(Math.max(0, Number(toInt(b))));
+    if (isStr(b) && (isInt(a) || isBool(a))) return b.repeat(Math.max(0, Number(toInt(a))));
+  }
+  if (isNum(a) && isNum(b)) return numop(op, a, b);
+  throw opErr(op, a, b);
+}
+function pyEq(a, b) {
+  if (isNum(a) && isNum(b)) {
+    if (!isFloat(a) && !isFloat(b)) return toInt(a) === toInt(b);
+    return toFloat(a) === toFloat(b);
+  }
+  if (isStr(a) && isStr(b)) return a === b;
+  return a === null && b === null;
+}
+function compare(op, a, b) {
+  if (op === '==') return pyEq(a, b);
+  if (op === '!=') return !pyEq(a, b);
+  let x, y;
+  if (isNum(a) && isNum(b)) {
+    if (!isFloat(a) && !isFloat(b)) { x = toInt(a); y = toInt(b); } else { x = toFloat(a); y = toFloat(b); }
+  } else if (isStr(a) && isStr(b)) { x = a; y = b; }
+  else throw new PyError('TypeError', `'${op}' not supported between '${typeName(a)}' and '${typeName(b)}'`);
+  switch (op) { case '<': return x < y; case '<=': return x <= y; case '>': return x > y; case '>=': return x >= y; }
+}
+
+// ---------- tokenizer + parser ----------
+const PY_KEYWORDS = new Set(['and', 'or', 'not', 'True', 'False', 'None', 'if', 'else', 'elif', 'while', 'for', 'def', 'return',
+  'in', 'is', 'lambda', 'import', 'pass', 'break', 'continue', 'class', 'from', 'with', 'as', 'global', 'del', 'try', 'except',
+  'finally', 'raise', 'yield', 'assert', 'nonlocal', 'async', 'await']);
+const OPS2 = ['**', '//', '==', '!=', '<=', '>='];
+function tokenize(src) {
+  const toks = []; let i = 0; const n = src.length;
+  while (i < n) {
+    const c = src[i];
+    if (c === ' ' || c === '\t' || c === '\n' || c === '\r') { i++; continue; }
+    if (src.startsWith('???', i)) { toks.push({ k: 'hole', pos: i }); i += 3; continue; }
+    const rest = src.slice(i);
+    let m = /^(?:\d[\d_]*\.\d*|\.\d+|\d[\d_]*)(?:[eE][+-]?\d+)?/.exec(rest);
+    if (m) {
+      const text = m[0].replace(/_/g, '');
+      toks.push({ k: 'num', v: /[.eE]/.test(text) ? parseFloat(text) : BigInt(text), pos: i });
+      i += m[0].length;
+      if (/^[A-Za-z_]/.test(src[i] || '')) throw new PyError('SyntaxError', `"${m[0]}${src[i]}" is not a valid number or name. Did you forget a * ?`);
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1, s = '';
+      while (j < n && src[j] !== c) {
+        if (src[j] === '\\' && j + 1 < n) {
+          const e = src[j + 1];
+          const map = { n: '\n', t: '\t', '\\': '\\', "'": "'", '"': '"' };
+          s += (e in map) ? map[e] : '\\' + e; j += 2;
+        } else { s += src[j]; j++; }
+      }
+      if (j >= n) throw new PyError('SyntaxError', `a string is not closed. Add the closing ${c}`);
+      toks.push({ k: 'str', v: s, pos: i }); i = j + 1; continue;
+    }
+    if ('“”‘’'.includes(c)) throw new PyError('SyntaxError', 'curly quotes are not Python quotes. Type " or \' instead.');
+    m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(rest);
+    if (m) { toks.push({ k: 'name', v: m[0], pos: i }); i += m[0].length; continue; }
+    const two = src.substr(i, 2);
+    if (OPS2.includes(two)) { toks.push({ k: 'op', v: two, pos: i }); i += 2; continue; }
+    if ('+-*/%()<>,[]'.includes(c)) { toks.push({ k: 'op', v: c, pos: i }); i++; continue; }
+    if (c === '=') throw new PyError('SyntaxError', 'a single "=" stores a value and cannot be used here. To compare two values, use "==".');
+    if (c === '^') throw new PyError('SyntaxError', '"^" is not "power" in Python. Use "**", for example x ** 2.');
+    if (c === '&' || c === '|') throw new PyError('SyntaxError', `Python uses the words "and" / "or" instead of "${c}".`);
+    if (c === '!') throw new PyError('SyntaxError', 'Python uses the word "not" instead of "!". ("!=" means not equal.)');
+    if (c === ':') throw new PyError('SyntaxError', 'do not type ":" here. Flowchart Lab adds it for you in Python.');
+    throw new PyError('SyntaxError', `unexpected character "${c}"`);
+  }
+  toks.push({ k: 'end', pos: n });
+  return toks;
+}
+const CMP_OPS = ['<', '>', '<=', '>=', '==', '!='];
+class Parser {
+  constructor(src) { this.toks = tokenize(src); this.i = 0; }
+  peek() { return this.toks[this.i]; }
+  next() { return this.toks[this.i++]; }
+  isOp(v) { const t = this.peek(); return t.k === 'op' && t.v === v; }
+  isKw(v) { const t = this.peek(); return t.k === 'name' && t.v === v; }
+  text(t) { return t.k === 'str' ? JSON.stringify(t.v) : t.k === 'hole' ? '???' : String(t.v); }
+  where() { const t = this.peek(); return t.k === 'end' ? ' (the expression ends too early)' : ` near "${this.text(t)}"`; }
+  expectOp(v) { if (!this.isOp(v)) throw new PyError('SyntaxError', `expected "${v}"${this.where()}`); this.next(); }
+  done() { if (this.peek().k !== 'end') throw new PyError('SyntaxError', `unexpected${this.where()}. Is an operator missing?`); }
+  parseAll() { const e = this.expr(); this.done(); return e; }
+  parseList() { const list = [this.expr()]; while (this.isOp(',')) { this.next(); list.push(this.expr()); } this.done(); return list; }
+  expr() { return this.or(); }
+  or() { let l = this.and(); while (this.isKw('or')) { this.next(); l = { t: 'or', l, r: this.and() }; } return l; }
+  and() { let l = this.not(); while (this.isKw('and')) { this.next(); l = { t: 'and', l, r: this.not() }; } return l; }
+  not() { if (this.isKw('not')) { this.next(); return { t: 'not', e: this.not() }; } return this.cmp(); }
+  cmp() {
+    const first = this.add(), ops = [], rest = [];
+    for (;;) {
+      const t = this.peek();
+      if (t.k === 'op' && CMP_OPS.includes(t.v)) { this.next(); ops.push(t.v); rest.push(this.add()); }
+      else if (t.k === 'name' && (t.v === 'in' || t.v === 'is')) throw new PyError('SyntaxError', `"${t.v}" is not supported in Flowchart Lab. Use == or != instead.`);
+      else break;
+    }
+    return ops.length ? { t: 'cmp', first, ops, rest } : first;
+  }
+  add() { let l = this.mul(); while (this.isOp('+') || this.isOp('-')) { const op = this.next().v; l = { t: 'bin', op, l, r: this.mul() }; } return l; }
+  mul() {
+    let l = this.unary();
+    while (['*', '/', '//', '%'].some(o => this.isOp(o))) { const op = this.next().v; l = { t: 'bin', op, l, r: this.unary() }; }
+    return l;
+  }
+  unary() { if (this.isOp('-') || this.isOp('+')) { const op = this.next().v; return { t: 'unary', op, e: this.unary() }; } return this.power(); }
+  power() { const b = this.postfix(); if (this.isOp('**')) { this.next(); return { t: 'bin', op: '**', l: b, r: this.unary() }; } return b; }
+  postfix() {
+    let e = this.atom();
+    for (;;) {
+      if (this.isOp('(')) {
+        if (e.t !== 'name') throw new PyError('SyntaxError', 'only a function name can be followed by ( ). Did you forget a * ?');
+        this.next(); const args = [];
+        if (!this.isOp(')')) { args.push(this.expr()); while (this.isOp(',')) { this.next(); args.push(this.expr()); } }
+        this.expectOp(')'); e = { t: 'call', name: e.name, args };
+      } else if (this.isOp('[')) { this.next(); const idx = this.expr(); this.expectOp(']'); e = { t: 'index', e, idx }; }
+      else break;
+    }
+    return e;
+  }
+  atom() {
+    const t = this.next();
+    if (t.k === 'num' || t.k === 'str') return { t: 'lit', v: t.v };
+    if (t.k === 'hole') return { t: 'hole' };
+    if (t.k === 'name') {
+      if (t.v === 'True') return { t: 'lit', v: true };
+      if (t.v === 'False') return { t: 'lit', v: false };
+      if (t.v === 'None') return { t: 'lit', v: null };
+      if (t.v === 'true' || t.v === 'false') throw new PyError('SyntaxError', `Python writes ${t.v === 'true' ? 'True' : 'False'} with a capital letter.`);
+      if (t.v === 'print') throw new PyError('SyntaxError', 'use a Print block (green parallelogram) to print.');
+      if (t.v === 'input') throw new PyError('SyntaxError', 'Flowchart Lab does not use input(). Values come in through the parameters.');
+      if (PY_KEYWORDS.has(t.v)) throw new PyError('SyntaxError', `"${t.v}" is a Python keyword and cannot be used here.`);
+      return { t: 'name', name: t.v };
+    }
+    if (t.k === 'op' && t.v === '(') { const e = this.expr(); this.expectOp(')'); return e; }
+    if (t.k === 'end') throw new PyError('SyntaxError', 'the expression is not finished.');
+    throw new PyError('SyntaxError', `unexpected "${this.text(t)}"`);
+  }
+}
+const parseCache = new Map();
+function cachedParse(kind, src) {
+  const key = kind + '\u0000' + src;
+  if (!parseCache.has(key)) {
+    try {
+      if (!String(src).trim()) throw new PyError('SyntaxError', 'this block is empty. Click it and type something.');
+      const p = new Parser(String(src));
+      parseCache.set(key, { ok: kind === 'list' ? p.parseList() : p.parseAll() });
+    } catch (e) { parseCache.set(key, { err: e }); }
+  }
+  const r = parseCache.get(key);
+  if (r.err) throw r.err;
+  return r.ok;
+}
+const parseExpr = src => cachedParse('expr', src);
+const parseExprList = src => cachedParse('list', src);
+
+// ---------- evaluation ----------
+function argc(name, a, min, max) {
+  if (a.length < min || a.length > max) {
+    const want = min === max ? `${min} argument${min === 1 ? '' : 's'}` : `${min} to ${max} arguments`;
+    throw new PyError('TypeError', `${name}() takes ${want} (${a.length} given)`);
+  }
+}
+function needNum(name, v) { if (!isNum(v)) throw new PyError('TypeError', `${name}() needs a number, not '${typeName(v)}'`); }
+function roundHalfEven(x) { const r = Math.round(x); return Math.abs(x % 1) === 0.5 ? 2 * Math.round(x / 2) : r; }
+function extreme(name, a, op) {
+  if (a.length === 0) throw new PyError('TypeError', `${name}() needs at least 1 argument`);
+  let items = a;
+  if (a.length === 1) { if (isStr(a[0])) items = [...a[0]]; else throw new PyError('TypeError', `${name}() with one value needs a string. Give two or more values instead.`); }
+  if (items.length === 0) throw new PyError('ValueError', `${name}() got an empty string`);
+  let best = items[0];
+  for (const v of items.slice(1)) if (compare(op, v, best)) best = v;
+  return best;
+}
+const BUILTINS = {
+  abs(a) { argc('abs', a, 1, 1); needNum('abs', a[0]); const v = a[0]; if (isFloat(v)) return Math.abs(v); const x = toInt(v); return x < 0n ? -x : x; },
+  len(a) { argc('len', a, 1, 1); if (!isStr(a[0])) throw new PyError('TypeError', `object of type '${typeName(a[0])}' has no len()`); return BigInt([...a[0]].length); },
+  int(a) {
+    argc('int', a, 1, 1); const v = a[0];
+    if (isBool(v) || isInt(v)) return toInt(v);
+    if (isFloat(v)) { if (!Number.isFinite(v)) throw new PyError('ValueError', 'cannot convert inf or nan to int'); return BigInt(Math.trunc(v)); }
+    if (isStr(v)) { const t = v.trim().replace(/_/g, ''); if (/^[+-]?\d+$/.test(t)) return BigInt(t); throw new PyError('ValueError', `invalid literal for int() with base 10: ${repr(v)}`); }
+    throw new PyError('TypeError', `int() cannot convert '${typeName(v)}'`);
+  },
+  float(a) {
+    argc('float', a, 1, 1); const v = a[0];
+    if (isNum(v)) return toFloat(v);
+    if (isStr(v)) {
+      const t = v.trim().toLowerCase();
+      if (t === 'inf' || t === '+inf') return Infinity; if (t === '-inf') return -Infinity;
+      if (/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/.test(t)) return parseFloat(t);
+      throw new PyError('ValueError', `could not convert string to float: ${repr(v)}`);
+    }
+    throw new PyError('TypeError', `float() cannot convert '${typeName(v)}'`);
+  },
+  str(a) { argc('str', a, 1, 1); return pyStr(a[0]); },
+  bool(a) { argc('bool', a, 1, 1); return truthy(a[0]); },
+  round(a) {
+    argc('round', a, 1, 2); const v = a[0]; needNum('round', v);
+    if (a.length === 1 || a[1] === null) return isFloat(v) ? BigInt(roundHalfEven(v)) : toInt(v);
+    if (!(isInt(a[1]) || isBool(a[1]))) throw new PyError('TypeError', 'the number of digits for round() must be an int');
+    if (!isFloat(v)) return toInt(v);
+    const f = 10 ** Number(toInt(a[1]));
+    return roundHalfEven(v * f) / f;
+  },
+  min(a) { return extreme('min', a, '<'); },
+  max(a) { return extreme('max', a, '>'); },
+};
+function evaluate(n, env) {
+  switch (n.t) {
+    case 'lit': return n.v;
+    case 'hole': throw new PyError('NotFinished', 'this block still has ??? in it. Click the block and replace ??? with your own code.');
+    case 'name':
+      if (!env.has(n.name)) {
+        if (BUILTINS[n.name]) throw new PyError('TypeError', `${n.name} is a function. Call it with ( ), for example ${n.name}(x).`);
+        throw new PyError('NameError', `name '${n.name}' is not defined. Give it a value first, or check the spelling.`);
+      }
+      return env.get(n.name);
+    case 'or': { const l = evaluate(n.l, env); return truthy(l) ? l : evaluate(n.r, env); }
+    case 'and': { const l = evaluate(n.l, env); return truthy(l) ? evaluate(n.r, env) : l; }
+    case 'not': return !truthy(evaluate(n.e, env));
+    case 'cmp': {
+      let a = evaluate(n.first, env);
+      for (let k = 0; k < n.ops.length; k++) { const b = evaluate(n.rest[k], env); if (!compare(n.ops[k], a, b)) return false; a = b; }
+      return true;
+    }
+    case 'bin': return arith(n.op, evaluate(n.l, env), evaluate(n.r, env));
+    case 'unary': {
+      const v = evaluate(n.e, env);
+      if (!isNum(v)) throw new PyError('TypeError', `bad operand type for unary ${n.op}: '${typeName(v)}'`);
+      if (n.op === '+') return isBool(v) ? toInt(v) : v;
+      return isFloat(v) ? -v : -toInt(v);
+    }
+    case 'call': {
+      const f = BUILTINS[n.name];
+      if (!f) throw new PyError('NameError', `the function ${n.name}() is not available in Flowchart Lab. You can use: ${Object.keys(BUILTINS).join(', ')}.`);
+      return f(n.args.map(x => evaluate(x, env)));
+    }
+    case 'index': {
+      const s = evaluate(n.e, env), i = evaluate(n.idx, env);
+      if (!isStr(s)) throw new PyError('TypeError', `'${typeName(s)}' object is not subscriptable`);
+      if (!(isInt(i) || isBool(i))) throw new PyError('TypeError', 'string indices must be integers');
+      const chars = [...s]; let k = Number(toInt(i)); if (k < 0) k += chars.length;
+      if (k < 0 || k >= chars.length) throw new PyError('IndexError', 'string index out of range');
+      return chars[k];
+    }
+  }
+  throw new PyError('SyntaxError', 'unknown expression');
+}
+function evalLiteral(src) { return evaluate(parseExpr(src), new Map()); }
+
+// ---------- program model ----------
+// program = { name, params:[...], body:[stmt] }
+// stmt    = assign{target,expr} | output{expr} | if{cond,yes,no} | while{cond,body} | return{expr}
+let idCounter = 0;
+function withIds(p) {
+  const walk = l => l.forEach(s => { s.id = 'b' + (++idCounter); if (s.t === 'if') { walk(s.yes); walk(s.no); } if (s.t === 'while') walk(s.body); });
+  walk(p.body); return p;
+}
+const stripIds = p => JSON.parse(JSON.stringify(p, (k, v) => k === 'id' ? undefined : v));
+function findStmt(list, id) {
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    if (s.id === id) return { s, list, i };
+    const kids = s.t === 'if' ? [s.yes, s.no] : s.t === 'while' ? [s.body] : [];
+    for (const k of kids) { const r = findStmt(k, id); if (r) return r; }
+  }
+  return null;
+}
+function countInside(s) {
+  const kids = s.t === 'if' ? s.yes.concat(s.no) : s.t === 'while' ? s.body : [];
+  return kids.reduce((n, k) => n + 1 + countInside(k), 0);
+}
+const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
+function checkIdent(name, what) {
+  if (!IDENT.test(name)) return `${what} must start with a letter or _ and use only letters, digits and _ (no spaces).`;
+  if (PY_KEYWORDS.has(name)) return `"${name}" is a Python keyword. Choose another name.`;
+  if (name === 'print' || name === 'input' || BUILTINS[name]) return `"${name}" is a built-in function name. Choose another name.`;
+  return null;
+}
+function validProgram(p) {
+  const okStr = v => typeof v === 'string';
+  const okList = l => Array.isArray(l) && l.every(okStmt);
+  function okStmt(s) {
+    if (!s || typeof s !== 'object') return false;
+    switch (s.t) {
+      case 'assign': return okStr(s.target) && okStr(s.expr);
+      case 'output': case 'return': return okStr(s.expr);
+      case 'if': return okStr(s.cond) && okList(s.yes) && okList(s.no);
+      case 'while': return okStr(s.cond) && okList(s.body);
+    }
+    return false;
+  }
+  return !!p && okStr(p.name) && !checkIdent(p.name, 'name') && Array.isArray(p.params) && p.params.every(x => okStr(x) && !checkIdent(x, 'p')) && okList(p.body);
+}
+
+// ---------- interpreter (a generator: one yield per executed block) ----------
+class ReturnSignal { constructor(v) { this.v = v; } }
+const MAX_STEPS = 10000;
+function tick(ctx) {
+  if (++ctx.steps > MAX_STEPS) throw new PyError('InfiniteLoop', `stopped after ${MAX_STEPS.toLocaleString('en-US')} steps. This is probably a loop that never ends: check that a block inside the loop changes the condition.`);
+}
+function evalIn(s, src, ctx, list) {
+  try { return list ? parseExprList(src).map(n => evaluate(n, ctx.env)) : evaluate(parseExpr(src), ctx.env); }
+  catch (e) { if (e instanceof PyError && !e.blockId) e.blockId = s.id; throw e; }
+}
+function* execList(list, ctx) { for (const s of list) yield* execStmt(s, ctx); }
+function* execStmt(s, ctx) {
+  tick(ctx);
+  switch (s.t) {
+    case 'assign': {
+      const v = evalIn(s, s.expr, ctx); ctx.env.set(s.target, v);
+      yield { id: s.id, msg: `${s.target} = ${repr(v)}`, changed: s.target, ctx }; break;
+    }
+    case 'output': {
+      const line = evalIn(s, s.expr, ctx, true).map(pyStr).join(' ');
+      ctx.out.push(line); yield { id: s.id, msg: `printed: ${line}`, ctx, printed: true }; break;
+    }
+    case 'if': {
+      const c = truthy(evalIn(s, s.cond, ctx));
+      yield { id: s.id, msg: `${s.cond}  →  ${c ? 'True' : 'False'}`, branch: c, ctx };
+      yield* execList(c ? s.yes : s.no, ctx); break;
+    }
+    case 'while': {
+      for (;;) {
+        const c = truthy(evalIn(s, s.cond, ctx));
+        yield { id: s.id, msg: `${s.cond}  →  ${c ? 'True, so run the loop body' : 'False, so leave the loop'}`, branch: c, ctx };
+        if (!c) break;
+        yield* execList(s.body, ctx); tick(ctx);
+      }
+      break;
+    }
+    case 'return': {
+      const v = evalIn(s, s.expr, ctx);
+      yield { id: s.id, msg: `return ${repr(v)}`, ctx }; throw new ReturnSignal(v);
+    }
+  }
+}
+function* runProgram(prog, args) {
+  const ctx = { env: new Map(), steps: 0, out: [] };
+  prog.params.forEach((p, i) => ctx.env.set(p, args[i]));
+  yield { id: 'start', msg: `call ${prog.name}(${args.map(repr).join(', ')})`, ctx };
+  let result = null, returned = false;
+  try { yield* execList(prog.body, ctx); }
+  catch (e) { if (e instanceof ReturnSignal) { result = e.v; returned = true; } else throw e; }
+  yield {
+    id: 'end', ctx, done: true, result,
+    msg: returned ? `${prog.name} returned ${repr(result)}` : `reached the end without a Return block, so ${prog.name} returned None`,
+  };
+}
+function runToEnd(prog, args) {
+  const gen = runProgram(prog, args); let last = null;
+  try { for (const st of gen) last = st; return { result: last.result, out: last.ctx.out }; }
+  catch (e) { if (!(e instanceof PyError)) throw e; return { error: e }; }
+}
+
+// ---------- Python generation ----------
+function toPython(prog) {
+  const lines = [{ text: `def ${prog.name}(${prog.params.join(', ')}):`, id: 'start' }];
+  const pad = d => '    '.repeat(d);
+  function list(l, d) { if (!l.length) { lines.push({ text: pad(d) + 'pass' }); return; } l.forEach(s => stmt(s, d)); }
+  function stmt(s, d) {
+    switch (s.t) {
+      case 'assign': lines.push({ text: `${pad(d)}${s.target} = ${s.expr}`, id: s.id }); break;
+      case 'output': lines.push({ text: `${pad(d)}print(${s.expr})`, id: s.id }); break;
+      case 'return': lines.push({ text: `${pad(d)}return ${s.expr}`, id: s.id }); break;
+      case 'while': lines.push({ text: `${pad(d)}while ${s.cond}:`, id: s.id }); list(s.body, d + 1); break;
+      case 'if': {
+        lines.push({ text: `${pad(d)}if ${s.cond}:`, id: s.id }); list(s.yes, d + 1);
+        let no = s.no;
+        while (no.length === 1 && no[0].t === 'if') { lines.push({ text: `${pad(d)}elif ${no[0].cond}:`, id: no[0].id }); list(no[0].yes, d + 1); no = no[0].no; }
+        if (no.length) { lines.push({ text: `${pad(d)}else:` }); list(no, d + 1); }
+        break;
+      }
+    }
+  }
+  list(prog.body, 1);
+  return lines;
+}
+const PY_RE = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(def|if|elif|else|while|return|and|or|not|pass)\b|\b(True|False|None)\b|\b(\d+\.?\d*(?:[eE][+-]?\d+)?)\b|\b(print|abs|len|int|float|str|round|min|max|bool)\b(?=\()/g;
+function hlPy(line) {
+  let out = '', last = 0;
+  line.replace(PY_RE, (m, s, kw, c, num, bi, off) => {
+    out += esc(line.slice(last, off));
+    const cls = s ? 's' : kw ? 'k' : c ? 'c' : num ? 'n' : 'b';
+    out += `<span class="py-${cls}">${esc(m)}</span>`; last = off + m.length; return m;
+  });
+  return out + esc(line.slice(last));
+}
+
+// ---------- flowchart layout + SVG ----------
+const C = { BH: 40, DH: 58, GAP: 34, GAP_VIEW: 34, GAP_EDIT: 60, BR: 18, PADX: 18, MINW: 104 };
+const FONT_FAMILY = 'Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace';
+const PAL_LIGHT = {
+  line: '#6b7280', text: '#1d2127', sub: '#6b7280', bg: '#ffffff',
+  term: ['#e7efff', '#3567c9'], assign: ['#fff6dc', '#c18a00'], output: ['#e6f6ec', '#2b8a52'],
+  ifc: ['#fde9ee', '#c23c62'], whilec: ['#efe8fd', '#6f49c0'], ret: ['#e7efff', '#3567c9'],
+  active: '#f59e0b', activeFill: '#fff1bf', error: '#dc2626', errorFill: '#fde2e2', plusFill: '#ffffff', plusStroke: '#8e96a3',
+};
+const PAL_DARK = {
+  line: '#8d96a3', text: '#ecebe7', sub: '#a3abb6', bg: '#1c1f24',
+  term: ['#1d2c4a', '#7aa2ff'], assign: ['#3a2f12', '#e0b43c'], output: ['#15331f', '#5ccb8b'],
+  ifc: ['#3d1a25', '#f07aa0'], whilec: ['#2a2145', '#ab8cf5'], ret: ['#1d2c4a', '#7aa2ff'],
+  active: '#fbbf24', activeFill: '#4a3a10', error: '#ff6b6b', errorFill: '#4a1c1f', plusFill: '#23272d', plusStroke: '#8d96a3',
+};
+const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const livePal = () => (darkMQ && darkMQ.matches ? PAL_DARK : PAL_LIGHT);
+let measureCtx = null;
+function measure(t) {
+  if (!measureCtx) { measureCtx = document.createElement('canvas').getContext('2d'); }
+  measureCtx.font = `13px ${FONT_FAMILY}`;
+  return measureCtx.measureText(t).width;
+}
+function label(s) {
+  switch (s.t) {
+    case 'assign': return `${s.target} = ${s.expr}`;
+    case 'output': return `print(${s.expr})`;
+    case 'return': return `return ${s.expr}`;
+    case 'if': return s.cond;
+    case 'while': return `while ${s.cond}`;
+  }
+}
+const blockW = t => Math.max(C.MINW, measure(t) + 2 * C.PADX);
+const diamondW = t => Math.max(124, (measure(t) + 24) / 0.72);
+function layList(list) {
+  const items = list.map(layStmt);
+  let L = 12, R = 12, h = C.GAP * (list.length + 1);
+  for (const it of items) { L = Math.max(L, it.L); R = Math.max(R, it.R); h += it.h; }
+  return { L, R, h, items, list };
+}
+function layStmt(s) {
+  if (s.t === 'if') {
+    const dw = diamondW(label(s)), y = layList(s.yes), n = layList(s.no);
+    const ay = Math.max(y.R + 26, dw / 2 + C.BR), an = Math.max(n.L + 26, dw / 2 + C.BR);
+    return { s, dw, y, n, ay, an, L: ay + y.L, R: an + n.R, h: C.DH / 2 + Math.max(y.h, n.h) + 24 };
+  }
+  if (s.t === 'while') {
+    const dw = diamondW(label(s)), b = layList(s.body);
+    const lw = Math.max(b.L, dw / 2) + 28, rw = Math.max(b.R, dw / 2) + 28;
+    return { s, dw, b, lw, rw, L: lw + 4, R: rw + 4, h: C.DH + b.h + 30 };
+  }
+  const w = blockW(label(s));
+  return { s, w, L: w / 2, R: w / 2, h: C.BH };
+}
+function svgText(x, y, t, P, extra = '') {
+  return `<text x="${x}" y="${y}" fill="${P.text}" font-family='${FONT_FAMILY}' font-size="13" text-anchor="middle" dominant-baseline="central" ${extra}>${esc(t)}</text>`;
+}
+function smallText(x, y, t, fill, anchor, bold) {
+  return `<text x="${x}" y="${y}" fill="${fill}" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="${bold ? 700 : 500}" text-anchor="${anchor}">${esc(t)}</text>`;
+}
+function svgRender(prog, o) {
+  const P = o.pal; const out = []; o.lists = [];
+  const line = (x1, y1, x2, y2, arrow) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P.line}" stroke-width="1.6"${arrow ? ` marker-end="url(#ar-${o.uid})"` : ''}/>`;
+  const poly = (pts, arrow) =>
+    `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${P.line}" stroke-width="1.6" stroke-linejoin="round"${arrow ? ` marker-end="url(#ar-${o.uid})"` : ''}/>`;
+  function style(kind, id) {
+    let [fill, stroke] = P[kind]; let sw = 1.6;
+    if (o.errorId === id) { fill = P.errorFill; stroke = P.error; sw = 3; }
+    else if (o.active === id) { fill = P.activeFill; stroke = P.active; sw = 3; }
+    return `fill="${fill}" stroke="${stroke}" stroke-width="${sw}"`;
+  }
+  const editing = o.editable && !o.exporting;
+  C.GAP = editing ? C.GAP_EDIT : C.GAP_VIEW; C.BR = editing ? 28 : 18;
+  const open = (id, can, text) => can
+    ? `<g class="blk" data-edit="${id}" tabindex="0" role="button" aria-label="Edit block: ${esc(text || '')}"${o.active === id ? ' data-active="1"' : ''}><title>Click to edit</title>`
+    : `<g${o.active === id || o.errorId === id ? ' data-active="1"' : ''}>`;
+  function connector(x, y1, y2, li, idx, arrow) {
+    out.push(line(x, y1, x, y2, arrow));
+    if (editing) {
+      const hh = (y2 - y1) / 2 - 11;
+      out.push(`<g class="plus" data-list="${li}" data-idx="${idx}" tabindex="0" role="button" aria-label="Add a block here" transform="translate(${x},${(y1 + y2) / 2})"><title>Add a block here</title>` +
+        `<rect class="hit" x="-24" y="${-hh}" width="48" height="${2 * hh}" rx="8"/>` +
+        `<circle class="dot" r="7"/>` +
+        `<path class="bar" d="M-4 0H4M0 -4V4"/></g>`);
+    }
+  }
+  function drawList(lay, cx, y, lastArrow) {
+    const li = o.lists.push(lay.list) - 1; let yy = y;
+    for (let i = 0; i <= lay.items.length; i++) {
+      const hasNext = i < lay.items.length;
+      connector(cx, yy, yy + C.GAP, li, i, hasNext || lastArrow);
+      yy += C.GAP;
+      if (hasNext) { drawStmt(lay.items[i], cx, yy); yy += lay.items[i].h; }
+    }
+    return yy;
+  }
+  function branchLabels(s, tx, ty, fx, fy, fAnchor) {
+    const act = o.active === s.id && typeof o.branch === 'boolean';
+    const tOn = act && o.branch, fOn = act && !o.branch;
+    out.push(smallText(tx, ty, 'True', tOn ? P.active : P.sub, s.t === 'if' ? 'end' : 'start', tOn));
+    out.push(smallText(fx, fy, 'False', fOn ? P.active : P.sub, fAnchor, fOn));
+  }
+  function diamond(s, cx, y, dw, kind) {
+    const yc = y + C.DH / 2;
+    out.push(open(s.id, o.editable, label(s)) +
+      `<polygon points="${cx},${y} ${cx + dw / 2},${yc} ${cx},${y + C.DH} ${cx - dw / 2},${yc}" ${style(kind, s.id)} stroke-linejoin="round"/>` +
+      svgText(cx, yc, label(s), P) + '</g>');
+  }
+  function drawStmt(it, cx, y) {
+    const s = it.s;
+    if (s.t === 'if') {
+      const yc = y + C.DH / 2, xl = cx - it.ay, xr = cx + it.an, dw = it.dw;
+      out.push(line(cx - dw / 2, yc, xl, yc), line(cx + dw / 2, yc, xr, yc));
+      const ey = drawList(it.y, xl, yc, false), en = drawList(it.n, xr, yc, false);
+      const my = yc + Math.max(it.y.h, it.n.h) + 14;
+      out.push(poly([[xl, ey], [xl, my], [cx, my]]), poly([[xr, en], [xr, my], [cx, my]]));
+      out.push(`<circle cx="${cx}" cy="${my}" r="3.5" fill="${P.line}"/>`, line(cx, my, cx, y + it.h));
+      diamond(s, cx, y, dw, 'ifc');
+      branchLabels(s, cx - dw / 2 - 6, yc - 7, cx + dw / 2 + 6, yc - 7, 'start');
+      return;
+    }
+    if (s.t === 'while') {
+      const yc = y + C.DH / 2, bt = y + C.DH, dw = it.dw;
+      const eb = drawList(it.b, cx, bt, false);
+      const lx = cx - it.lw, rx = cx + it.rw;
+      out.push(poly([[cx, eb], [cx, eb + 12], [lx, eb + 12], [lx, yc], [cx - dw / 2 - 1, yc]], true));
+      out.push(poly([[cx + dw / 2, yc], [rx, yc], [rx, eb + 24], [cx, eb + 24]]), line(cx, eb + 24, cx, y + it.h));
+      diamond(s, cx, y, dw, 'whilec');
+      branchLabels(s, cx + 8, bt + 14, cx + dw / 2 + 6, yc - 7, 'start');
+      return;
+    }
+    const w = it.w, x = cx - w / 2, lab = label(s);
+    let shape;
+    if (s.t === 'assign') shape = `<rect x="${x}" y="${y}" width="${w}" height="${C.BH}" rx="3" ${style('assign', s.id)}/>`;
+    else if (s.t === 'output') { const k = 12; shape = `<polygon points="${x + k},${y} ${x + w + k / 2},${y} ${x + w - k},${y + C.BH} ${x - k / 2},${y + C.BH}" ${style('output', s.id)} stroke-linejoin="round"/>`; }
+    else shape = `<rect x="${x}" y="${y}" width="${w}" height="${C.BH}" rx="${C.BH / 2}" ${style('ret', s.id)}/><rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${C.BH - 8}" rx="${C.BH / 2 - 4}" fill="none" stroke="${P.ret[1]}" stroke-width="1" opacity=".55"/>`;
+    out.push(open(s.id, o.editable, label(s)) + shape + svgText(cx, y + C.BH / 2, lab, P) + '</g>');
+  }
+  function term(id, cx, y, w, text, can) {
+    out.push(open(id, can, text) + `<rect x="${cx - w / 2}" y="${y}" width="${w}" height="${C.BH}" rx="${C.BH / 2}" ${style('term', id)}/>` + svgText(cx, y + C.BH / 2, text, P, id === 'start' ? 'font-weight="700"' : '') + '</g>');
+  }
+
+  const startLabel = `def ${prog.name}(${prog.params.join(', ')}):`;
+  const sw = blockW(startLabel) + 8, ew = blockW('end');
+  const lay = layList(prog.body);
+  const headW = o.header ? measure(o.header) + 40 : 0;
+  let L = Math.max(lay.L, sw / 2, ew / 2) + 26, R = Math.max(lay.R, sw / 2, ew / 2) + 26;
+  if (L + R < headW) R = headW - L;
+  const headH = o.header ? 36 : 0;
+  const W = Math.ceil(L + R), H = Math.ceil(headH + 14 + C.BH + lay.h + C.BH + 16);
+  const cx = L; let y = headH + 14;
+  if (o.header) out.push(`<text x="16" y="24" fill="${P.text}" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">${esc(o.header)}</text>`);
+  term('start', cx, y, sw, startLabel, !!o.editSig); y += C.BH;
+  y = drawList(lay, cx, y, true);
+  term('end', cx, y, ew, 'end', false);
+  const defs = `<defs><marker id="ar-${o.uid}" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="${P.line}"/></marker></defs>`;
+  const bg = o.exporting ? `<rect width="100%" height="100%" fill="${P.bg}"/>` : '';
+  return {
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Flowchart of ${esc(prog.name)}">${defs}${bg}${out.join('')}</svg>`,
+    W, H, lists: o.lists,
+  };
+}
+
+// ---------- block editor dialog ----------
+const KIND_INFO = {
+  assign: { title: 'Assign block', help: 'Calculate a value and store it in a variable. The right side is worked out first.', fields: [
+    { k: 'target', label: 'Variable name', ph: 'total', kind: 'ident' },
+    { k: 'expr', label: 'Value (an expression)', ph: 'price * qty', kind: 'expr' }] },
+  output: { title: 'Print block', help: 'Show values in the Output tab. Use it to check your work. The test only sees what you return.', fields: [
+    { k: 'expr', label: 'What to print (separate several values with commas)', ph: '"total is", total', kind: 'list' }] },
+  if: { title: 'If block (decision)', help: 'A question with a True / False answer. The left path runs when it is True, the right path when it is False.', fields: [
+    { k: 'cond', label: 'Condition', ph: 'score >= 80', kind: 'expr' }] },
+  while: { title: 'While block (loop)', help: 'While the condition is True, run the blocks below it, then ask again.', fields: [
+    { k: 'cond', label: 'Keep looping while this is True', ph: 'i <= n', kind: 'expr' }] },
+  return: { title: 'Return block', help: 'Send the answer back to the caller. The function stops here.', fields: [
+    { k: 'expr', label: 'Value to send back', ph: 'total', kind: 'expr' }] },
+  sig: { title: 'Function', help: 'The name of the function and its parameters (the values it gets from the caller).', fields: [
+    { k: 'name', label: 'Function name', ph: 'grade', kind: 'ident' },
+    { k: 'params', label: 'Parameters (separate with commas, can be empty)', ph: 'score', kind: 'params' }] },
+};
+const Editor = {
+  dlg: null, cfg: null, armed: false,
+  init() {
+    this.dlg = $('#ed');
+    $('#ed-cancel').addEventListener('click', () => this.close());
+    $('#ed-del').addEventListener('click', () => this.del());
+    this.dlg.querySelector('form').addEventListener('submit', e => { e.preventDefault(); this.save(); });
+    this.dlg.addEventListener('input', () => this.validate(false));
+  },
+  open(kind, values, onSave, onDelete, insideCount) {
+    const info = KIND_INFO[kind];
+    this.cfg = { kind, info, onSave, onDelete, insideCount }; this.armed = false;
+    $('#ed-title').textContent = info.title; $('#ed-help').textContent = info.help;
+    $('#ed-fields').innerHTML = info.fields.map(f => `<label for="ed-${f.k}">${esc(f.label)}</label>
+      <input id="ed-${f.k}" data-k="${f.k}" autocomplete="off" spellcheck="false" placeholder="${esc(f.ph)}" value="${esc(values[f.k] ?? '')}">
+      <div class="ferr" id="ed-err-${f.k}"></div>`).join('');
+    const del = $('#ed-del'); del.hidden = !onDelete; del.textContent = 'Delete block';
+    this.validate(false);
+    if (typeof this.dlg.showModal === 'function') this.dlg.showModal(); else this.dlg.setAttribute('open', '');
+    const first = this.dlg.querySelector('input'); if (first) { first.focus(); first.select(); }
+  },
+  close() { if (this.dlg.open) this.dlg.close(); this.cfg = null; },
+  read() { const v = {}; this.dlg.querySelectorAll('#ed-fields input').forEach(i => v[i.dataset.k] = i.value.trim()); return v; },
+  validate(strict) {
+    if (!this.cfg) return null;
+    const v = this.read(); let ok = true;
+    for (const f of this.cfg.info.fields) {
+      let err = null; const val = v[f.k];
+      if (f.kind === 'ident') err = val ? checkIdent(val, 'The name') : (strict ? 'Type a name.' : null);
+      else if (f.kind === 'params') {
+        const ps = val ? val.split(',').map(x => x.trim()) : [];
+        for (const p of ps) { err = p ? checkIdent(p, 'Each parameter') : 'There is an empty parameter between two commas.'; if (err) break; }
+        if (!err && new Set(ps).size !== ps.length) err = 'Two parameters have the same name.';
+        if (!err && ps.length > 6) err = 'Use at most 6 parameters.';
+      } else if (val) { try { f.kind === 'list' ? parseExprList(val) : parseExpr(val); } catch (e) { err = e.message; } }
+      else if (strict) err = 'This cannot be empty. (Type ??? if you want to fill it in later.)';
+      const box = $('#ed-err-' + f.k); if (box) box.textContent = err || '';
+      const inp = $('#ed-' + f.k); if (inp) inp.classList.toggle('bad', !!err);
+      if (err) ok = false;
+    }
+    const k = this.cfg.kind;
+    const preview = k === 'sig' ? `def ${v.name || '…'}(${v.params ? v.params.split(',').map(x => x.trim()).join(', ') : ''}):`
+      : k === 'assign' ? `${v.target || '…'} = ${v.expr || '…'}` : k === 'output' ? `print(${v.expr || '…'})`
+      : k === 'return' ? `return ${v.expr || '…'}` : k === 'if' ? `if ${v.cond || '…'}:` : `while ${v.cond || '…'}:`;
+    $('#ed-prev').innerHTML = `Python: <code>${esc(preview)}</code>`;
+    return ok ? v : null;
+  },
+  save() { const v = this.validate(true); if (!v) return; const cb = this.cfg.onSave; this.close(); cb(v); },
+  del() {
+    const n = this.cfg.insideCount || 0;
+    if (n > 0 && !this.armed) { this.armed = true; $('#ed-del').textContent = `Delete it and ${n} block${n === 1 ? '' : 's'} inside?`; return; }
+    const cb = this.cfg.onDelete; this.close(); cb();
+  },
+};
+const AddMenu = {
+  el: null, cb: null,
+  init() {
+    this.el = $('#addmenu');
+    this.el.addEventListener('click', e => { const b = e.target.closest('button[data-type]'); if (b) { const cb = this.cb; this.hide(); cb(b.dataset.type); } });
+    document.addEventListener('mousedown', e => { if (!this.el.hidden && !this.el.contains(e.target)) this.hide(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') this.hide(); });
+  },
+  show(evt, cb) {
+    this.cb = cb; this.el.hidden = false;
+    const w = this.el.offsetWidth, h = this.el.offsetHeight;
+    const x = Math.min(Math.max(8, evt.clientX + 12), window.innerWidth - w - 8);
+    const y = Math.min(Math.max(8, evt.clientY - 20), window.innerHeight - h - 8);
+    this.el.style.left = x + 'px'; this.el.style.top = y + 'px';
+    const first = this.el.querySelector('button'); if (first) first.focus();
+  },
+  hide() { this.el.hidden = true; this.cb = null; },
+};
+function newStmt(kind, v) {
+  const s = kind === 'assign' ? { t: 'assign', target: v.target, expr: v.expr }
+    : kind === 'output' ? { t: 'output', expr: v.expr } : kind === 'return' ? { t: 'return', expr: v.expr }
+    : kind === 'if' ? { t: 'if', cond: v.cond, yes: [], no: [] } : { t: 'while', cond: v.cond, body: [] };
+  s.id = 'b' + (++idCounter); return s;
+}
+function looseEq(exp, got) {
+  if (isBool(exp)) return isBool(got) && got === exp;
+  if (isStr(exp)) return isStr(got) && got === exp;
+  if (exp === null) return got === null;
+  if (!isNum(got) || isBool(got)) return false;
+  if (!isFloat(exp) && !isFloat(got)) return toInt(exp) === toInt(got);
+  const e = toFloat(exp), g = toFloat(got);
+  return Math.abs(e - g) <= 1e-9 * Math.max(1, Math.abs(e));
+}
+function errText(e) { return e instanceof PyError ? `${e.kind}: ${e.message}` : 'Something went wrong inside Flowchart Lab: ' + e.message; }
+
+// ---------- workbench: chart + run controls + side panel ----------
+let wbCount = 0;
+const DELAYS = [0, 900, 520, 260, 90];
+class Workbench {
+  constructor(host, cfg) {
+    this.cfg = Object.assign({ editable: false, editSig: false, python: 'show', args: [], tests: null }, cfg);
+    this.prog = withIds(clone(this.cfg.program));
+    this.uid = 'w' + (++wbCount); this.hist = []; this.zoom = 1; this.note = null; this.state = null; this.timer = null; this.tab = 'vars';
+    this.pyShown = this.cfg.python === 'show'; this.argText = {}; this.argErr = null; this.testsDone = null;
+    this.prog.params.forEach((p, i) => { this.argText[p] = this.cfg.args[i] ?? ''; });
+    this.wide = this.cfg.layout === 'wide'; if (this.wide) this.pyShown = true; this.tab = 'out';
+    this.el = document.createElement('div'); this.el.className = 'wb ' + (this.wide ? 'wb-wide' : 'wb-inline');
+    const status = '<div class="wb-status" aria-live="polite"></div>';
+    const ctrl = `<div class="wb-ctrl" role="group" aria-label="Run controls">
+          <button type="button" class="btn primary" data-a="run">Run</button>
+          <button type="button" class="btn" data-a="step">Step</button>
+          <button type="button" class="btn" data-a="reset">Reset</button>
+          <label class="speed">Speed <input type="range" min="1" max="5" value="3" data-a="speed" aria-label="Run speed"></label>
+          ${this.wide ? status : ''}</div>`;
+    const vars = '<section class="wb-vars" aria-label="Variables"><h4 class="wb-h">Variables</h4><div class="vars-body"></div></section>';
+    const side = this.wide
+      ? `<div class="wb-side">${vars}<section class="wb-out" aria-label="Output"><h4 class="wb-h">Output</h4><div class="out-body"></div></section></div>`
+      : `<div class="wb-side">${vars}<div class="tabs" role="tablist">
+          <button type="button" data-tab="out" class="on">Output</button><button type="button" data-tab="py">Python</button>
+        </div><div class="tab-body"></div></div>`;
+    this.el.innerHTML = `
+      <div class="wb-bar"><div class="wb-call"></div></div>
+      <div class="wb-main"><div class="wb-left"><div class="wb-stage">
+        ${this.cfg.editable ? `<div class="wb-tools" role="toolbar" aria-label="Flowchart tools">
+          <button type="button" class="btn" data-a="undo" disabled title="Undo the last change">Undo</button><span class="sep"></span>
+          <button type="button" class="btn" data-a="zout" title="Zoom out" aria-label="Zoom out">−</button><span class="zl" aria-live="polite">100%</span>
+          <button type="button" class="btn" data-a="zin" title="Zoom in" aria-label="Zoom in">+</button>
+          <button type="button" class="btn" data-a="fit" title="Fit the whole flowchart">Fit</button></div>` : ''}
+        <div class="wb-chart${this.cfg.editable ? ' has-tools' : ''}"></div></div>
+        ${ctrl}${this.wide ? '' : status}</div>
+        ${side}</div>
+      ${this.wide ? '<details class="wb-py"><summary>Python code <span class="muted">· try writing it yourself first, then open this to compare</span></summary><div class="py-body"></div></details>' : ''}
+      ${this.cfg.tests ? '<div class="wb-tests"><button type="button" class="btn primary" data-a="check">Check my flowchart</button><span class="tsum"></span><ul class="tlist"></ul></div>' : ''}`;
+    host.appendChild(this.el);
+    this.q = s => this.el.querySelector(s);
+    this.el.addEventListener('click', e => this.onClick(e));
+    this.el.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.plus,[data-edit]') && this.el.querySelector('.wb-chart').contains(e.target)) {
+        e.preventDefault(); this.onClick(e);
+      }
+    });
+    this.buildCall(); this.refresh();
+  }
+  onClick(e) {
+    const a = e.target.closest('button[data-a]');
+    if (a) {
+      const act = a.dataset.a;
+      if (act === 'run') this.run(); else if (act === 'step') { this.stopTimer(); this.stepCore(); this.refresh(); }
+      else if (act === 'reset') this.reset(); else if (act === 'undo') this.undo(); else if (act === 'check') this.check();
+      else if (act === 'zin') this.setZoom(this.zoom + 0.1); else if (act === 'zout') this.setZoom(this.zoom - 0.1);
+      else if (act === 'fit') this.fit();
+      else if (act === 'copy') { const t = toPython(this.prog).map(l => l.text).join('\n'); try { navigator.clipboard.writeText(t); a.textContent = 'Copied'; } catch (err) { /* ignore */ } }
+      else if (act === 'showpy') { this.pyShown = true; this.renderSide(); }
+      else if (act === 'hidepy') { this.pyShown = false; this.renderSide(); }
+      return;
+    }
+    const tab = e.target.closest('[data-tab]');
+    if (tab) { this.tab = tab.dataset.tab; this.renderSide(); return; }
+    const plus = e.target.closest('.plus');
+    const blk = !plus && e.target.closest('[data-edit]');
+    if ((plus || blk) && this.isRunning()) { this.note = 'The flowchart is running. Press Reset to change it.'; this.renderStatus(); return; }
+    if (plus && this.cfg.editable) {
+      const list = this.lists[+plus.dataset.list], idx = +plus.dataset.idx;
+      let pos = e;
+      if (e.clientX === undefined || (e.clientX === 0 && e.clientY === 0)) { const r = plus.getBoundingClientRect(); pos = { clientX: r.right, clientY: r.top + r.height / 2 }; }
+      AddMenu.show(pos, kind => this.addBlock(list, idx, kind)); return;
+    }
+    if (blk) this.editBlock(blk.dataset.edit);
+  }
+  buildCall() {
+    const box = this.q('.wb-call');
+    const ps = this.prog.params;
+    const args = ps.map((p, i) => `<span class="argbox"><span class="pn">${esc(p)}</span><input data-p="${esc(p)}" value="${esc(this.argText[p] ?? '')}" spellcheck="false" aria-label="value for ${esc(p)}"></span>${i < ps.length - 1 ? ',' : ''}`).join(' ');
+    box.innerHTML = `<span class="muted" style="font-family:var(--sans);font-size:13px">Call</span> <span class="fn">${esc(this.prog.name)}</span>(${args})`;
+    box.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { this.argText[inp.dataset.p] = inp.value; if (this.state) this.reset(); }));
+  }
+  readArgs() {
+    const vals = [];
+    for (const p of this.prog.params) {
+      const t = (this.argText[p] ?? '').trim();
+      if (!t) { this.argErr = `Type a value for ${p} first (for example 5, 2.5 or "text").`; return null; }
+      try { vals.push(evalLiteral(t)); } catch (e) { this.argErr = `The value for ${p} is not valid: ${e.message}`; return null; }
+    }
+    this.argErr = null; return vals;
+  }
+  stepCore() {
+    if (this.state && (this.state.done || this.state.error)) return;
+    if (!this.state) { const args = this.readArgs(); if (!args) return; this.state = { gen: runProgram(this.prog, args), last: null, ctx: null }; }
+    try {
+      const r = this.state.gen.next();
+      if (r.done) this.state.done = true;
+      else { this.state.last = r.value; this.state.ctx = r.value.ctx; if (r.value.done) { this.state.done = true; this.state.result = r.value.result; } }
+    } catch (e) { this.state.error = e; if (!(e instanceof PyError)) console.error(e); }
+  }
+  run() {
+    if (this.timer) { this.stopTimer(); this.refresh(); return; }
+    if (this.state && (this.state.done || this.state.error)) this.state = null;
+    const sp = +this.q('[data-a=speed]').value;
+    if (sp >= 5) {
+      do { this.stepCore(); } while (this.state && !this.state.done && !this.state.error);
+      this.refresh(); return;
+    }
+    this.stepCore();
+    if (!this.state || this.state.done || this.state.error) { this.refresh(); return; }
+    this.timer = setInterval(() => {
+      this.stepCore();
+      if (!this.state || this.state.done || this.state.error) this.stopTimer();
+      this.refresh();
+    }, DELAYS[sp]);
+    this.refresh();
+  }
+  isRunning() { const st = this.state; return !!st && !st.done && !st.error; }
+  stopTimer() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+  reset() { this.stopTimer(); this.state = null; this.argErr = null; this.refresh(); }
+  refresh() { this.note = null; this.el.classList.toggle('running', this.isRunning()); this.draw(); this.renderSide(); this.renderStatus(); this.renderButtons(); }
+  applyZoom() {
+    const svg = this.q('.wb-chart svg'); if (!svg) return;
+    svg.style.width = Math.round(this.svgW * this.zoom) + 'px'; svg.style.height = Math.round(this.svgH * this.zoom) + 'px';
+    const zl = this.q('.zl'); if (zl) zl.textContent = Math.round(this.zoom * 100) + '%';
+    const zi = this.q('[data-a=zin]'), zo = this.q('[data-a=zout]');
+    if (zi) zi.disabled = this.zoom >= 1.6 - 1e-9; if (zo) zo.disabled = this.zoom <= 0.3 + 1e-9;
+  }
+  setZoom(z) { this.zoom = Math.min(1.6, Math.max(0.3, Math.round(z * 10) / 10)); this.applyZoom(); }
+  fit() {
+    const chart = this.q('.wb-chart'); const cs = getComputedStyle(chart);
+    const w = chart.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+    this.zoom = Math.min(1, Math.max(0.3, Math.floor((w / this.svgW) * 100) / 100)); this.applyZoom();
+    chart.scrollLeft = 0;
+  }
+  draw() {
+    const st = this.state;
+    const errorId = st && st.error ? st.error.blockId || null : null;
+    const active = st && st.last && !errorId ? st.last.id : null;
+    const r = svgRender(this.prog, { pal: livePal(), uid: this.uid, editable: this.cfg.editable, editSig: this.cfg.editSig, active, errorId, branch: st && st.last ? st.last.branch : undefined });
+    this.lists = r.lists; this.svgW = r.W; this.svgH = r.H;
+    const chart = this.q('.wb-chart'); chart.innerHTML = r.svg; this.applyZoom();
+    const act = chart.querySelector('[data-active]');
+    if (act) {
+      const b = act.getBoundingClientRect(), c = chart.getBoundingClientRect();
+      if (b.top < c.top || b.bottom > c.bottom) chart.scrollTop += b.top - c.top - c.height / 3;
+      if (b.left < c.left || b.right > c.right) chart.scrollLeft += b.left - c.left - c.width / 3;
+    }
+  }
+  renderSide() {
+    const st = this.state; const ctx = st && st.ctx;
+    let vh;
+    if (!ctx) vh = '<p class="muted">Press <b>Step</b> to run one block at a time, or <b>Run</b> to run it all. The variables appear here.</p>';
+    else {
+      const changed = st.last && st.last.changed;
+      const rows = [...ctx.env.entries()].map(([k, v]) => `<tr class="${k === changed ? 'chg' : ''}"><td>${esc(k)}</td><td>${esc(repr(v))}</td><td class="ty">${typeName(v)}</td></tr>`).join('');
+      vh = `<table class="vars"><thead><tr><th>Name</th><th>Value</th><th>Type</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="muted">No variables yet.</td></tr>'}</tbody></table>`;
+    }
+    this.q('.vars-body').innerHTML = vh;
+    const outHtml = ctx && ctx.out.length ? `<pre class="outbox">${esc(ctx.out.join('\n'))}</pre>` : '<p class="muted">Nothing printed yet. Print blocks show their values here.</p>';
+    const pyHtml = () => {
+      if (!this.pyShown) return '<div class="pyhidden"><p><b>Python is hidden.</b> Write the Python yourself first, one line per block. Then compare.</p><button type="button" class="btn" data-a="showpy">Show Python</button></div>';
+      const aid = st && st.last ? st.last.id : null;
+      const lines = toPython(this.prog).map(l => `<span class="ln${aid && l.id === aid ? ' on' : ''}">${hlPy(l.text) || ' '}</span>`).join('');
+      return `<pre class="pycode">${lines}</pre><div class="under"><button type="button" class="btn" data-a="copy">Copy</button>${this.cfg.python === 'hide' && !this.wide ? '<button type="button" class="btn ghost" data-a="hidepy">Hide</button>' : ''}</div>`;
+    };
+    if (this.wide) { this.q('.out-body').innerHTML = outHtml; this.q('.py-body').innerHTML = pyHtml(); return; }
+    this.el.querySelectorAll('.tabs button').forEach(b => { const on = b.dataset.tab === this.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    this.q('.tab-body').innerHTML = this.tab === 'out' ? outHtml : pyHtml();
+  }
+  renderStatus() {
+    const box = this.q('.wb-status'); const st = this.state;
+    box.className = 'wb-status';
+    if (this.note) { box.classList.add('note'); box.innerHTML = `<span class="lbl">Running</span><span class="hint" style="color:inherit">${esc(this.note)}</span>`; return; }
+    if (this.argErr) { box.classList.add('err'); box.innerHTML = `<span class="lbl">Check the values</span>${esc(this.argErr)}`; return; }
+    if (!st) {
+      box.innerHTML = this.cfg.editable
+        ? '<span class="hint">Ready. Click a block to change it. Click <b>+</b> on an arrow to add a block there.</span>'
+        : '<span class="hint">Ready.</span>';
+      return;
+    }
+    if (st.error) { box.classList.add('err'); box.innerHTML = `<span class="lbl">Error</span>${esc(errText(st.error))}`; return; }
+    if (st.done) { box.classList.add('done'); box.innerHTML = `<span class="lbl">Done</span>${esc(st.last ? st.last.msg : '')}`; return; }
+    box.innerHTML = `<span class="lbl">Step ${st.ctx ? st.ctx.steps : 0}</span>${esc(st.last ? st.last.msg : '')}`;
+  }
+  renderButtons() {
+    const st = this.state; const over = st && (st.done || st.error);
+    this.q('[data-a=step]').disabled = !!over || !!this.timer;
+    this.q('[data-a=run]').textContent = this.timer ? 'Pause' : (over ? 'Run again' : (st ? 'Continue' : 'Run'));
+    const u = this.q('[data-a=undo]'); if (u) u.disabled = !this.hist.length;
+  }
+  mutate(fn) {
+    this.hist.push(JSON.stringify(stripIds(this.prog))); if (this.hist.length > 60) this.hist.shift();
+    fn(); this.afterChange();
+  }
+  afterChange() {
+    this.stopTimer(); this.state = null; this.argErr = null; this.testsDone = null;
+    const tl = this.q('.tlist'); if (tl) { tl.innerHTML = ''; this.q('.tsum').textContent = ''; }
+    this.buildCall(); this.refresh();
+    if (this.cfg.onChange) this.cfg.onChange(this.prog);
+  }
+  undo() { if (!this.hist.length) return; this.prog = withIds(JSON.parse(this.hist.pop())); this.afterChange(); }
+  setProgram(p) { this.mutate(() => { this.prog = withIds(clone(p)); this.prog.params.forEach(x => { if (!(x in this.argText)) this.argText[x] = ''; }); }); }
+  addBlock(list, idx, kind) { Editor.open(kind, {}, v => this.mutate(() => list.splice(idx, 0, newStmt(kind, v)))); }
+  editBlock(id) {
+    if (id === 'start') {
+      if (!this.cfg.editSig) return;
+      Editor.open('sig', { name: this.prog.name, params: this.prog.params.join(', ') }, v => this.mutate(() => {
+        this.prog.name = v.name; this.prog.params = v.params ? v.params.split(',').map(x => x.trim()) : [];
+        this.prog.params.forEach(x => { if (!(x in this.argText)) this.argText[x] = ''; });
+      }));
+      return;
+    }
+    if (!this.cfg.editable) return;
+    const f = findStmt(this.prog.body, id); if (!f) return;
+    const s = f.s;
+    const vals = s.t === 'assign' ? { target: s.target, expr: s.expr } : (s.t === 'if' || s.t === 'while') ? { cond: s.cond } : { expr: s.expr };
+    Editor.open(s.t, vals, v => this.mutate(() => Object.assign(s, v)), () => this.mutate(() => f.list.splice(f.i, 1)), countInside(s));
+  }
+  check() {
+    const tests = this.cfg.tests; let pass = 0; const items = [];
+    for (const t of tests) {
+      const call = `${this.prog.name}(${t.args.join(', ')})`;
+      let args, exp;
+      try { args = t.args.map(evalLiteral); exp = evalLiteral(t.expect); } catch (e) { items.push(`<li class="no">✗ ${esc(call)}: bad test (${esc(e.message)})</li>`); continue; }
+      if (args.length !== this.prog.params.length) { items.push(`<li class="no">✗ ${esc(call)}: the function needs ${this.prog.params.length} parameter(s)</li>`); continue; }
+      const r = runToEnd(this.prog, args);
+      if (r.error) items.push(`<li class="no">✗ ${esc(call)} → expected ${esc(repr(exp))}, but got ${esc(errText(r.error))}</li>`);
+      else if (looseEq(exp, r.result)) { pass++; items.push(`<li class="ok">✓ ${esc(call)} → ${esc(repr(r.result))}</li>`); }
+      else items.push(`<li class="no">✗ ${esc(call)} → expected ${esc(repr(exp))}, got ${esc(repr(r.result))}</li>`);
+    }
+    this.q('.tlist').innerHTML = items.join('');
+    const all = pass === tests.length;
+    const sum = this.q('.tsum'); sum.textContent = all ? `All ${tests.length} tests pass. Well done!` : `${pass} of ${tests.length} tests pass`;
+    sum.style.color = all ? 'var(--ok)' : 'var(--bad)';
+    if (all && this.cfg.onPass) this.cfg.onPass();
+  }
+  pngHeader(extra) { return [extra, `${this.prog.name}(${this.prog.params.join(', ')})`].filter(Boolean).join('   ·   '); }
+  async exportPNG(filename, header) {
+    const r = svgRender(this.prog, { pal: PAL_LIGHT, uid: 'x' + this.uid, editable: false, exporting: true, header });
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('could not draw the picture')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(r.svg); });
+    const sc = 2, cv = document.createElement('canvas'); cv.width = r.W * sc; cv.height = r.H * sc;
+    const g = cv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, cv.width, cv.height); g.scale(sc, sc); g.drawImage(img, 0, 0);
+    const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+    download(blob, filename); return blob;
+  }
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+// ---------- lesson content ----------
+const A = (target, expr) => ({ t: 'assign', target, expr });
+const PR = expr => ({ t: 'output', expr });
+const IF = (cond, yes = [], no = []) => ({ t: 'if', cond, yes, no });
+const WH = (cond, body = []) => ({ t: 'while', cond, body });
+const R = expr => ({ t: 'return', expr });
+const fn = (name, params, body) => ({ name, params, body });
+
+const LESSONS = [
+  {
+    id: 'lesson-1', title: 'What is a flowchart?',
+    lede: 'A flowchart is a picture of the steps a program follows. Before you write code, you draw the steps. Then each block becomes one line of Python.',
+    blocks: [
+      { type: 'text', html: `
+        <p>Read a flowchart from top to bottom and follow the arrows. Each shape means one kind of step:</p>
+        <table class="t"><thead><tr><th>Shape</th><th>Block</th><th>What it does</th><th>Python</th></tr></thead><tbody>
+          <tr><td><span class="shape sh-term"></span></td><td>Start / end</td><td>Where the function starts and ends. Start shows the name and the parameters.</td><td><code>def f2c(f):</code></td></tr>
+          <tr><td><span class="shape sh-assign"></span></td><td>Assign</td><td>Calculate a value and store it in a variable.</td><td><code>c = (f - 32) * 5 / 9</code></td></tr>
+          <tr><td><span class="shape sh-output"></span></td><td>Print</td><td>Show a value on the screen.</td><td><code>print(c)</code></td></tr>
+          <tr><td><span class="shape sh-if"></span></td><td>If</td><td>Ask a True / False question and take one of two paths.</td><td><code>if c &gt; 30:</code></td></tr>
+          <tr><td><span class="shape sh-while"></span></td><td>While</td><td>Repeat some blocks while a question is True.</td><td><code>while i &lt;= n:</code></td></tr>
+          <tr><td><span class="shape sh-ret"></span></td><td>Return</td><td>Send the answer back and stop.</td><td><code>return c</code></td></tr>
+        </tbody></table>
+        <p>In Flowchart Lab every flowchart is a <b>function</b>: values come in through the parameters and the answer goes out with Return. Your lab works the same way.</p>
+        <p><b>Try it:</b> press <b>Step</b> to run one block. The yellow outline shows the block that just ran, the <b>Variables</b> tab shows what is stored now, and the <b>Python</b> tab shows the same program in Python.</p>` },
+      { type: 'example', title: 'Fahrenheit to Celsius', note: 'Change the value of f and run it again.', program: fn('f2c', ['f'], [A('c', '(f - 32) * 5 / 9'), R('round(c, 1)')]), args: ['212'] },
+      { type: 'predict', key: 'p1', q: 'What does <code>f2c(50)</code> return? Work it out on paper first, then type your answer.', program: fn('f2c', ['f'], [A('c', '(f - 32) * 5 / 9'), R('round(c, 1)')]), args: ['50'] },
+      { type: 'text', html: `<p>A computer is very fast, but it only does exactly what the steps say, in that order. A flowchart helps you see every step before you type any code.</p>` },
+    ],
+  },
+  {
+    id: 'lesson-2', title: 'Sequence and variables',
+    lede: 'Blocks run one after another. Variables are named boxes that keep values between the steps.',
+    blocks: [
+      { type: 'text', html: `
+        <p>An Assign block such as <code>total = price * qty</code> works <b>right side first</b>: Python calculates <code>price * qty</code>, then puts the result into the box called <code>total</code>. If the box already had a value, the old value is replaced.</p>
+        <p>Order matters. You cannot use a variable before you give it a value.</p>` },
+      { type: 'example', title: 'Price with 7% VAT', note: 'Step through it and watch the Variables tab: one new box per Assign block.', program: fn('total_price', ['price', 'qty'], [A('subtotal', 'price * qty'), A('vat', 'subtotal * 7 / 100'), A('total', 'subtotal + vat'), R('total')]), args: ['100', '3'] },
+      { type: 'text', html: `
+        <p>Operators you will use a lot:</p>
+        <table class="t"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
+          <tr><td><code>+ - *</code></td><td>add, subtract, multiply</td><td><code>2 * 3 + 1</code></td><td><code>7</code></td></tr>
+          <tr><td><code>/</code></td><td>divide (always gives a float)</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+          <tr><td><code>//</code></td><td>divide and round down</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+          <tr><td><code>%</code></td><td>remainder</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+          <tr><td><code>**</code></td><td>power</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr>
+        </tbody></table>` },
+      { type: 'predict', key: 'p1', q: 'The same variable <code>x</code> is changed twice. What does <code>mystery(5)</code> return?', program: fn('mystery', ['x'], [A('x', 'x + 3'), A('x', 'x * 2'), R('x')]), args: ['5'] },
+      { type: 'predict', key: 'p2', q: '<code>//</code> and <code>%</code> can split a number into digits. What does <code>digits(47)</code> return?', program: fn('digits', ['n'], [A('tens', 'n // 10'), A('ones', 'n % 10'), R('tens + ones')]), args: ['47'] },
+      { type: 'build', key: 'b1', q: 'Make <code>average3(a, b, c)</code> return the average of the three numbers. Click the Return block and replace <code>???</code>. You can also add an Assign block with the <b>+</b> buttons.',
+        program: fn('average3', ['a', 'b', 'c'], [R('???')]), args: ['2', '4', '6'],
+        tests: [{ args: ['1', '2', '3'], expect: '2.0' }, { args: ['2', '4', '6'], expect: '4.0' }, { args: ['1', '1', '2'], expect: '1.3333333333333333' }],
+        hint: '<code>a + b + c / 3</code> is not the same as <code>(a + b + c) / 3</code>. Python does <code>/</code> before <code>+</code>.' },
+    ],
+  },
+  {
+    id: 'lesson-3', title: 'Decisions: if / else',
+    lede: 'A diamond asks a question with a True or False answer, and the program takes one of two paths.',
+    blocks: [
+      { type: 'text', html: `
+        <p>The <b>left</b> arrow is the <b>True</b> path. The <b>right</b> arrow is the <b>False</b> path. Both paths meet again below the diamond, and the program goes on.</p>
+        <table class="t"><thead><tr><th>Write</th><th>Means</th></tr></thead><tbody>
+          <tr><td><code>a == b</code></td><td>a is equal to b (two = signs!)</td></tr>
+          <tr><td><code>a != b</code></td><td>a is not equal to b</td></tr>
+          <tr><td><code>a &lt; b</code>, <code>a &lt;= b</code>, <code>a &gt; b</code>, <code>a &gt;= b</code></td><td>less than, less or equal, greater than, greater or equal</td></tr>
+          <tr><td><code>x &gt; 0 and y &gt; 0</code></td><td>True only when <b>both</b> are True</td></tr>
+          <tr><td><code>x &lt; 0 or x &gt; 100</code></td><td>True when <b>at least one</b> is True</td></tr>
+          <tr><td><code>not done</code></td><td>flips True and False</td></tr>
+        </tbody></table>` },
+      { type: 'example', title: 'The bigger of two numbers', note: 'Try 3 and 8, then 8 and 3. Which path lights up?', program: fn('max_of_two', ['a', 'b'], [IF('a > b', [R('a')], [R('b')])]), args: ['3', '8'] },
+      { type: 'example', title: 'Positive, negative or zero', note: 'A diamond inside the False path of another diamond becomes elif in Python. Open the Python tab to see it.', program: fn('sign', ['n'], [IF('n > 0', [R('"positive"')], [IF('n < 0', [R('"negative"')], [R('"zero"')])])]), args: ['-4'] },
+      { type: 'predict', key: 'p1', q: 'Children under 12 pay 50 baht, people aged 60 or more pay 60, everyone else pays 100. What does <code>ticket(60)</code> return?', program: fn('ticket', ['age'], [IF('age < 12', [R('50')], [IF('age >= 60', [R('60')], [R('100')])])]), args: ['60'] },
+      { type: 'build', key: 'b1', q: '<code>is_even(n)</code> should return <code>True</code> when n is even and <code>False</code> when it is odd. Click the diamond and write the condition.',
+        program: fn('is_even', ['n'], [IF('???', [R('True')], [R('False')])]), args: ['4'],
+        tests: [{ args: ['4'], expect: 'True' }, { args: ['7'], expect: 'False' }, { args: ['0'], expect: 'True' }, { args: ['-3'], expect: 'False' }],
+        hint: '<code>n % 2</code> is the remainder when n is divided by 2. What is it for an even number?' },
+      { type: 'build', key: 'b2', q: 'Build it yourself: <code>gap(a, b)</code> returns how far apart two numbers are, always 0 or more. Do not use <code>abs()</code>. Start from the empty flowchart and use the <b>+</b> buttons.',
+        program: fn('gap', ['a', 'b'], []), args: ['3', '5'],
+        tests: [{ args: ['5', '3'], expect: '2' }, { args: ['3', '5'], expect: '2' }, { args: ['4', '4'], expect: '0' }, { args: ['-2', '3'], expect: '5' }],
+        hint: 'Which number is bigger? Subtract the smaller one from the bigger one. That is one diamond and two Return blocks.' },
+    ],
+  },
+  {
+    id: 'lesson-4', title: 'Functions: input → output',
+    lede: 'A function is a small machine. Values go in through the parameters. One answer comes out with return.',
+    blocks: [
+      { type: 'text', html: `
+<pre><code><span class="py-k">def</span> total_price(price, qty):    <span class="muted"># price and qty are parameters</span>
+    subtotal = price * qty
+    <span class="py-k">return</span> subtotal               <span class="muted"># the answer goes back to the caller</span>
+
+answer = total_price(<span class="py-n">100</span>, <span class="py-n">3</span>)       <span class="muted"># the caller gives 100 and 3</span></code></pre>
+        <p><b>In the labs you never use <code>input()</code>.</b> The test file is the caller. It calls your function with many different values and compares what you return with the right answer:</p>
+<pre><code>result = grade(<span class="py-n">85</span>)
+<span class="py-k">if</span> result == <span class="py-s">"A"</span>:  PASS   <span class="py-k">else</span>:  FAIL</code></pre>
+        <p><b>print is not return.</b> <code>print</code> only shows text on the screen for a person to read. The caller cannot see it. A function that never reaches a Return block gives back <code>None</code>.</p>` },
+      { type: 'example', title: 'Body Mass Index', note: '<code>**</code> runs before <code>/</code>, so this is weight ÷ (height²).', program: fn('bmi', ['weight', 'height'], [R('weight / height ** 2')]), args: ['60', '1.75'] },
+      { type: 'build', key: 'b1', q: 'This function <b>prints</b> the answer instead of returning it. Press <b>Check my flowchart</b> to see what the test gets. Then fix it.',
+        program: fn('double', ['n'], [A('result', 'n * 2'), PR('result')]), args: ['3'],
+        tests: [{ args: ['3'], expect: '6' }, { args: ['0'], expect: '0' }, { args: ['-4'], expect: '-8' }],
+        hint: 'Add a Return block after the Print block. You can keep the Print block or delete it.' },
+      { type: 'predict', key: 'p1', q: 'Careful: what does <code>half(7)</code> <b>return</b>? (Not what it prints.)', program: fn('half', ['n'], [PR('n / 2'), R('n // 2')]), args: ['7'] },
+    ],
+  },
+  {
+    id: 'lesson-5', title: 'Loops: while',
+    lede: 'A while diamond asks its question again and again. While the answer is True, the blocks below it run once more.',
+    blocks: [
+      { type: 'text', html: `
+        <p>After the loop body runs, the arrow goes back up and asks the question again. When the answer is False, the program leaves the loop through the right arrow.</p>
+        <p><b>Something inside the loop must change the answer</b>, or the loop never ends. Flowchart Lab stops a program after 10,000 steps.</p>
+        <p>Two patterns you will use all the time:</p>
+        <ul><li><b>Counter:</b> <code>i = 1</code> before the loop, <code>i = i + 1</code> inside it.</li>
+            <li><b>Accumulator:</b> <code>total = 0</code> before the loop, <code>total = total + something</code> inside it.</li></ul>` },
+      { type: 'example', title: 'Sum from 1 to n', note: 'Step through it with n = 4 and watch i and total. How many times does the diamond say True?', program: fn('sum_to', ['n'], [A('total', '0'), A('i', '1'), WH('i <= n', [A('total', 'total + i'), A('i', 'i + 1')]), R('total')]), args: ['4'] },
+      { type: 'predict', key: 'p1', q: 'The loop halves n until it is 1 and counts the steps. What does <code>halvings(16)</code> return?', program: fn('halvings', ['n'], [A('count', '0'), WH('n > 1', [A('n', 'n // 2'), A('count', 'count + 1')]), R('count')]), args: ['16'] },
+      { type: 'text', html: '<p>16 needs only 4 halvings. Try 1000000: it needs only 19. Counting how many steps a program takes is the idea behind <b>Big-O</b>, which you will meet later.</p>' },
+      { type: 'build', key: 'b1', q: '<code>factorial(n)</code> should return 1 × 2 × … × n. This loop never ends. Press <b>Check my flowchart</b>, then fix it with one block.',
+        program: fn('factorial', ['n'], [A('result', '1'), A('i', '1'), WH('i <= n', [A('result', 'result * i')]), R('result')]), args: ['5'],
+        tests: [{ args: ['5'], expect: '120' }, { args: ['1'], expect: '1' }, { args: ['0'], expect: '1' }, { args: ['6'], expect: '720' }],
+        hint: 'The counter i never changes, so <code>i &lt;= n</code> is always True. Add <code>i = i + 1</code> inside the loop.' },
+    ],
+  },
+  {
+    id: 'lesson-6', title: 'From problem to flowchart',
+    lede: 'Stuck on a problem? Do not start with code. Use these five steps.',
+    blocks: [
+      { type: 'text', html: `
+        <ol class="steps">
+          <li><b>Inputs and output.</b> What goes in (the parameters)? What comes out (the return value)? Is it a number, a string, or True / False?</li>
+          <li><b>Do it by hand.</b> Pick 2–3 example inputs and work out the answers on paper. Include one value right on a boundary, such as 0 or exactly 25.</li>
+          <li><b>Find the questions.</b> While you worked by hand, what did you ask yourself? Every question is a diamond.</li>
+          <li><b>Draw a small version first.</b> Make one example work. Then add the rest.</li>
+          <li><b>Step, then translate.</b> Step through your examples. When they work, write each block as one line of Python.</li>
+        </ol>
+        <h2>Worked example: BMI category</h2>
+        <p>Return <code>"underweight"</code> if the BMI is below 18.5, <code>"normal"</code> below 25, <code>"overweight"</code> below 30, otherwise <code>"obese"</code>. BMI = weight ÷ height².</p>
+        <p><b>1. Inputs and output.</b> In: <code>weight</code> (kg) and <code>height</code> (m). Out: a string.</p>
+        <p><b>2. By hand.</b></p>
+        <table class="t"><thead><tr><th>weight, height</th><th>BMI</th><th>answer</th></tr></thead><tbody>
+          <tr><td>50, 1.70</td><td>17.3</td><td>underweight</td></tr><tr><td>65, 1.70</td><td>22.5</td><td>normal</td></tr>
+          <tr><td>80, 1.70</td><td>27.7</td><td>overweight</td></tr><tr><td>BMI exactly 25</td><td>25.0</td><td>overweight (25 is not below 25)</td></tr>
+        </tbody></table>
+        <p><b>3. The questions.</b> "Is it below 18.5?" "Is it below 25?" "Is it below 30?" That is three diamonds.</p>
+        <p><b>4–5. Draw, step, translate.</b></p>` },
+      { type: 'example', title: 'bmi_category', note: 'Run it with the values from the table. Then read the Python tab line by line.', program: fn('bmi_category', ['weight', 'height'], [A('bmi', 'weight / height ** 2'), IF('bmi < 18.5', [R('"underweight"')], [IF('bmi < 25', [R('"normal"')], [IF('bmi < 30', [R('"overweight"')], [R('"obese"')])])])]), args: ['65', '1.7'] },
+      { type: 'text', html: '<p><b>Order matters.</b> The diamonds go from the smallest boundary up. If you ask "below 30?" first, a BMI of 17 also says True, and you return <code>"overweight"</code>.</p>' },
+      { type: 'build', key: 'b1', q: '<code>life_stage(age)</code>: under 13 is <code>"child"</code>, under 20 is <code>"teen"</code>, under 60 is <code>"adult"</code>, otherwise <code>"senior"</code>. The diamonds are in the wrong order. Fix them. (Click a diamond to change its condition, and a Return block to change its value.)',
+        program: fn('life_stage', ['age'], [IF('age < 60', [R('"adult"')], [IF('age < 20', [R('"teen"')], [IF('age < 13', [R('"child"')], [R('"senior"')])])])]), args: ['8'],
+        tests: [{ args: ['8'], expect: '"child"' }, { args: ['13'], expect: '"teen"' }, { args: ['15'], expect: '"teen"' }, { args: ['35'], expect: '"adult"' }, { args: ['60'], expect: '"senior"' }, { args: ['70'], expect: '"senior"' }],
+        hint: 'Put the smallest boundary first: <code>age &lt; 13</code>, then <code>age &lt; 20</code>, then <code>age &lt; 60</code>. Each Return must match its diamond.' },
+      { type: 'text', html: '<p><b>Ready?</b> Open the <a href="#sandbox">Sandbox</a> and draw the flowchart for your lab problem. When it works, write the Python version in your lab file and run the tests.</p>' },
+    ],
+  },
+];
+
+// ---------- progress ----------
+function solvedSet() { return store.get('solved') || {}; }
+function markSolved(key) { const s = solvedSet(); if (!s[key]) { s[key] = true; store.set('solved', s); renderNav(); } }
+function lessonProgress(L) {
+  const keys = L.blocks.filter(b => b.key).map(b => L.id + ':' + b.key); const s = solvedSet();
+  return { done: keys.filter(k => s[k]).length, total: keys.length };
+}
+
+// ---------- pages ----------
+function renderNav() {
+  const cur = location.hash.slice(1) || 'lesson-1';
+  const items = LESSONS.map((L, i) => {
+    const p = lessonProgress(L);
+    return `<li><a href="#${L.id}" class="${cur === L.id ? 'on' : ''}"><span class="num">${i + 1}</span><span>${esc(L.title)}</span><span class="prog${p.done === p.total && p.total ? ' done' : ''}">${p.done === p.total && p.total ? '✓' : `${p.done}/${p.total}`}</span></a></li>`;
+  }).join('');
+  $('#nav').innerHTML = items + `<li class="nav-sep" aria-hidden="true"></li><li><a href="#sandbox" class="${cur === 'sandbox' ? 'on' : ''}"><span class="num">✎</span><span>Sandbox</span></a></li>`;
+}
+function card(tag, tagClass, inner) { const d = document.createElement('section'); d.className = 'card'; d.innerHTML = `<span class="tag ${tagClass}">${tag}</span>${inner}`; return d; }
+function renderLesson(main, L, idx) {
+  main.innerHTML = `<header><p class="kicker">Lesson ${idx + 1} of ${LESSONS.length}</p><h1>${esc(L.title)}</h1><p class="lede">${L.lede}</p></header><div class="lesson-body"></div>
+    <nav class="pager">${idx > 0 ? `<a href="#${LESSONS[idx - 1].id}">← ${esc(LESSONS[idx - 1].title)}</a>` : '<span></span>'}
+    ${idx < LESSONS.length - 1 ? `<a href="#${LESSONS[idx + 1].id}">${esc(LESSONS[idx + 1].title)} →</a>` : '<a href="#sandbox">Sandbox →</a>'}</nav>`;
+  const body = main.querySelector('.lesson-body');
+  const solved = solvedSet();
+  for (const b of L.blocks) {
+    if (b.type === 'text') { const d = document.createElement('div'); d.className = 'prose'; d.innerHTML = b.html; body.appendChild(d); continue; }
+    if (b.type === 'example') {
+      const c = card('Example', 'ex', `<h3>${esc(b.title)}</h3><p>${b.note || ''}</p><div class="host"></div><div class="under"><button type="button" class="btn ghost" data-copy>Open a copy in the Sandbox</button></div>`);
+      body.appendChild(c);
+      new Workbench(c.querySelector('.host'), { program: b.program, args: b.args, python: 'show' });
+      c.querySelector('[data-copy]').addEventListener('click', () => { store.set('sandbox', stripIds(b.program)); store.set('sandbox-args', b.args); location.hash = 'sandbox'; });
+      continue;
+    }
+    const key = L.id + ':' + b.key, isSolved = !!solved[key];
+    if (b.type === 'predict') {
+      const c = card(isSolved ? 'Practice · solved' : 'Practice · predict', isSolved ? 'solved' : '', `<p>${b.q}</p><div class="host"></div>
+        <div class="answer"><label for="ans-${key}"><b>Your answer:</b></label><input id="ans-${key}" spellcheck="false" autocomplete="off" placeholder="e.g. 10 or 'text'"><button type="button" class="btn primary" data-chk>Check</button><button type="button" class="btn ghost" data-show hidden>Show answer</button></div>
+        <div class="fb" aria-live="polite"></div>`);
+      body.appendChild(c);
+      new Workbench(c.querySelector('.host'), { program: b.program, args: b.args, python: 'show' });
+      const inp = c.querySelector('.answer input'), fb = c.querySelector('.fb');
+      const expected = () => { const r = runToEnd(withIds(clone(b.program)), b.args.map(evalLiteral)); return r.error ? null : r.result; };
+      const doCheck = () => {
+        const raw = inp.value.trim(); if (!raw) { fb.className = 'fb no'; fb.textContent = 'Type an answer first.'; return; }
+        let got; try { got = evalLiteral(raw); } catch (e) { got = raw.replace(/^["']|["']$/g, ''); }
+        const exp = expected();
+        const ok = isStr(exp) ? pyStr(got) === exp : looseEq(exp, got) || (isNum(exp) && isNum(got) && !isBool(got) && looseEq(exp, got));
+        if (ok) { fb.className = 'fb ok'; fb.textContent = `Correct! It returns ${repr(exp)}.`; markSolved(key); c.querySelector('.tag').textContent = 'Practice · solved'; c.querySelector('.tag').className = 'tag solved'; }
+        else { fb.className = 'fb no'; fb.textContent = 'Not quite. Press Step and follow the program one block at a time to see why.'; c.querySelector('[data-show]').hidden = false; }
+      };
+      c.querySelector('[data-chk]').addEventListener('click', doCheck);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
+      c.querySelector('[data-show]').addEventListener('click', () => { fb.className = 'fb'; fb.textContent = `The answer is ${repr(expected())}.`; });
+      continue;
+    }
+    if (b.type === 'build') {
+      const c = card(isSolved ? 'Practice · solved' : 'Practice · build', isSolved ? 'solved' : '', `<p>${b.q}</p><div class="host"></div>
+        <div class="under"><button type="button" class="btn ghost" data-restart>Start over</button></div>${b.hint ? `<details><summary>Hint</summary><p>${b.hint}</p></details>` : ''}`);
+      body.appendChild(c);
+      const saved = store.get('ex:' + key);
+      const wb = new Workbench(c.querySelector('.host'), {
+        program: validProgram(saved) ? saved : b.program, args: b.args, editable: true, python: 'show', tests: b.tests,
+        onChange: p => store.set('ex:' + key, stripIds(p)),
+        onPass: () => { markSolved(key); const t = c.querySelector('.tag'); t.textContent = 'Practice · solved'; t.className = 'tag solved'; },
+      });
+      c.querySelector('[data-restart]').addEventListener('click', () => wb.setProgram(b.program));
+    }
+  }
+}
+const DEFAULT_SANDBOX = fn('my_function', ['x'], [R('x')]);
+function renderSandbox(main) {
+  const saved = store.get('sandbox');
+  const prog = validProgram(saved) ? saved : DEFAULT_SANDBOX;
+  const savedArgs = store.get('sandbox-args');
+  main.innerHTML = `<div class="sb-page"><header><p class="kicker">Sandbox</p><h1>Draw your own flowchart</h1>
+    <p class="lede">Use the Sandbox for your lab problems. Draw, run with your own examples, then export a picture to submit.</p></header>
+    <div class="prose"><ol>
+      <li>Click the blue <b>def … :</b> block to set the function name and parameters, the same as in the lab.</li>
+      <li>Click a <b>+</b> on an arrow to add a block. Click a block to change or delete it.</li>
+      <li>Type values next to <b>Call</b> and press <b>Run</b> or <b>Step</b>. Try every example from the lab sheet.</li>
+      <li>Type your student ID, then press <b>Export PNG</b> to save a picture for your TA.</li>
+    </ol></div>
+    <div class="sb-tools">
+      <label>Student ID <input type="text" id="sid" autocomplete="off" spellcheck="false" placeholder="e.g. 68010001"></label>
+      <button type="button" class="btn primary" id="png">Export PNG</button>
+      <button type="button" class="btn" id="savej">Save .json</button>
+      <label class="btn">Open .json<input type="file" id="openj" accept=".json,application/json" hidden></label>
+      <span class="grow"></span>
+      <button type="button" class="btn warn" id="newp">New</button>
+    </div>
+    <p class="muted" id="sbmsg" aria-live="polite"></p>
+    <div id="sbwb"></div></div>`;
+  const wb = new Workbench($('#sbwb'), {
+    program: prog, args: Array.isArray(savedArgs) ? savedArgs : [], editable: true, editSig: true, python: 'hide', layout: 'wide',
+    onChange: p => { store.set('sandbox', stripIds(p)); store.set('sandbox-args', p.params.map(x => wb.argText[x] ?? '')); },
+  });
+  window.__sandbox = wb;
+  const sid = $('#sid'); sid.value = store.get('sid') || '';
+  sid.addEventListener('input', () => store.set('sid', sid.value.trim()));
+  const msg = t => { $('#sbmsg').textContent = t; };
+  $('#png').addEventListener('click', async () => {
+    const id = sid.value.trim();
+    if (!id) { msg('Type your student ID first. It is printed on the picture.'); sid.focus(); return; }
+    try { await wb.exportPNG(`${wb.prog.name}_${id.replace(/[^\w-]/g, '')}.png`, wb.pngHeader('Student ID: ' + id)); msg('Picture saved to your Downloads folder.'); }
+    catch (e) { msg('Could not export the picture: ' + e.message); }
+  });
+  $('#savej').addEventListener('click', () => {
+    const data = Object.assign({ format: 'flowchart-lab/1' }, stripIds(wb.prog));
+    download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${wb.prog.name}.json`); msg('Saved ' + wb.prog.name + '.json');
+  });
+  $('#openj').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try { const p = JSON.parse(rd.result); delete p.format; if (!validProgram(p)) throw new Error('this is not a Flowchart Lab file'); wb.setProgram(p); msg('Opened ' + f.name); }
+      catch (err) { msg('Could not open the file: ' + err.message); }
+      e.target.value = '';
+    };
+    rd.readAsText(f);
+  });
+  let armed = false;
+  $('#newp').addEventListener('click', () => {
+    if (!armed) { armed = true; $('#newp').textContent = 'Click again to clear'; setTimeout(() => { armed = false; $('#newp').textContent = 'New'; }, 3000); return; }
+    armed = false; $('#newp').textContent = 'New'; wb.setProgram(DEFAULT_SANDBOX); msg('Started a new flowchart. Use Undo if you did not mean it.');
+  });
+}
+function route() {
+  const h = location.hash.slice(1);
+  const main = $('#main');
+  const idx = LESSONS.findIndex(L => L.id === h);
+  if (h === 'sandbox') renderSandbox(main);
+  else if (idx >= 0) renderLesson(main, LESSONS[idx], idx);
+  else { renderLesson(main, LESSONS[0], 0); }
+  renderNav(); window.scrollTo(0, 0); store.set('last', h || 'lesson-1');
+  document.title = (h === 'sandbox' ? 'Sandbox' : (LESSONS[Math.max(0, idx)] || LESSONS[0]).title) + ' · Flowchart Lab';
+}
+
+Editor.init(); AddMenu.init();
+window.addEventListener('hashchange', route);
+if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', route);
+if (!location.hash) { const last = store.get('last'); if (last && last !== 'lesson-1') location.hash = last; }
+route();
+// test hooks
+window.FC = { parseExpr, evaluate, evalLiteral, repr, runProgram, runToEnd, toPython, validProgram, withIds, LESSONS, Workbench, PyError };
+</script>
+</body>
+</html>

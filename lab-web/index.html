@@ -195,6 +195,14 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .result .who{font-size:13px;color:var(--muted)}
 .result .who b{color:var(--ink);font-family:var(--mono)}
 .score{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+#runall[hidden]{display:none}
+.chipcap{font-size:12.5px;color:var(--muted);margin:2px 0 6px;line-height:1.4}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.case{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);line-height:1.1}
+.case i{font-style:normal;font-size:11px;opacity:.75}
+.case b{font-size:16px}
+.case.pass{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.case.fail{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 6px}
 .chip{border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center;font-size:13px;line-height:1.3;background:var(--bg);cursor:pointer;color:var(--muted)}
 .chip b{display:block;font-size:17px}
@@ -211,7 +219,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
 .output .tip{display:inline-block;margin:2px 0 4px;padding:4px 8px;border:1px solid var(--w-line,#e7c66b);border-radius:6px;background:var(--w-bg,#fff8e1);color:var(--ink);font-family:var(--sans);font-size:13.5px;white-space:pre-wrap}
 /* Small screens: the steps (download · upload · run) are far below the problem. This button jumps there. */
 .jump{display:none}
-.output:empty::before{content:"Press Run all tests. The results show here.";color:var(--muted);font-family:var(--sans)}
+.output:empty::before{content:"Upload your file. The tests run by themselves and the result shows here.";color:var(--muted);font-family:var(--sans)}
 .msg{font-size:13.5px;color:var(--bad);min-height:0;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -247,7 +255,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
     <div class="side-head"><div><p class="brand">Python Lab</p>
     <p class="brand-sub">Python foundations · Data Structures &amp; Algorithms</p></div>
     <button type="button" class="side-hide" id="sideHide" aria-label="Hide the menu" title="Hide the menu">«</button></div>
-    <a class="xlink" href="../index.html">← Roadmap</a>
+    <a class="xlink" href="../index.html">← Back to roadmap</a>
     <div id="who"></div>
     <ul class="nav" id="nav"></ul>
     <p class="side-foot">Your work is saved in this browser only, for your student ID.</p>
@@ -295,7 +303,7 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
       <div class="bar"><span class="sn" aria-hidden="true">3</span><span class="stt">Run the tests and read the result</span></div>
       <div class="bar runbar">
         <button class="btn primary" id="runone" type="button" disabled>Run problem 1</button>
-        <button class="btn" id="runall" type="button" disabled>Run all tests</button>
+        <button class="btn" id="runall" type="button" disabled hidden>Run all tests</button> <!-- hidden: uploading a file already runs its tests -->
         <span class="status busy" id="status">Loading Python…</span>
       </div>
       <div class="result" id="card">
@@ -303,7 +311,8 @@ table.t th{font-size:13px;color:var(--muted);font-weight:600}
           <span class="score" id="score">Score –</span>
           <span class="who">Student ID <b id="cardsid">—</b> · <span id="cardlab"></span></span>
         </div>
-        <div class="chips" id="chips"></div>
+        <div class="cases" id="chips"></div>
+        <div class="chipcap" id="chipcap"></div>
         <div class="when-run" id="whenrun">Not run yet.</div>
         <div class="stale" id="stale">Your code changed after this run. Run the tests again.</div>
       </div>
@@ -617,7 +626,7 @@ function howtoHtml(inColumn) {
     <li>Read every <code>FAIL</code> line, fix your code, then upload the file again. The tests run by themselves after each upload.</li>
     <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, press <b>Save result PNG</b>.</li></ol>`;
   return `${inColumn ? "" : "<b>On this website</b>"}<ol>${steps}
-    <li>Press <b>Run problem ${inColumn ? current : "N"}</b> (or <b>Run all tests</b> for every file you uploaded). Read every <code>FAIL</code> line, fix your code, and run again.</li>
+    <li>Press <b>Run problem ${inColumn ? current : "N"}</b> to run the tests again. Read every <code>FAIL</code> line, fix your code, and run again.</li>
     <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, press <b>Save result PNG</b>.</li></ol>`;
 }
 
@@ -704,15 +713,18 @@ function drawNext() {
 function drawCard() {
   $("#cardsid").textContent = Site.sid();
   $("#cardlab").textContent = lab.id.replace("lab", "Lab ") + " · " + lab.title.replace(/^Lab \d+\s*[—–-]\s*/, "");
+  // The card is about the problem on this page: one box per test case, and how many pass.
+  // The status of every problem is in the bar of chips above the problem.
   const n = lab.problems.length;
   const passed = lab.problems.filter((p) => stOf(p.num) === "pass").length;
-  $("#score").textContent = card ? `Score ${passed}/${n}` : "Score –";
-  $("#chips").innerHTML = lab.problems.map((p) => {
-    const r = stOf(p.num);
-    const mark = r === "pass" ? "✓" : r === "fail" ? "✗" : r === "error" ? "⚠" : "–";
-    const word = r === "pass" ? "pass" : r === "fail" ? "not yet" : r === "error" ? "error" : "not run";
-    return `<button type="button" class="chip ${r}" data-p="${p.num}" title="Problem ${p.num}: ${word}"><b>${mark}</b>P${p.num}</button>`;
-  }).join("");
+  const r = card && card.results && card.results[current];
+  const marks = r && r.marks ? r.marks : "";
+  const okN = [...marks].filter((c) => c === ".").length;
+  $("#score").textContent = marks ? `${okN}/${marks.length} cases` : "Not run yet";
+  $("#chips").innerHTML = marks
+    ? [...marks].map((c, i) => `<span class="case ${c === "." ? "pass" : "fail"}" title="Test case ${i + 1}: ${c === "." ? "pass" : "wrong"}"><i>${i + 1}</i><b>${c === "." ? "✓" : "✗"}</b></span>`).join("")
+    : `<span class="muted">${r ? "The tests could not run. Read the message below." : "Upload your file. A box for every test case shows here."}</span>`;
+  $("#chipcap").textContent = `Each box is one test case. Lab total: ${passed}/${n} problems passed.`;
   $("#whenrun").textContent = card ? "Tests run: " + fmtTime(card.time) + (card.note ? " · " + card.note : "") : "Not run yet.";
   $("#stale").classList.toggle("show", staleAny());
   renderTabsMarksOnly();
@@ -747,7 +759,11 @@ function parseOutput(out) {
     const sub = [];
     for (let j = i + 1; j < lines.length && /^\s{4}/.test(lines[j]); j++) sub.push(lines[j].trim());
     if (word === "NO FILE") continue;
-    if (word === "PASS") results[num] = { status: "pass", detail: "" };
+    const all = /\((\d+)\/(\d+) cases\)/.exec(m[3]);        // PASS (13/13 cases)
+    const part = /\((\d+)\/(\d+) cases pass\)/.exec(m[3]);   // FAIL (8/13 cases pass)
+    const mapLine = sub.map((l) => /^cases: ([.x]+)/.exec(l)).find(Boolean); // "cases: ..xx.." (. = pass, x = wrong)
+    const marks = all ? ".".repeat(+all[2]) : mapLine ? mapLine[1] : "";
+    if (word === "PASS") results[num] = { status: "pass", detail: "", marks };
     else if (word === "NOT DONE") results[num] = { status: "fail", detail: "returns None (no return yet)" };
     else if (word === "MISSING") results[num] = { status: "fail", detail: "function not found" };
     else if (/could not load/.test(m[3])) {
@@ -755,16 +771,17 @@ function parseOutput(out) {
       results[num] = { status: "error", detail: "code does not load (" + kind + ")" };
     } else {
       const crash = sub.find((l) => / -> crashed: /.test(l));
-      const wrong = (/\((\d+ of \d+) cases wrong\)/.exec(m[3]) || [])[1];
+      const passN = (/\((\d+\/\d+) cases pass\)/.exec(m[3]) || [])[1];
       results[num] = crash
-        ? { status: "error", detail: "crashed: " + crash.split(" -> crashed: ")[1].split(":")[0] }
-        : { status: "fail", detail: wrong ? wrong + " cases wrong" : "some cases wrong" };
+        ? { status: "error", detail: "crashed: " + crash.split(" -> crashed: ")[1].split(":")[0], marks }
+        : { status: "fail", detail: passN ? passN + " cases pass" : "some cases wrong", marks };
     }
   }
   return results;
 }
 
 function showOutput(out) {
+  out = out.split(String.fromCharCode(10)).filter((l) => !/^\s+cases: [.x]+/.test(l)).join(String.fromCharCode(10)); // the boxes in the result card show this line
   const tipped = new Set(); // one tip per kind of error, not one per test case
   const html = esc(out).split("\n").map((line) => {
     const e = /\b(\w+(?:Error|Exception)): (.*)$/.exec(line);
@@ -772,7 +789,7 @@ function showOutput(out) {
       const tip = Site.errorTip(e[1], e[2]);
       if (tip) { tipped.add(e[1]); return line + `\n    <span class="tip">💡 ${esc(tip)}</span>`; }
     }
-    if (/\sPASS$/.test(line)) return line.replace(/PASS$/, '<span class="pass">PASS</span>');
+    if (/\sPASS(\s|$)/.test(line)) return line.replace(/PASS/, '<span class="pass">PASS</span>');
     if (/\s(FAIL|NOT DONE|MISSING|NO FILE|TIMEOUT)\s/.test(line)) return line.replace(/(FAIL|NOT DONE|MISSING|NO FILE|TIMEOUT)/, '<span class="fail">$1</span>');
     if (/^Score:/.test(line)) return `<b>${line}</b>`;
     if (/^(TIMEOUT|Could not load)/.test(line)) return `<span class="warn">${line}</span>`;

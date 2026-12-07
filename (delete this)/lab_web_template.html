@@ -1,0 +1,621 @@
+<!doctype html>
+<!--
+  Python Lab — TEMPLATE. Do not open this file directly.
+  Edit this file, then run:  python tools/build_lab_web.py
+  The build puts the lab sheets, starter code and tests into lab-web/index.html.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<style>
+:root{
+  color-scheme:light dark;
+  --sans:"IBM Plex Sans Thai Looped","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Cascadia Mono","SF Mono",Menlo,monospace;
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e3e6eb; --soft:#eef0f4;
+  --accent:#4338ca; --accent-ink:#ffffff; --ok:#1f8a4c; --ok-soft:#e5f5eb; --bad:#c3313d; --bad-soft:#fbe7e8;
+  --warn:#9a6700; --warn-soft:#fff4d6; --code:#f3f4f7;
+  --py-k:#8a3fb8; --py-s:#1f7a43; --py-n:#b3541e; --py-c:#6b7280; --py-b:#0f6f84; --py-d:#4338ca;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --panel:#171a21; --ink:#e6e8ec; --muted:#9aa3b2; --line:#2a2f38; --soft:#20242c;
+    --accent:#818cf8; --accent-ink:#0f1115; --ok:#5ccb8b; --ok-soft:#183324; --bad:#ff7b84; --bad-soft:#3a1e22;
+    --warn:#f0c454; --warn-soft:#3a3218; --code:#1c2028;
+    --py-k:#d39bff; --py-s:#7fd6a0; --py-n:#ffb07a; --py-c:#8b93a1; --py-b:#6fd3e6; --py-d:#a5b4fc;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+code,pre,kbd{font-family:var(--mono)}
+code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em}
+pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.5;margin:12px 0}
+pre code{background:none;padding:0}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0;margin-top:-3px}
+.top label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.top select,.top input{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 9px;font-size:14px;color:var(--ink)}
+.top input{width:130px;font-family:var(--mono)}
+.xlink{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.xlink:hover{text-decoration:underline}
+
+/* ---------- layout ---------- */
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:20px 24px 60px}
+.left{min-width:0}
+.right{min-width:0;position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 92px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+
+/* ---------- problem tabs + sheet ---------- */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 14px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink);font-size:14px;cursor:pointer}
+.tab:hover{background:var(--soft)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.tab .mk{font-size:12px;font-weight:700}
+.tab .mk.pass{color:var(--ok)} .tab .mk.fail{color:var(--bad)}
+.tab.on .mk{color:inherit}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.sheet .kicker{margin:0;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.sheet h1{font-size:26px;line-height:1.25;margin:2px 0 10px;letter-spacing:-.01em}
+.sheet h2{font-size:20px;margin:26px 0 6px}
+.sheet h3{font-size:17px;margin:20px 0 4px}
+.sheet p{margin:10px 0}
+.sheet li{margin:4px 0}
+.sheet blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.sheet blockquote p{margin:4px 0}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;margin:12px 0;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+table.t th{font-size:13px;color:var(--muted);font-weight:600}
+.sheet details{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.sheet details[open]{background:var(--bg)}
+.sheet summary{cursor:pointer;color:var(--accent);font-weight:600}
+.howto{background:var(--warn-soft);border-radius:10px;padding:12px 16px;margin:0 0 18px}
+.howto ol{margin:6px 0 0;padding-left:22px}
+.when{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.when.inclass{background:var(--warn-soft);color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:15px}
+.pager a{text-decoration:none;font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07);background:var(--accent)}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- editor ---------- */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-shrink:0}
+.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line)}
+.bar .file{font-family:var(--mono);font-size:14px;font-weight:600;margin-right:auto}
+.bar.foot{border-bottom:0;border-top:1px solid var(--line)}
+.bar .status{font-size:13px;color:var(--muted);margin-left:auto}
+.bar .status.busy::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--muted);border-right-color:transparent;margin-right:6px;vertical-align:-1px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.edwrap{height:min(46vh,460px);min-height:260px}
+.edwrap .CodeMirror,.edwrap textarea{height:100%;width:100%}
+.edwrap textarea{border:0;resize:none;padding:10px;background:var(--panel);color:var(--ink);font:14px/1.5 var(--mono);tab-size:4}
+.CodeMirror{font:14px/1.5 var(--mono);background:var(--panel);color:var(--ink)}
+.CodeMirror-gutters{background:var(--bg);border-right:1px solid var(--line)}
+.CodeMirror-linenumber{color:var(--muted)}
+.CodeMirror-cursor{border-left-color:var(--ink)}
+.CodeMirror-selected{background:var(--soft)!important}
+.CodeMirror-focused .CodeMirror-selected{background:color-mix(in srgb,var(--accent) 22%,transparent)!important}
+.CodeMirror-matchingbracket{color:var(--ok)!important;font-weight:700}
+.cm-keyword{color:var(--py-k)} .cm-string{color:var(--py-s)} .cm-number{color:var(--py-n)}
+.cm-comment{color:var(--py-c);font-style:italic} .cm-builtin{color:var(--py-b)} .cm-def{color:var(--py-d);font-weight:600}
+.cm-operator,.cm-variable,.cm-variable-2,.cm-property{color:var(--ink)} .cm-error{color:var(--bad)}
+
+/* ---------- result card ---------- */
+.result{padding:14px 16px}
+.result .head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.result .who{font-size:13px;color:var(--muted)}
+.result .who b{color:var(--ink);font-family:var(--mono)}
+.score{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center;font-size:13px;line-height:1.3;background:var(--bg);cursor:pointer;color:var(--muted)}
+.chip b{display:block;font-size:17px}
+.chip.pass{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.fail{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.result .when-run{font-size:13px;color:var(--muted)}
+.stale{display:none;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:13.5px}
+.stale.show{display:block}
+.output{margin:0;border-radius:0;max-height:300px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;background:var(--code)}
+.output .pass{color:var(--ok);font-weight:600}
+.output .fail{color:var(--bad);font-weight:600}
+.output .warn{color:var(--warn);font-weight:600}
+.output:empty::before{content:"Press Run all tests. The results show here.";color:var(--muted);font-family:var(--sans)}
+.msg{font-size:13.5px;color:var(--bad);min-height:0;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:960px){
+  .page{grid-template-columns:1fr;padding:16px 16px 60px}
+  .right{position:static;max-height:none;overflow:visible}
+  .top{padding:10px 16px;position:static}
+  .xlink{margin-left:0}
+  .sheet{padding:18px 16px}
+  .edwrap{height:360px}
+}
+@media (max-width:480px){
+  .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .top input{width:110px}
+  .score{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="brand">Python Lab<small>Data Structures &amp; Algorithms</small></p>
+  <label>Lab <select id="labsel"></select></label>
+  <label>Student ID <input id="sid" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 68010001"></label>
+  <a class="xlink" href="../flowchart-web/index.html">Flowchart Lab →</a>
+</header>
+
+<div class="page">
+  <section class="left">
+    <nav class="tabs" id="tabs" aria-label="Problems"></nav>
+    <article class="sheet" id="sheet"></article>
+  </section>
+
+  <section class="right">
+    <div class="box">
+      <div class="bar">
+        <span class="file" id="fname">lab01.py</span>
+        <button class="btn" id="upload" type="button">Upload .py</button>
+        <button class="btn" id="download" type="button">Download .py</button>
+        <button class="btn" id="reset" type="button">Start over</button>
+        <input type="file" id="filein" accept=".py,text/x-python,text/plain" class="sr" tabindex="-1">
+      </div>
+      <div class="edwrap" id="edwrap"></div>
+      <div class="bar foot">
+        <button class="btn primary" id="runall" type="button" disabled>Run all tests</button>
+        <button class="btn" id="runone" type="button" disabled>Run problem 1</button>
+        <span class="status busy" id="status">Loading Python…</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="result" id="card">
+        <div class="head">
+          <span class="score" id="score">Score –</span>
+          <span class="who">Student ID <b id="cardsid">—</b> · <span id="cardlab"></span></span>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="when-run" id="whenrun">Not run yet.</div>
+        <div class="stale" id="stale">Your code changed after this run. Run the tests again.</div>
+      </div>
+      <div class="bar foot">
+        <button class="btn" id="savepng" type="button">Save result PNG</button>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+      <pre class="output" id="output" aria-live="polite"></pre>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const LABS = /*__LABS__*/null;
+
+const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+const TIME_LIMIT_MS = 5000;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- storage (shares the student ID with the Flowchart Lab) ---------- */
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: page still works */ } },
+};
+const SID_KEY = "fclab:sid";
+const codeKey = (lab) => "pylab:code:" + lab;
+const cardKey = (lab) => "pylab:card:" + lab;
+
+function hash(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16);
+}
+
+/* ---------- state ---------- */
+let lab = LABS[0];
+let current = 0; // 0 = about this lab, 1..n = problem number
+let editor = null;
+let card = null; // {hash, time, results: {num: "pass"|"fail"|"none"}, note}
+
+function labById(id) { return LABS.find((l) => l.id === id) || LABS[0]; }
+
+/* ---------- worker running Pyodide ---------- */
+const WORKER_SRC = `
+importScripts(${JSON.stringify(PYODIDE_URL)});
+const RUNNER = \`
+import sys, io, builtins, runpy, importlib, traceback
+sys.dont_write_bytecode = True
+HOME = "/home/pyodide"
+if HOME not in sys.path:
+    sys.path.insert(0, HOME)
+
+def _no_input(*args, **kwargs):
+    raise RuntimeError("Do not use input(). The tests call your function for you.")
+
+def run_tests(mod, test_file, argv):
+    sys.modules.pop(mod, None)
+    importlib.invalidate_caches()
+    buf = io.StringIO()
+    old = (sys.stdout, sys.stderr, sys.argv, builtins.input)
+    sys.stdout = sys.stderr = buf
+    sys.argv = [test_file] + list(argv)
+    builtins.input = _no_input
+    try:
+        runpy.run_path(HOME + "/" + test_file, run_name="__main__")
+    except SystemExit:
+        pass
+    except BaseException:
+        traceback.print_exc()
+    finally:
+        sys.stdout, sys.stderr, sys.argv, builtins.input = old
+    return buf.getvalue()
+\`;
+let py = null;
+const ready = loadPyodide().then((p) => { py = p; py.runPython(RUNNER); });
+ready.then(() => postMessage({ type: "ready" }), (e) => postMessage({ type: "loadfail", text: String(e) }));
+onmessage = async (e) => {
+  const m = e.data;
+  await ready;
+  try {
+    py.FS.writeFile("/home/pyodide/" + m.mod + ".py", m.code);
+    py.FS.writeFile("/home/pyodide/" + m.testName, m.test);
+    const fn = py.globals.get("run_tests");
+    const out = fn(m.mod, m.testName, py.toPy(m.argv));
+    fn.destroy();
+    postMessage({ type: "done", id: m.id, out });
+  } catch (err) {
+    postMessage({ type: "done", id: m.id, out: "Error inside the test runner:\\n" + String(err) });
+  }
+};
+`;
+
+const runner = {
+  worker: null, ready: false, job: null, timer: 0, seq: 0,
+  start() {
+    this.ready = false;
+    setStatus("Loading Python… (the first time can take 10–20 seconds)", true);
+    updateRunButtons();
+    let w;
+    try {
+      w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })));
+    } catch (e) {
+      setStatus("Could not start Python in this browser. Open the page from its web link (not as a file).", false);
+      return;
+    }
+    this.worker = w;
+    w.onmessage = (e) => this.onMessage(e.data);
+    w.onerror = (e) => { e.preventDefault(); setStatus("Could not load Python. Check your internet, then reload the page.", false); };
+  },
+  onMessage(m) {
+    if (m.type === "ready") { this.ready = true; setStatus("Python is ready.", false); updateRunButtons(); }
+    else if (m.type === "loadfail") { setStatus("Could not load Python. Check your internet, then reload the page.", false); }
+    else if (m.type === "done" && this.job && m.id === this.job.id) {
+      clearTimeout(this.timer);
+      const job = this.job; this.job = null;
+      setStatus("Done.", false); updateRunButtons();
+      job.resolve({ out: m.out, timeout: false });
+    }
+  },
+  run(code, only) {
+    return new Promise((resolve) => {
+      const id = ++this.seq;
+      this.job = { id, resolve };
+      setStatus("Running the tests…", true); updateRunButtons();
+      this.worker.postMessage({ id, mod: lab.id, code, testName: "test_" + lab.id + ".py", test: lab.test, argv: only ? [String(only)] : [] });
+      this.timer = setTimeout(() => {
+        const job = this.job; this.job = null;
+        this.worker.terminate();
+        job.resolve({ out: "", timeout: true });
+        this.start(); // a fresh Python for the next run
+      }, TIME_LIMIT_MS);
+    });
+  },
+};
+
+function setStatus(text, busy) {
+  const s = $("#status");
+  s.textContent = text;
+  s.classList.toggle("busy", !!busy);
+}
+
+function updateRunButtons() {
+  const can = runner.ready && !runner.job;
+  $("#runall").disabled = !can;
+  $("#runone").disabled = !can || current === 0;
+}
+
+/* ---------- editor ---------- */
+function makeEditor() {
+  const wrap = $("#edwrap");
+  if (window.CodeMirror) {
+    editor = CodeMirror(wrap, {
+      mode: "python", lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
+      matchBrackets: true, autofocus: false, viewportMargin: 20,
+      extraKeys: {
+        Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection("    ", "end"),
+        "Shift-Tab": (cm) => cm.indentSelection("subtract"),
+        "Ctrl-Enter": () => runTests(0), "Cmd-Enter": () => runTests(0),
+      },
+    });
+    editor.on("change", onCodeChange);
+    return;
+  }
+  // Fallback when the code editor could not load: a plain text box that still handles Tab.
+  const ta = document.createElement("textarea");
+  ta.spellcheck = false;
+  ta.setAttribute("aria-label", "Your Python code");
+  wrap.appendChild(ta);
+  ta.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); onCodeChange(); }
+  });
+  ta.addEventListener("input", onCodeChange);
+  editor = { getValue: () => ta.value, setValue: (v) => { ta.value = v; onCodeChange(); }, refresh() {}, clearHistory() {} };
+}
+
+let saveTimer = 0;
+function onCodeChange() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => store.set(codeKey(lab.id), editor.getValue()), 300);
+  drawCard();
+}
+
+/* ---------- problem sheet ---------- */
+function renderTabs() {
+  const res = (card && card.results) || {};
+  const tabs = [`<a class="tab${current === 0 ? " on" : ""}" href="#${lab.id}">About</a>`];
+  for (const p of lab.problems) {
+    const r = res[p.num];
+    const mk = r === "pass" ? '<span class="mk pass">✓</span>' : r === "fail" ? '<span class="mk fail">✗</span>' : "";
+    tabs.push(`<a class="tab${current === p.num ? " on" : ""}" href="#${lab.id}/p${p.num}">${p.num} · ${esc(p.fn || p.title)}${mk}</a>`);
+  }
+  $("#tabs").innerHTML = tabs.join("");
+}
+
+function renderSheet() {
+  const sheet = $("#sheet");
+  if (current === 0) {
+    sheet.innerHTML = `<p class="kicker">${esc(lab.id.replace("lab", "Lab "))}</p><h1>${esc(lab.title)}</h1>
+      <div class="howto"><b>On this website</b><ol>
+        <li>Write your code on the right, or press <b>Upload .py</b> to use the file from your computer.</li>
+        <li>Press <b>Run all tests</b>. Read every <code>FAIL</code> line, fix your code, and run again.</li>
+        <li>Keep the result box on your screen. Your TA will check it. If your teacher asks for a picture, type your student ID and press <b>Save result PNG</b>.</li>
+      </ol></div>${lab.intro}
+      <div class="pager"><span></span><a href="#${lab.id}/p1">Problem 1 →</a></div>`;
+  } else {
+    const p = lab.problems.find((x) => x.num === current);
+    const inClass = /class/i.test(p.when);
+    const prev = current > 1 ? `<a href="#${lab.id}/p${current - 1}">← Problem ${current - 1}</a>` : `<a href="#${lab.id}">← About</a>`;
+    const next = current < lab.problems.length ? `<a href="#${lab.id}/p${current + 1}">Problem ${current + 1} →</a>` : "<span></span>";
+    sheet.innerHTML = `<p class="kicker">Problem ${p.num} of ${lab.problems.length}</p><h1>${esc(p.title)}</h1>
+      ${p.when ? `<span class="when${inClass ? " inclass" : ""}">${esc(p.when)}</span>` : ""}
+      ${p.html}<div class="pager">${prev}${next}</div>`;
+  }
+  $("#runone").textContent = current ? `Run problem ${current}` : "Run one problem";
+  updateRunButtons();
+}
+
+/* ---------- result card ---------- */
+function drawCard() {
+  const sid = $("#sid").value.trim();
+  $("#cardsid").textContent = sid || "—";
+  $("#cardlab").textContent = lab.id.replace("lab", "Lab ") + " · " + lab.title.replace(/^Lab \d+\s*[—–-]\s*/, "");
+  const res = (card && card.results) || {};
+  const n = lab.problems.length;
+  const passed = lab.problems.filter((p) => res[p.num] === "pass").length;
+  $("#score").textContent = card ? `Score ${passed}/${n}` : "Score –";
+  $("#chips").innerHTML = lab.problems.map((p) => {
+    const r = res[p.num] || "none";
+    const mark = r === "pass" ? "✓" : r === "fail" ? "✗" : "–";
+    const word = r === "pass" ? "pass" : r === "fail" ? "not yet" : "not run";
+    return `<button type="button" class="chip ${r}" data-p="${p.num}" title="Problem ${p.num}: ${word}"><b>${mark}</b>P${p.num}</button>`;
+  }).join("");
+  $("#whenrun").textContent = card ? "Tests run: " + fmtTime(card.time) + (card.note ? " · " + card.note : "") : "Not run yet.";
+  $("#stale").classList.toggle("show", !!card && card.hash !== hash(editor.getValue()));
+  renderTabsMarksOnly();
+}
+
+function renderTabsMarksOnly() { renderTabs(); }
+
+function fmtTime(t) {
+  const d = new Date(t);
+  const pad = (x) => String(x).padStart(2, "0");
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
+  return `${d.getDate()} ${mon} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function parseOutput(out) {
+  const results = {};
+  const re = /^Problem (\d+): \S+\s+(PASS|FAIL|NOT DONE|MISSING)/gm;
+  let m;
+  while ((m = re.exec(out))) results[+m[1]] = m[2] === "PASS" ? "pass" : "fail";
+  return results;
+}
+
+function showOutput(out) {
+  const html = esc(out).split("\n").map((line) => {
+    if (/\sPASS$/.test(line)) return line.replace(/PASS$/, '<span class="pass">PASS</span>');
+    if (/\s(FAIL|NOT DONE|MISSING)\s/.test(line)) return line.replace(/(FAIL|NOT DONE|MISSING)/, '<span class="fail">$1</span>');
+    if (/^Score:/.test(line)) return `<b>${line}</b>`;
+    if (/^(TIMEOUT|Could not load)/.test(line)) return `<span class="warn">${line}</span>`;
+    return line;
+  }).join("\n");
+  $("#output").innerHTML = html;
+}
+
+async function runTests(only) {
+  if (!runner.ready || runner.job) return;
+  const code = editor.getValue();
+  const h = hash(code);
+  const { out, timeout } = await runner.run(code, only);
+  const prev = card && card.hash === h ? card.results : {};
+  let results, note = "";
+  if (timeout) {
+    const secs = TIME_LIMIT_MS / 1000;
+    showOutput(`TIMEOUT: your code ran for more than ${secs} seconds and was stopped.\nDo you have a loop that never ends? Check the condition of every while loop.`);
+    results = only ? { ...prev, [only]: "fail" } : Object.fromEntries(lab.problems.map((p) => [p.num, "fail"]));
+    note = "timeout";
+  } else {
+    showOutput(out);
+    const got = parseOutput(out);
+    if (/^Could not load/m.test(out)) {
+      results = Object.fromEntries(lab.problems.map((p) => [p.num, "fail"]));
+      note = "code does not load";
+    } else {
+      results = only ? { ...prev, ...got } : got;
+    }
+  }
+  card = { hash: h, time: Date.now(), results, note };
+  store.set(cardKey(lab.id), card);
+  drawCard();
+}
+
+/* ---------- PNG of the result card ---------- */
+function savePng() {
+  const msg = (t) => { $("#msg").textContent = t; };
+  const sid = $("#sid").value.trim();
+  if (!sid) { msg("Type your student ID first. It is printed on the picture."); $("#sid").focus(); return; }
+  if (!card) { msg("Run the tests first."); return; }
+  if (card.hash !== hash(editor.getValue())) { msg("Your code changed. Run the tests again first."); return; }
+  msg("");
+  const W = 720, H = 300, S = 2;
+  const c = document.createElement("canvas");
+  c.width = W * S; c.height = H * S;
+  const g = c.getContext("2d");
+  g.scale(S, S);
+  const F = '"Segoe UI", Arial, sans-serif';
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#e3e6eb"; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
+  g.fillStyle = "#4338ca"; g.fillRect(0, 0, W, 6);
+  g.fillStyle = "#5b6472"; g.font = `600 14px ${F}`;
+  g.fillText("PYTHON LAB · " + lab.id.replace("lab", "LAB ").toUpperCase(), 28, 38);
+  g.fillStyle = "#1a1d23"; g.font = `700 20px ${F}`;
+  g.fillText(lab.title, 28, 66);
+  g.font = `400 16px ${F}`; g.fillStyle = "#5b6472";
+  g.fillText("Student ID", 28, 104);
+  g.fillStyle = "#1a1d23"; g.font = `700 22px Consolas, monospace`;
+  g.fillText(sid, 118, 105);
+  const n = lab.problems.length;
+  const passed = lab.problems.filter((p) => card.results[p.num] === "pass").length;
+  g.font = `700 34px ${F}`; g.textAlign = "right";
+  g.fillText(`Score ${passed}/${n}`, W - 28, 106);
+  g.textAlign = "center";
+  const gap = 10, cw = (W - 56 - gap * (n - 1)) / n;
+  lab.problems.forEach((p, i) => {
+    const r = card.results[p.num] || "none";
+    const x = 28 + i * (cw + gap), y = 132;
+    g.fillStyle = r === "pass" ? "#e5f5eb" : r === "fail" ? "#fbe7e8" : "#f7f8fa";
+    g.strokeStyle = r === "pass" ? "#1f8a4c" : r === "fail" ? "#c3313d" : "#e3e6eb";
+    g.lineWidth = 1.5;
+    g.beginPath(); g.roundRect ? g.roundRect(x, y, cw, 72, 10) : g.rect(x, y, cw, 72); g.fill(); g.stroke();
+    g.fillStyle = r === "pass" ? "#1f8a4c" : r === "fail" ? "#c3313d" : "#5b6472";
+    g.font = `700 26px ${F}`;
+    g.fillText(r === "pass" ? "✓" : r === "fail" ? "✗" : "–", x + cw / 2, y + 36);
+    g.font = `600 14px ${F}`;
+    g.fillText("Problem " + p.num, x + cw / 2, y + 60);
+  });
+  g.textAlign = "left"; g.fillStyle = "#5b6472"; g.font = `400 14px ${F}`;
+  g.fillText("Tests run: " + fmtTime(card.time) + (card.note ? " · " + card.note : ""), 28, 240);
+  g.fillText("Code fingerprint: " + card.hash, 28, 262);
+  c.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${lab.id}_result_${sid.replace(/[^\w-]/g, "")}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+}
+
+/* ---------- files ---------- */
+function downloadPy() {
+  const blob = new Blob([editor.getValue()], { type: "text/x-python" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = lab.id + ".py";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function isUntouched() { const v = editor.getValue(); return !v.trim() || v === lab.starter; }
+
+function uploadPy(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    if (!isUntouched() && !confirm(`Replace the code in the editor with ${file.name}?`)) return;
+    editor.setValue(String(r.result).replace(/\r\n/g, "\n"));
+    $("#output").textContent = `Loaded ${file.name}. Press Run all tests.`;
+  };
+  r.readAsText(file);
+}
+
+/* ---------- lab switching + routing ---------- */
+function openLab(id) {
+  lab = labById(id);
+  $("#labsel").value = lab.id;
+  $("#fname").textContent = lab.id + ".py";
+  const saved = store.get(codeKey(lab.id));
+  editor.setValue(typeof saved === "string" ? saved : lab.starter);
+  editor.clearHistory();
+  card = store.get(cardKey(lab.id));
+  $("#output").textContent = "";
+}
+
+function route() {
+  const m = location.hash.match(/^#(lab\d\d)(?:\/p(\d+))?$/);
+  const id = m ? m[1] : LABS[0].id;
+  if (id !== lab.id || !editor.__opened) { openLab(id); editor.__opened = true; }
+  const num = m && m[2] ? +m[2] : 0;
+  current = lab.problems.some((p) => p.num === num) ? num : 0;
+  renderSheet();
+  drawCard();
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- start ---------- */
+$("#labsel").innerHTML = LABS.map((l) => `<option value="${l.id}">${esc(l.id.replace("lab", "Lab "))}</option>`).join("");
+$("#labsel").addEventListener("change", (e) => { location.hash = "#" + e.target.value; });
+const sid = $("#sid");
+sid.value = store.get(SID_KEY) || "";
+sid.addEventListener("input", () => { store.set(SID_KEY, sid.value.trim()); drawCard(); });
+$("#upload").addEventListener("click", () => $("#filein").click());
+$("#filein").addEventListener("change", (e) => { uploadPy(e.target.files[0]); e.target.value = ""; });
+$("#download").addEventListener("click", downloadPy);
+$("#reset").addEventListener("click", () => {
+  if (isUntouched() || confirm("Delete your code and start again from the empty starter file?")) editor.setValue(lab.starter);
+});
+$("#runall").addEventListener("click", () => runTests(0));
+$("#runone").addEventListener("click", () => runTests(current));
+$("#savepng").addEventListener("click", savePng);
+$("#chips").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (b) location.hash = `#${lab.id}/p${b.dataset.p}`;
+});
+window.addEventListener("hashchange", route);
+
+makeEditor();
+route();
+runner.start();
+</script>
+</body>
+</html>

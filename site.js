@@ -371,8 +371,113 @@ table.t code{white-space:nowrap}
 @media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .pstars{margin-left:48px}.plist .ps{margin-left:auto}.plist .pt + .ps{margin-left:48px}}
 /* "You will" row, style set by goalsStyle in site-config.js (html[data-goals]):
    boxes = three white cards (looks like buttons) · text = one quiet line, no boxes (default) · off = hidden */
+/* Menu groups (sideCurrentModuleOnly): one box per kind of step, like the Roadmap cards */
+.nav li.nav-grp{margin:0 0 10px;padding:6px 4px 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.nav li.nav-grp:has(a.on){border-color:var(--t-frame);box-shadow:0 0 0 1px var(--t-frame)}
+.nav .nav-gk{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 10px 4px}
+.nav .nav-gl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav .nav-grp li.nk-lab a{border:1px solid transparent;background:none;margin:0}
+.nav .nav-grp li.nk-lab a:hover,.nav .nav-grp li.nk-lab a.on{background:var(--t-bg)}
+@media (max-width:900px){.nav li.nav-grp{display:contents}.nav .nav-gk{display:none}.nav .nav-gl{display:contents}}
+/* "Back to roadmap": a solid blue button at the top of the menu */
+.side .xlink{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 14px;padding:9px 12px;border-radius:10px;background:var(--accent);color:var(--accent-ink)!important;font-size:14px;font-weight:700;text-decoration:none;line-height:1.3}
+.side .xlink:hover{filter:brightness(.92);text-decoration:none}
+/* Next / previous module, at the bottom of the menu */
+.nav li.nav-mod{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px}
+.nav .nav-mod a{text-decoration:none}
+.nav .nm-next{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border:1px solid #1f8a4c;border-radius:12px;background:#1f8a4c;color:#fff}
+.nav .nm-next:hover{background:#187a41;border-color:#187a41;color:#fff}
+.nav .nm-next .nm-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:.9}
+.nav .nm-next .nm-t{font-weight:700;font-size:14.5px;color:#fff}
+.nav .nm-next.lock{border:1px dashed var(--line);background:var(--panel);color:var(--muted)}
+.nav .nm-next.lock:hover{background:var(--panel);border-color:var(--line)}
+.nav .nm-next.lock .nm-k,.nav .nm-next.lock .nm-t{color:var(--muted)}
+@media (prefers-color-scheme: dark){.nav .nm-next:not(.lock){background:#2fa564;border-color:#2fa564}.nav .nm-next:not(.lock):hover{background:#38b873;border-color:#38b873}.nav .nm-next:not(.lock) .nm-k,.nav .nm-next:not(.lock) .nm-t{color:#0b1a11}}
+.nav .nm-prev{font-size:13.5px;font-weight:600;color:var(--muted);padding:4px 12px}
+.nav .nm-prev:hover{color:var(--ink);background:none}
+@media (max-width:900px){.nav li.nav-mod{flex-direction:row;flex:none;align-items:center;margin:0}.nav .nm-next,.nav .nm-prev{white-space:nowrap;padding:6px 10px}.nav .nm-next .nm-k{display:none}.nav .nm-next .nm-t::before{content:"Next: "}}
+/* ---------- projector mode (html.proj-on) ---------- */
+.pj-open{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:-6px 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13.5px/1.3 var(--sans);cursor:pointer}
+.pj-open:hover{background:var(--t-bg);border-color:var(--t-line)}
+.pj-open[hidden]{display:none}
+.pj-msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 14px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+html.proj-on{--pf-scale:1.25}
+html.proj-on .side,html.proj-on .side-show,html.proj-on .site-next{display:none!important}
+html.proj-on .app{display:block!important}
+html.proj-on .proj-off{display:none!important}
+html.proj-on main{zoom:var(--pf-scale);box-sizing:border-box;width:calc(100vw / var(--pf-scale));max-width:none!important;margin:0!important;padding:calc(86px / var(--pf-scale)) calc(40px / var(--pf-scale)) calc(100px / var(--pf-scale))!important}
+html.proj-on main > header,html.proj-on main .pg,html.proj-on .lesson-body,html.proj-on .body{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+html.proj-on .pg{padding:0!important}
+html.proj-on .prose,html.proj-on .lesson-body > *,html.proj-on .body > *{max-width:none!important}
+/* On the projector there is no frame inside a frame: the page heading and the cards lose their boxes. */
+html.proj-on main > header,html.proj-on .pg > header{background:none!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html.proj-on main > header h1,html.proj-on .pg > header h1{font-size:2.1em}
+html.proj-on .lesson-body > .card,html.proj-on .body > .card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html.proj-on .lesson-body > .prose,html.proj-on .body > .prose,html.proj-on .lesson-body > p,html.proj-on .body > p{font-size:1.2em;line-height:1.7}
+html.proj-on .card > h3{font-size:1.45em;margin:.5em 0 .4em}
+html.proj-on .card .do{max-width:none;font-size:1.08em}
+/* A card with a flowchart, for a lecture-room projector: few things, all big.
+   The question on top, the flowchart on the left (as big as it can be, following the block that is running),
+   Variables / Output, the player and Check big on the right. The how-to steps are left out (the teacher says them). */
+html.proj-on .card.proj-fit{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px 0;height:calc((100vh - 232px) / var(--pf-scale));min-height:320px;overflow:hidden;margin-bottom:0}
+html.proj-on .proj-fit > .pj-left{grid-column:1;grid-row:1;overflow:visible;font-size:1.3em;line-height:1.4;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+html.proj-on .proj-fit > .pj-left .tag{display:inline-block;margin-bottom:2px}
+html.proj-on .proj-fit > .pj-left > :is(h3,p){margin:2px 0}
+html.proj-on .proj-fit > .pj-left :is(ol.do,details,.under){display:none}
+html.proj-on .proj-fit > .host{grid-column:1;grid-row:2;min-height:0;display:flex;flex-direction:column}
+html.proj-on .proj-fit .host > .wb{border:0!important;border-radius:0!important;background:none!important;overflow:visible;flex:1;min-height:0;margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,35%);grid-template-rows:auto minmax(0,1fr) auto auto auto;column-gap:24px;row-gap:12px}
+html.proj-on .proj-fit .wb-main,html.proj-on .proj-fit .wb-left{display:contents}
+html.proj-on .proj-fit .wb-bar{grid-column:2;grid-row:1;border:0;padding:0;font-size:1.15em}
+html.proj-on .proj-fit .wb-bar:not(:has(.argbox)){display:none}
+html.proj-on .proj-fit .wb-stage{grid-column:1;grid-row:1 / span 5;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+html.proj-on .proj-fit .wb-tools{position:static;align-self:flex-end;margin:6px 8px 0 0;box-shadow:none}
+html.proj-on .proj-fit .wb-chart{flex:1;min-height:0;overflow:auto}
+html.proj-on .proj-fit .wb-chart.has-tools{padding-top:6px}
+html.proj-on .proj-fit .wb-side{grid-column:2;grid-row:2;min-height:110px;max-height:none;overflow:auto;border:0;background:none;font-size:1.2em}
+html.proj-on .proj-fit .wb-vars,html.proj-on .proj-fit .wb-inline .wb-vars{border:0;max-height:none;flex:none!important;overflow:visible!important}
+html.proj-on .proj-fit .wb-side .tabs,html.proj-on .proj-fit .wb-side .tab-body{flex:none}
+html.proj-on .proj-fit .tabs{border-bottom:1px solid var(--line)}
+html.proj-on .proj-fit .wb-ctrl{grid-column:2;grid-row:3;flex-wrap:wrap;gap:10px;border:0;background:none;padding:4px 0 0}
+html.proj-on .proj-fit .wb-ctrl .btn{min-height:56px;min-width:64px}
+html.proj-on .proj-fit .wb-ctrl .btn svg{width:24px;height:24px}
+html.proj-on .proj-fit .wb-player{margin-right:0}
+html.proj-on .proj-fit .wb-ctrl .speed{display:none}
+html.proj-on .proj-fit .wb-left > .wb-status{grid-column:2;grid-row:4;border:0;background:var(--soft);border-radius:10px;padding:8px 12px;min-height:0;font-size:1.05em;line-height:1.35}
+html.proj-on .proj-fit .wb-tests{grid-column:2;grid-row:5;padding:4px 0 0;border:0;background:none;font-size:.95em}
+html.proj-on .proj-fit .wb-tests .btn{min-height:52px;font-size:1em}
+@media (max-width:1100px){html.proj-on .card.proj-fit{grid-template-rows:auto auto;height:auto;overflow:visible}html.proj-on .proj-fit .host > .wb{display:block}html.proj-on .proj-fit .wb-main,html.proj-on .proj-fit .wb-left{display:block}}
+.pj-ui{font-family:var(--sans);color:var(--ink)}
+.pj-top{position:fixed;top:0;left:0;right:0;z-index:2000;display:flex;align-items:center;gap:16px;height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pj-title{min-width:0;flex:1;display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden}
+.pj-title b{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.pj-title span{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.pj-count{font-weight:700;font-size:15px;color:var(--muted)}
+.pj-tools{display:flex;align-items:center;gap:8px}
+.pj-ui button{font:600 14px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer;min-height:36px}
+.pj-ui button:hover:not(:disabled){background:var(--t-bg);border-color:var(--t-line)}
+.pj-ui button:disabled{opacity:.45;cursor:default}
+.pj-ui button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pj-fs{display:inline-flex;gap:6px}
+.pj-val{min-width:58px;font-variant-numeric:tabular-nums}
+.pj-ui kbd{font:600 11px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:4px;color:var(--muted)}
+.pj-dots{position:fixed;top:52px;left:0;right:0;z-index:2000;display:flex;gap:6px;padding:8px 16px;background:var(--bg)}
+.pj-dots button{flex:1;height:8px;min-height:0;padding:0;border:0;border-radius:4px;background:var(--line)}
+.pj-dots button.k-plain{background:var(--e-line)}
+.pj-dots button.k-turn{background:var(--t-line)}
+.pj-dots button:hover:not(:disabled){background:var(--accent);border:0}
+.pj-dots button.on{background:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.pj-bottom{position:fixed;left:0;right:0;bottom:0;z-index:2000;display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px;padding:0 20px;background:var(--panel);border-top:1px solid var(--line)}
+.pj-hint{font-size:13px;color:var(--muted)}
+.pj-nav{display:flex;gap:10px}
+.pj-nav button{font-size:16px;padding:9px 20px;min-height:44px}
+.pj-ui .pj-next:not(:disabled){background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.pj-ui .pj-next:hover:not(:disabled){background:#187a41;border-color:#187a41;color:#fff}
+@media (max-width:900px){.pj-open{display:none}.pj-hint{display:none}.pj-title b{display:none}.pj-ui kbd{display:none}}
+.side .brand-k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.side .brand-n{margin-left:10px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.side .brand-n.done{color:var(--ok)}
 html[data-goals="off"] .site-goals{display:none}
-html[data-goals="text"] .site-goals{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:2px 0 12px;padding:0;background:none;border:0}
+html[data-goals="text"] .site-goals{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:2px 0 12px;padding:0;background:none;border:0}
 html[data-goals="text"] .site-goals li{display:inline;padding:0;background:none;border:0;border-radius:0;font-weight:400;font-size:14.5px;color:var(--muted);line-height:1.5}
 html[data-goals="text"] .site-goals li.h{display:inline;font-weight:700;color:var(--muted)}
 html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";display:inline;width:auto;height:auto;margin:0 4px 0 0;background:none;color:var(--muted);font:inherit;font-weight:700;opacity:1}
@@ -568,6 +673,48 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
       const allDone = total > 0 && done === total;
       const title = g.head.textContent.replace(/^\s*Module \d+\s*·\s*/, "");
       const here = n === module;
+      // sideCurrentModuleOnly (site-config.js): the menu shows only the module of this page. false = the old look (other modules folded).
+      if (CFG.sideCurrentModuleOnly) {
+        g.head.style.display = "none";
+        if (!here) { g.items.forEach((li) => { li.style.display = "none"; }); return; }
+        // The module card is gone: its heading takes the place of the page name at the top of the menu ("Flowchart Lab" / "Python Lab" / "Python guide").
+        const brand = document.querySelector(".side .brand");
+        if (brand) brand.innerHTML = `<span class="brand-k">Module ${n}</span>${esc(title)}${total ? `<span class="brand-n${allDone ? " done" : ""}">${allDone ? "✓" : done + "/" + total}</span>` : ""}`;
+        // Group the rows like the Roadmap cards: Lessons · Python guide · Lab NN · Flowchart · Lab NN · Python.
+        const runs = [];
+        g.items.forEach((li) => {
+          const k = kindOf(li); li.classList.add("nk-" + k);
+          let key = k, kicker = k === "guide" ? "Python guide" : "Lessons";
+          if (k === "lab") {
+            const txt = li.textContent, flow = /Flowchart/.test(txt), num = (/Lab (\d+)/.exec(txt) || [])[1];
+            const labId = num ? "lab" + String(num).padStart(2, "0") : "";
+            key = "lab:" + (labId || runs.length) + (flow ? ":flow" : ":py"); kicker = labNo(labId) + " · " + (flow ? "Flowchart" : "Python");
+            // The second line of the Roadmap card: "Problems 1–2" or the name of the lab.
+            const span = li.querySelectorAll("a > span")[1], stp = STEPS.find((x) => x.kind === (flow ? "flow" : "python") && x.lab === labId);
+            if (span && stp && exists(stp)) span.textContent = flow ? "Problems " + flowProblems(stp).join("–") : ((LABS[labId] && LABS[labId].title) || span.textContent).replace(/^Lab \d+\s*[—–-]\s*/, "");
+          }
+          const lastRun = runs[runs.length - 1];
+          if (lastRun && lastRun.key === key) lastRun.items.push(li); else runs.push({ key, kicker, items: [li] });
+        });
+        runs.forEach((r) => {
+          const grp = document.createElement("li"); grp.className = "nav-grp";
+          grp.innerHTML = `<div class="nav-gk">${esc(r.kicker)}</div><ul class="nav-gl"></ul>`;
+          r.items[0].before(grp);
+          const gl = grp.querySelector(".nav-gl"); r.items.forEach((li) => gl.appendChild(li));
+        });
+        // At the bottom of the menu: go to the next module (grey with a lock while it is not open) or back to the one before.
+        ul.querySelectorAll(".nav-mod").forEach((x) => x.remove());
+        const firstOf = (m) => STEPS.find((st) => st.module === m && exists(st));
+        const nextM = CFG.modules.find((x) => x.n === n + 1), prevM = CFG.modules.find((x) => x.n === n - 1);
+        let mh = "";
+        if (nextM && firstOf(nextM.n)) {
+          const open = isOpen(nextM.n);
+          mh += `<a class="nm-next${open ? "" : " lock"}" href="${url(firstOf(nextM.n))}"><span class="nm-k">${open ? "Next module →" : "🔒 Opens before its class"}</span><span class="nm-t">Module ${nextM.n} · ${esc(nextM.title)}</span></a>`;
+        }
+        if (prevM && firstOf(prevM.n)) mh += `<a class="nm-prev" href="${url(firstOf(prevM.n))}">← Module ${prevM.n} · ${esc(prevM.title)}</a>`;
+        if (mh) { const mli = document.createElement("li"); mli.className = "nav-mod"; mli.innerHTML = mh; ul.appendChild(mli); }
+        return;
+      }
       // Small labels inside the module: "Lessons" / "Python guide" above runs of 2+ rows; labs are buttons of their own.
       let last = "";
       g.items.forEach((li, i) => {
@@ -581,8 +728,6 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
       g.items = [...new Set(g.items)];
       const subs = []; let el = g.head.nextElementSibling;
       while (el && !el.classList.contains("nav-wk") && !el.classList.contains("nav-sep")) { subs.push(el); el = el.nextElementSibling; }
-      // sideCurrentModuleOnly (site-config.js): the menu shows only the module of this page. false = the old look (other modules folded).
-      if (CFG.sideCurrentModuleOnly && !here) { g.head.style.display = "none"; subs.forEach((li) => { li.style.display = "none"; }); return; }
       g.head.className = "nav-wk fold" + (here ? " here" : "") + (allDone ? " alldone" : "");
       g.head.innerHTML = `<button type="button"><span class="mb" aria-hidden="true">${allDone ? "✓" : n}</span><span class="mt"><small>Module ${n}</small>${esc(title)}</span>${total ? `<span class="fd${allDone ? " done" : ""}">${done}/${total}</span>` : ""}<span class="car" aria-hidden="true">▸</span></button>`;
       const btn = g.head.querySelector("button");
@@ -679,11 +824,186 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
   }
   if (document.body) hlStart(); else document.addEventListener("DOMContentLoaded", hlStart);
 
+
+  // ---------- projector mode ----------
+  // A presentation view of a lesson / guide page for the classroom projector: one block at a time, big text, no menu.
+  // It uses the real page (not a copy), so the flowcharts and code boxes keep working.
+  // Slides: the page heading, then every card (Example / Your turn) on its own, and the text between cards together.
+  const proj = { on: false, slides: [], kids: [], i: 0, ui: null };
+  const PROJ_MIN = 0.8, PROJ_MAX = 2;
+  // Text size: what the teacher chose (kept), or by default one that suits the height of the screen (1.8 on a 1080p projector, 1.2 on 720p).
+  function projAuto() { return Math.round(Math.max(1.2, Math.min(1.8, window.innerHeight / 600)) * 10) / 10; }
+  function projScale() { const v = +get("ui", "projScale"); return v >= PROJ_MIN && v <= PROJ_MAX ? v : projAuto(); }
+  function projBuild() {
+    const main = document.querySelector("main"), body = main && main.querySelector(".lesson-body, .body");
+    if (!body) return false;
+    const head = main.querySelector("header");
+    const slides = [];
+    if (head) slides.push({ els: [head], kind: "title" });
+    let run = null;
+    [...body.children].forEach((c) => {
+      if (c.matches(".card")) { run = null; slides.push({ els: [c], kind: c.classList.contains("turn") ? "turn" : "plain" }); }
+      else { if (!run) { run = { els: [], kind: "text" }; slides.push(run); } run.els.push(c); }
+    });
+    proj.slides = slides.filter((sl) => sl.els.some((e) => e.textContent.trim() || e.querySelector("svg,pre,img")));
+    // A card with a flowchart gets a fixed layout: the words on the left, the flowchart (shrunk to fit the height) on the right.
+    proj.fit = [];
+    [...body.children].filter((c) => c.matches(".card") && c.querySelector(".host .wb")).forEach((c) => {
+      const host = c.querySelector(":scope > .host"); if (!host || c.querySelector(":scope > .pj-left")) return;
+      const order = [...c.children], left = document.createElement("div");
+      left.className = "pj-left";
+      order.filter((k) => k !== host).forEach((k) => left.appendChild(k));
+      c.insertBefore(left, host);
+      c.classList.add("proj-fit"); proj.fit.push({ card: c, order });
+    });
+    proj.kids = [head, ...body.children].filter(Boolean);
+    proj.head = head;
+    return proj.slides.length > 0;
+  }
+  function projShow(i) {
+    proj.i = Math.max(0, Math.min(proj.slides.length - 1, i));
+    const here = new Set(proj.slides[proj.i].els);
+    proj.kids.forEach((e) => e.classList.toggle("proj-off", !here.has(e)));
+    const ui = proj.ui, n = proj.slides.length;
+    ui.querySelector(".pj-count").textContent = (proj.i + 1) + " / " + n;
+    ui.querySelectorAll(".pj-dots button").forEach((b, k) => b.classList.toggle("on", k === proj.i));
+    ui.querySelector('[data-p="prev"]').disabled = proj.i === 0;
+    const go = document.querySelector("main .site-go"), last = proj.i === n - 1, nx = ui.querySelector('[data-p="next"]');
+    nx.disabled = last && !go;
+    nx.textContent = last && go ? "Next page →" : "Next →";
+    window.scrollTo(0, 0);
+    // Flowcharts measure themselves when they appear: tell them the size changed.
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+  }
+  function projScaleTo(v, keep = true) {
+    v = Math.round(Math.max(PROJ_MIN, Math.min(PROJ_MAX, v)) * 100) / 100;
+    if (keep) set("ui", "projScale", v); // only a size the teacher chose is kept
+    document.documentElement.style.setProperty("--pf-scale", v);
+    if (proj.ui) proj.ui.querySelector(".pj-val").textContent = Math.round(v * 100) + "%";
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+  }
+  function projUi() {
+    const head = proj.head, kick = head && head.querySelector(".kicker"), h1 = head && head.querySelector("h1");
+    const ui = document.createElement("div");
+    ui.className = "pj-ui"; ui.id = "pj-ui";
+    ui.innerHTML = `<div class="pj-top"><div class="pj-title"><b></b><span></span></div><span class="pj-count"></span>
+        <div class="pj-tools"><span class="pj-fs" role="group" aria-label="Text size"><button type="button" data-p="down" title="Smaller text (-)" aria-label="Smaller text">A−</button><button type="button" data-p="reset" class="pj-val" title="Reset text size" aria-label="Reset text size"></button><button type="button" data-p="up" title="Larger text (+)" aria-label="Larger text">A+</button></span>
+        <button type="button" data-p="full" title="Full screen (F)" aria-label="Full screen">⛶</button>
+        <button type="button" data-p="exit" title="Exit (Esc)">✕ Exit <kbd>Esc</kbd></button></div></div>
+      <div class="pj-dots" role="group" aria-label="Slides">${proj.slides.map((sl, k) => `<button type="button" class="k-${sl.kind}" data-k="${k}" aria-label="Slide ${k + 1}"></button>`).join("")}</div>
+      <div class="pj-bottom"><span class="pj-hint">← → move · + − text size · F full screen</span><span class="pj-nav"><button type="button" data-p="prev">← Previous</button><button type="button" data-p="next" class="pj-next">Next →</button></span></div>`;
+    ui.querySelector(".pj-title b").textContent = kick ? kick.textContent.replace(/\s+/g, " ").trim() : "";
+    ui.querySelector(".pj-title span").textContent = h1 ? h1.textContent.trim() : document.title;
+    ui.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.k != null) return projShow(+b.dataset.k);
+      const a = b.dataset.p;
+      if (a === "prev") projShow(proj.i - 1);
+      else if (a === "next") { if (proj.i < proj.slides.length - 1) projShow(proj.i + 1); else { const go = document.querySelector("main .site-go"); if (go) go.click(); } }
+      else if (a === "down") projScaleTo(projScale() - 0.1);
+      else if (a === "up") projScaleTo(projScale() + 0.1);
+      else if (a === "reset") { set("ui", "projScale", ""); projScaleTo(projAuto(), false); }
+      else if (a === "full") projFull();
+      else if (a === "exit") projClose();
+    });
+    return ui;
+  }
+  function projFull() {
+    try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* not allowed: ignore */ }
+  }
+  function projKey(e) {
+    if (!proj.on || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { if (!document.fullscreenElement) projClose(); return; }
+    const t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+    if (typing) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); proj.ui.querySelector('[data-p="next"]').click(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); proj.ui.querySelector('[data-p="prev"]').click(); }
+    else if (e.key === "+" || e.key === "=") projScaleTo(projScale() + 0.1);
+    else if (e.key === "-" || e.key === "_") projScaleTo(projScale() - 0.1);
+    else if (e.key === "f" || e.key === "F") projFull();
+  }
+  function projOpen() {
+    if (proj.on) return;
+    if (!projBuild()) { projMsg("Projector mode works on lesson and Python guide pages."); return; }
+    proj.on = true;
+    proj.ui = projUi(); document.body.appendChild(proj.ui);
+    document.documentElement.classList.add("proj-on");
+    projScaleTo(projScale(), false);
+    projShow(0);
+    try { sessionStorage.setItem("site:proj", "1"); } catch (e) { /* ignore */ }
+    proj.ui.querySelector('[data-p="next"]').focus({ preventScroll: true });
+  }
+  // Put the cards that were laid out for the projector back as they were.
+  function projUnfit() {
+    (proj.fit || []).forEach(({ card, order }) => {
+      order.forEach((k) => card.appendChild(k));
+      const left = card.querySelector(":scope > .pj-left"); if (left) left.remove();
+      card.classList.remove("proj-fit");
+    });
+    proj.fit = [];
+  }
+  function projClose() {
+    if (!proj.on) return;
+    proj.on = false;
+    projUnfit();
+    proj.kids.forEach((e) => e.classList.remove("proj-off"));
+    document.documentElement.classList.remove("proj-on");
+    document.documentElement.style.removeProperty("--pf-scale");
+    if (proj.ui) proj.ui.remove();
+    proj.ui = null;
+    try { sessionStorage.removeItem("site:proj"); } catch (e) { /* ignore */ }
+    if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* ignore */ } }
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+  }
+  function projMsg(t) {
+    const old = document.getElementById("pj-msg"); if (old) old.remove();
+    const m = document.createElement("div"); m.id = "pj-msg"; m.className = "pj-msg"; m.setAttribute("role", "status"); m.textContent = t;
+    document.body.appendChild(m); setTimeout(() => m.remove(), 3500);
+  }
+  // The page changed while the projector is on (the Next button went to the next lesson): rebuild the slides.
+  function projRoute() {
+    if (!proj.on) return;
+    setTimeout(() => {
+      if (!proj.on) return;
+      const old = proj.ui; proj.kids.forEach((e) => e.classList.remove("proj-off")); projUnfit();
+      if (!projBuild()) { projClose(); return; }
+      proj.ui = projUi(); old.replaceWith(proj.ui); projScaleTo(projScale(), false); projShow(0);
+    }, 500);
+  }
+  // The "Projector mode" button sits in the menu, under "Back to roadmap". It is hidden on pages that have no slides.
+  function projInit() {
+    if (!CFG.projectorMode) return; // switched off in site-config.js (projectorMode: true brings the button back)
+    const side = document.querySelector(".side"), anchor = side && side.querySelector(".xlink");
+    if (!side || !anchor) return;
+    injectCss();
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pj-open"; b.title = "Show this page big, one block at a time";
+    b.innerHTML = `<span aria-hidden="true">▣</span> Projector mode`;
+    b.addEventListener("click", projOpen);
+    anchor.after(b);
+    const sync = () => { b.hidden = !document.querySelector("main .lesson-body, main .body"); };
+    sync();
+    // The page is drawn after this script runs, and again on every route: look again whenever <main> changes.
+    const mainEl = document.querySelector("main");
+    if (mainEl && window.MutationObserver) new MutationObserver(sync).observe(mainEl, { childList: true });
+    window.addEventListener("hashchange", () => { setTimeout(sync, 400); projRoute(); });
+    document.addEventListener("keydown", projKey);
+    // Came here from another page while the projector was on: keep it on.
+    let resume = false;
+    try { resume = sessionStorage.getItem("site:proj") === "1"; } catch (e) { /* ignore */ }
+    if (resume) setTimeout(() => {
+      if (document.querySelector("main .lesson-body, main .body")) projOpen();
+      else { try { sessionStorage.removeItem("site:proj"); } catch (e) { /* ignore */ } }
+    }, 900);
+  }
+  if (document.body) projInit(); else document.addEventListener("DOMContentLoaded", projInit);
+
   window.Site = {
     ROOT, CFG, LABS, STEPS, sid, setSid, validSid, signOut, requireSid, get, set,
     moduleOf, isOpen, exists, same, find, url, label, labNo, lessonNum, guideNum, guideTitle, inClass, flowProblems,
     lessonDone, guideDone, flowDone, flowCount, pyResults, pyPassed, stepDone, current, dueDate, pyStatus,
     nextBar, backBtn, prevStep, sideNav, initSide, lockedPage, whoHtml, injectCss, problemList, starsText,
     goals, progress, setProgress, foldNav, nowModule, howTo, hlPy, errorTip,
+    projector: { open: projOpen, close: projClose },
   };
 })();
