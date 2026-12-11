@@ -65,12 +65,51 @@ button{font:inherit;color:inherit}
 .app.side-off .side-show{display:inline-flex}
 .sb-page > .backlink{display:block;max-width:var(--page-w);margin:0 auto 10px}
 .app.side-off main{padding-top:64px}
-.lab-problem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 10px;margin:0 0 14px}
-.lab-problem > :first-child{margin-top:10px}
-.lab-problem h3{font-size:16px;margin:16px 0 4px}
-.lab-problem details{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
-.lab-problem summary{cursor:pointer}
-.lab-problem .tw{overflow-x:auto}
+/* Lab Flowchart problem page: the same page as the Python Lab. Chips on top, problem sheet on the left (40%),
+   the flowchart where the Python Lab has its steps column (60%). The checklist is under the problem sheet.
+   Two columns only when the page is at least 1100px wide (the flowchart column then gets 650px or more; a finished
+   flowchart is wide, so a narrower column makes it too small). It is a container query: hiding the menu on a 1280px
+   screen, or a 1920px screen with the menu open, gives two columns. Narrower = one column. */
+.fpage{container-type:inline-size;max-width:1800px;margin:0 auto}
+.fpage > .ftabs,.fpage > .fcols,.fpage > #labnext{max-width:var(--page-w);margin-left:auto;margin-right:auto}
+.ftabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 auto 14px}
+.ftabkey{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;padding-left:10px}
+.ftab{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink);font-size:14px;cursor:pointer}
+.ftab:hover{background:var(--soft)}
+.ftab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.ftab .mk{font-size:12px;font-weight:700;color:var(--ok)}
+.ftab.on .mk{color:inherit}
+.ftab .flag{font-size:13px;color:var(--warn,#9a6700)}
+.ftab.on .flag{color:inherit}
+.fcols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;align-items:start}
+.fleft{min-width:0;display:flex;flex-direction:column;gap:16px}
+.fright{min-width:0}
+.fright > .wb{margin-top:0}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.sheet .kicker{margin:0;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.sheet h1{font-size:26px;line-height:1.25;margin:2px 0 10px;letter-spacing:-.01em}
+.sheet p{margin:10px 0}
+.sheet li{margin:4px 0}
+.sheet .tw{overflow-x:auto}
+.sheet details{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.sheet details[open]{background:var(--bg)}
+.sheet summary{cursor:pointer;color:var(--accent);font-weight:600}
+.sheet pre{margin:12px 0}
+.when{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.when.inclass{background:var(--warn-soft);color:var(--ink)}
+.duesm{font-size:13px;color:var(--muted);margin-left:8px}
+.btn.jumpwb{display:none;margin:10px 0 0;width:100%;justify-content:center}
+.fleft .finish{margin:0}
+@container (max-width:1099px){
+  .btn.jumpwb{display:flex}
+  /* one column: problem, then the flowchart, then the checklist (it talks about the buttons under the flowchart) */
+  .fleft{display:contents}
+  .fleft > .sheet{order:1} .fright{order:2} .fleft > .finish{order:3}
+}
+@container (min-width:1100px){
+  .fpage > .ftabs,.fpage > .fcols,.fpage > #labnext{max-width:none}
+  .fcols{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+}
 /* Lab Flowchart: the hand-in checklist, right under "Check my flowchart" */
 .finish{background:var(--panel);border:2px solid var(--t-line);border-radius:14px;padding:14px 18px 12px;margin:16px 0 0}
 .finish h2{font-size:17px;margin:0 0 2px}
@@ -91,7 +130,6 @@ button{font:inherit;color:inherit}
 .sb-files .btn{text-align:left;line-height:1.25;flex-direction:column;align-items:flex-start;gap:1px}
 .sb-files .btn.restart{flex-direction:row;align-items:center;gap:6px}
 .sb-files .grow{flex:1}
-.lab-problem details > summary{color:var(--accent);font-weight:600}
 
 main{padding:40px 32px 96px;min-width:0}
 main > header,.lesson-body > .prose,.pager,.sb-page > header,.sb-page > .prose{max-width:var(--page-w);margin-left:auto;margin-right:auto}
@@ -1902,8 +1940,17 @@ function renderLesson(main, L, idx) {
   }
 }
 const DEFAULT_SANDBOX = fn('my_function', ['x'], [R('x')]);
-// Lab Flowchart: the whole problem, shown open (the same text as the Python Lab page).
-function labProblem(p) { return `<div class="lab-problem">${p.html}</div>`; }
+// Lab Flowchart: chips on top, like the Python Lab (All problems · 1 · 2 …). ✓ = flowchart done (tests pass + PNG saved).
+function labTabs(labId, nums, lab, current, isDone) {
+  const inClass = n => /class/i.test(((lab.problems.find(x => x.num === n)) || {}).when || '');
+  const chips = [`<a class="ftab" href="#lab/${labId}">All problems</a>`];
+  for (const n of nums) {
+    const q = lab.problems.find(x => x.num === n) || {};
+    chips.push(`<a class="ftab${n === current ? ' on' : ''}" href="#lab/${labId}/p${n}">${inClass(n) ? '<span class="flag" title="Do this one in class">⚑</span>' : ''}${n} · ${esc(q.fn || q.title || '')}${isDone(n) ? '<span class="mk">✓</span>' : ''}</a>`);
+  }
+  if (nums.some(inClass)) chips.push('<span class="ftabkey">⚑ = do in class</span>');
+  return `<nav class="ftabs" aria-label="Problems">${chips.join('')}</nav>`;
+}
 function renderSandbox(main, h = 'sandbox') {
   // #sandbox/new/<name>/<p1,p2> comes from the "Draw it first?" button in Python Lab:
   // start a flowchart with that function name and parameters (unless the Sandbox already holds that function).
@@ -1995,11 +2042,15 @@ function renderLabFlow(main, labId, num) {
   // The green Next button goes to the next problem. Only the last problem's button goes on to the next step.
   const nextNum = at < nums.length - 1 ? nums[at + 1] : null;
   const back = at > 0 ? { href: `#lab/${labId}/p${nums[at - 1]}`, title: `Problem ${nums[at - 1]}` } : { href: `#lab/${labId}`, title: 'All problems' };
-  main.innerHTML = `<div class="sb-page"><a class="backlink" href="#lab/${labId}">← All problems</a><header><p class="kicker">Module ${step.module} · ${Site.labNo(labId)} · Flowchart · Problem ${num}</p>
-      <h1>Problem ${num}: ${esc(p.title)}</h1>
-      <p class="lede">Read the problem. Draw <code>${esc(sig)}</code> below, then press <b>Check my flowchart</b>. It only needs the right answers.</p></header>
-    ${labProblem(p)}
-    <div id="sbwb"></div>
+  const inClass = /class/i.test(p.when || '');
+  main.innerHTML = `<div class="fpage">${labTabs(labId, nums, lab, num, isDone)}
+    <div class="fcols">
+    <div class="fleft">
+    <article class="sheet"><p class="kicker">Flowchart · Problem ${num} of ${nums.length}</p><h1>${esc(p.title)}</h1>
+      ${p.when ? `<span class="when${inClass ? ' inclass' : ''}">${esc(p.when)}</span>` : ''}<span class="duesm">${Site.starsText(p.stars)} · due ${esc(p.due)}</span>
+      <p>Draw <code>${esc(sig)}</code> in the flowchart box, then press <b>Check my flowchart</b>. It only needs the right answers.</p>
+      <button type="button" class="btn jumpwb" id="jumpwb">↓ Go to the flowchart</button>
+      ${p.html}</article>
     <section class="finish" aria-labelledby="finh">
       <h2 id="finh">Checklist: before you hand in</h2>
       <p class="sub">This problem is done when all 3 are ticked.</p>
@@ -2013,11 +2064,15 @@ function renderLabFlow(main, labId, num) {
         <button type="button" class="btn restart ic" id="newp">${ICON.trash}<span>Start over</span></button>
       </div>
     </section>
+    </div>
+    <div class="fright" id="sbwb"></div>
+    </div>
     <div id="labnext"></div></div>`;
   const msg = t => { $('#sbmsg').textContent = t; };
   // Save PNG sits in line 3 of the checklist (paint() puts it back each time it draws the list).
   const png = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', id: 'png', textContent: 'Save PNG' });
-  const callTable = [...main.querySelectorAll('.lab-problem table')].find(x => /^\s*Call/.test((x.querySelector('th') || {}).textContent || ''));
+  $('#jumpwb').addEventListener('click', () => $('#sbwb').scrollIntoView({ block: 'start' }));
+  const callTable = [...main.querySelectorAll('.sheet table')].find(x => /^\s*Call/.test((x.querySelector('th') || {}).textContent || ''));
   const shown = callTable ? [...callTable.querySelectorAll('tr')].filter(r => r.querySelector('td')).length : 0; // examples in the Call / Returns table
   let wb = null;
   const sigOk = () => !!wb && wb.prog.name === p.fn && wb.prog.params.join(',') === p.params.join(',');
@@ -2033,6 +2088,7 @@ function renderLabFlow(main, labId, num) {
     // Save PNG is the main button only when it is the next thing to do (after all tests pass).
     png.classList.toggle('primary', !!s.pass && !s.png);
     const done = nums.filter(isDone).length;
+    const tabs = main.querySelector('.ftabs'); if (tabs) tabs.outerHTML = labTabs(labId, nums, lab, num, isDone); // the ✓ on the chips
     const why = done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`;
     $('#labnext').innerHTML = nextNum
       ? `<nav class="site-next">${Site.backBtn(back)}<span class="why">${done} of ${nums.length} flowcharts done.</span><a class="site-go" href="#lab/${labId}/p${nextNum}">Next: Problem ${nextNum} →</a></nav>`
