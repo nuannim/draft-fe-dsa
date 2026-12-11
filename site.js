@@ -310,6 +310,9 @@ table.t{border:1px solid var(--line);border-radius:12px;border-collapse:separate
 table.t th,table.t td{padding:8px 14px;border-bottom:1px solid var(--line)}
 table.t tr:last-child td{border-bottom:0}
 table.t th{background:var(--t-bg);color:var(--t-ink);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+/* pictures in a lab problem (inline SVG from lab*/fig_*.svg, built into lab-data.js) */
+.figs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+.figs svg{display:block;max-width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;box-sizing:border-box}
 /* buttons */
 .btn{border-radius:9px;border-color:var(--line);font-weight:500;transition:background .15s,box-shadow .15s}
 .btn:hover:not(:disabled){background:var(--t-bg);border-color:var(--t-line);color:var(--t-ink)}
@@ -347,7 +350,7 @@ details.site-how > summary{color:var(--e-ink)}
 .module.here,.nav .nav-wk.here button{background:var(--panel);border:2px solid var(--t-frame)}
 .nav a.on{background:var(--panel);border-color:var(--t-frame)}
 details.site-how,.howto,.drawfirst,.xp-msg{background:var(--panel);border:1.5px solid var(--e-frame)}
-.checklist{background:var(--panel);border:1.5px solid var(--t-frame)}
+.finish{background:var(--panel);border:1.5px solid var(--t-frame)}
 .lstep.now > .bar:first-child{background:var(--panel)}
 /* steps: every card on a page is numbered, so the page reads as Step 1, 2, 3 ... */
 /* sidebar keeps one width: room for its scrollbar is always kept, so opening a module or changing page does not make it jump */

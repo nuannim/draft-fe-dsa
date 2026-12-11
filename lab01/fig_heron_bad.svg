@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" role="img" aria-label="heron(1, 2, 3) returns -1. 1 + 2 is 3, not longer than 3. The two short sides lie flat on the long side, so there is no triangle.">
+<style>
+.fgh-t{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px;fill:#334155}
+.fgh-h{font-family:"IBM Plex Mono",Consolas,monospace;font-size:13.5px;font-weight:600;fill:#0f172a}
+.fgh-no{fill:#c2410c;font-weight:700}
+.fgh-s{font-family:"IBM Plex Mono",Consolas,monospace;font-size:14px;font-weight:700;fill:#1d4ed8}
+.fgh-p{font-family:"IBM Plex Mono",Consolas,monospace;font-size:14px;font-weight:700;fill:#7c3aed}
+.fgh-base{stroke:#1d4ed8;stroke-width:3;stroke-linecap:round}
+.fgh-sh{stroke:#7c3aed;stroke-width:3;stroke-linecap:round}
+.fgh-dot{fill:#7c3aed}
+.fgh-gh{fill:none;stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:4 4}
+@media (prefers-color-scheme: dark){
+.fgh-t{fill:#cbd5e1}.fgh-h{fill:#e2e8f0}.fgh-no{fill:#fb923c}.fgh-s{fill:#93c5fd}.fgh-p{fill:#c084fc}
+.fgh-base{stroke:#60a5fa}.fgh-sh{stroke:#c084fc}.fgh-dot{fill:#c084fc}.fgh-gh{stroke:#64748b}
+}
+</style>
+<text class="fgh-h" x="10" y="20">heron(1, 2, 3)</text>
+<text class="fgh-t" x="10" y="40">→ <tspan class="fgh-no">-1</tspan> (not a triangle)</text>
+<path class="fgh-gh" d="M110 150A70 70 0 0 0 40 80M110 150A140 140 0 0 1 142.8 60"/>
+<line class="fgh-sh" x1="40" y1="150" x2="108" y2="150"/>
+<line class="fgh-sh" x1="112" y1="150" x2="250" y2="150"/>
+<circle class="fgh-dot" cx="110" cy="150" r="4"/>
+<line class="fgh-base" x1="40" y1="166" x2="250" y2="166"/>
+<text class="fgh-p" x="75" y="140" text-anchor="middle">1</text>
+<text class="fgh-p" x="180" y="140" text-anchor="middle">2</text>
+<text class="fgh-s" x="145" y="188" text-anchor="middle">3</text>
+<text class="fgh-t" x="10" y="226">1 + 2 = 3, not longer than 3.</text>
+<text class="fgh-t" x="10" y="248">The two short sides lie flat</text>
+<text class="fgh-t" x="10" y="270">on the long side: no corner</text>
+<text class="fgh-t" x="10" y="292">at the top, no area.</text>
+</svg>

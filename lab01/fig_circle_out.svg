@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 310" width="300" role="img" aria-label="in_circle(1, 1, 0, 0, 1) is False. The circle has center (0, 0) and radius 1. The point (1, 1) is outside: dx is 1, dy is 1, and the distance is about 1.41, more than the radius 1.">
+<style>
+.fgc-t{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px;fill:#334155}
+.fgc-h{font-family:"IBM Plex Mono",Consolas,monospace;font-size:13.5px;font-weight:600;fill:#0f172a}
+.fgc-no{fill:#c2410c;font-weight:700}
+.fgc-c{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}
+.fgc-d{stroke:#64748b;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.fgc-r{stroke:#7c3aed;stroke-width:2.4}
+.fgc-rr{stroke:#1d4ed8;stroke-width:2}
+.fgc-pt{fill:#7c3aed;stroke:#fff;stroke-width:2}.fgc-ce{fill:#1d4ed8}
+@media (prefers-color-scheme: dark){
+.fgc-t{fill:#cbd5e1}.fgc-h{fill:#e2e8f0}.fgc-no{fill:#fb923c}
+.fgc-c{fill:#16213a;stroke:#60a5fa}.fgc-d{stroke:#94a3b8}.fgc-rr{stroke:#60a5fa}
+.fgc-r{stroke:#c084fc}.fgc-pt{fill:#c084fc;stroke:#0f1115}.fgc-ce{fill:#60a5fa}
+}
+</style>
+<text class="fgc-h" x="10" y="20">in_circle(1, 1, 0, 0, 1)</text>
+<text class="fgc-t" x="10" y="40">→ <tspan class="fgc-no">False</tspan> (outside)</text>
+<circle class="fgc-c" cx="120" cy="180" r="80"/>
+<line class="fgc-rr" x1="120" y1="180" x2="120" y2="260"/>
+<text class="fgc-t" x="128" y="232">r = 1</text>
+<path class="fgc-d" d="M120 180H200V100"/>
+<line class="fgc-r" x1="120" y1="180" x2="200" y2="100"/>
+<circle class="fgc-ce" cx="120" cy="180" r="4"/>
+<circle class="fgc-pt" cx="200" cy="100" r="6"/>
+<text class="fgc-t" x="112" y="176" text-anchor="end">(0, 0)</text>
+<text class="fgc-t" x="210" y="96">(1, 1)</text>
+<text class="fgc-t" x="160" y="198" text-anchor="middle">dx = 1</text>
+<text class="fgc-t" x="208" y="146">dy = 1</text>
+<text class="fgc-t" x="152" y="126" text-anchor="end">1.41</text>
+<text class="fgc-t" x="10" y="302">1×1 + 1×1 = 2 &gt; 1×1 → False</text>
+</svg>

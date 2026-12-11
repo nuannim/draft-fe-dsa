@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" width="420" role="img" aria-label="A graph with the x-axis and the y-axis. Top right is Q1, top left is Q2, bottom left is Q3, bottom right is Q4. The point (3, 4) is in Q1. The point (-3, -4) is in Q3. The point (5, 0) is on the x-axis. The point (0, 3) is on the y-axis. The point (0, 0) is the origin.">
+<style>
+.fgq-t{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;fill:#0f172a}
+.fgq-m{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px;fill:#334155}
+.fgq-q{font-size:20px;font-weight:700;fill:#1d4ed8}
+.fgq-grid{stroke:#e2e8f0;stroke-width:1}
+.fgq-ax{stroke:#334155;stroke-width:2;fill:none}
+.fgq-axf{fill:#334155}
+.fgq-a{fill:#eff6ff}.fgq-b{fill:#f5f3ff}
+.fgq-pt{fill:#7c3aed;stroke:#fff;stroke-width:2}
+.fgq-o{fill:#dc6803;stroke:#fff;stroke-width:2}
+@media (prefers-color-scheme: dark){
+.fgq-t{fill:#e2e8f0}.fgq-m{fill:#cbd5e1}.fgq-q{fill:#93c5fd}
+.fgq-grid{stroke:#283041}.fgq-ax{stroke:#cbd5e1}.fgq-axf{fill:#cbd5e1}
+.fgq-a{fill:#16213a}.fgq-b{fill:#1f1a35}
+.fgq-pt{fill:#c084fc;stroke:#0f1115}.fgq-o{fill:#f59e0b;stroke:#0f1115}
+}
+</style>
+<rect class="fgq-a" x="210" y="33" width="154" height="132"/>
+<rect class="fgq-b" x="56" y="33" width="154" height="132"/>
+<rect class="fgq-a" x="56" y="165" width="154" height="132"/>
+<rect class="fgq-b" x="210" y="165" width="154" height="132"/>
+<g class="fgq-grid">
+<path d="M56 33V297M78 33V297M100 33V297M122 33V297M144 33V297M166 33V297M188 33V297M232 33V297M254 33V297M276 33V297M298 33V297M320 33V297M342 33V297M364 33V297"/>
+<path d="M56 33H364M56 55H364M56 77H364M56 99H364M56 121H364M56 143H364M56 187H364M56 209H364M56 231H364M56 253H364M56 275H364M56 297H364"/>
+</g>
+<path class="fgq-ax" d="M40 165H382M210 310V20"/>
+<path class="fgq-axf" d="M392 165l-11-5v10zM210 10l-5 11h10z"/>
+<text class="fgq-t" x="398" y="186" font-size="15" font-style="italic">x</text>
+<text class="fgq-t" x="220" y="20" font-size="15" font-style="italic">y</text>
+<text class="fgq-t fgq-q" x="356" y="50" text-anchor="end">Q1</text>
+<text class="fgq-m" x="356" y="66" text-anchor="end">x &gt; 0, y &gt; 0</text>
+<text class="fgq-t fgq-q" x="64" y="50">Q2</text>
+<text class="fgq-m" x="64" y="66">x &lt; 0, y &gt; 0</text>
+<text class="fgq-t fgq-q" x="68" y="268">Q3</text>
+<text class="fgq-m" x="68" y="286">x &lt; 0, y &lt; 0</text>
+<text class="fgq-t fgq-q" x="352" y="268" text-anchor="end">Q4</text>
+<text class="fgq-m" x="352" y="286" text-anchor="end">x &gt; 0, y &lt; 0</text>
+<circle class="fgq-pt" cx="276" cy="77" r="6"/>
+<text class="fgq-m" x="284" y="104">(3, 4) → Q1</text>
+<circle class="fgq-pt" cx="144" cy="253" r="6"/>
+<text class="fgq-m" x="136" y="238" text-anchor="end">(−3, −4) → Q3</text>
+<circle class="fgq-o" cx="320" cy="165" r="6"/>
+<text class="fgq-m" x="320" y="152" text-anchor="middle">(5, 0) → X</text>
+<circle class="fgq-o" cx="210" cy="99" r="6"/>
+<text class="fgq-m" x="200" y="103" text-anchor="end">(0, 3) → Y</text>
+<circle class="fgq-o" cx="210" cy="165" r="6"/>
+<text class="fgq-m" x="202" y="186" text-anchor="end">(0, 0) → O</text>
+</svg>

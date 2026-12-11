@@ -65,21 +65,33 @@ button{font:inherit;color:inherit}
 .app.side-off .side-show{display:inline-flex}
 .sb-page > .backlink{display:block;max-width:var(--page-w);margin:0 auto 10px}
 .app.side-off main{padding-top:64px}
-.lab-problem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:0 0 14px}
-.lab-problem > summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
+.lab-problem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 10px;margin:0 0 14px}
+.lab-problem > :first-child{margin-top:10px}
 .lab-problem h3{font-size:16px;margin:16px 0 4px}
 .lab-problem details{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
 .lab-problem summary{cursor:pointer}
 .lab-problem .tw{overflow-x:auto}
-.checklist{list-style:none;margin:0 0 10px;padding:8px 12px;background:var(--t-bg);border:1px solid var(--t-line);border-radius:10px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
-.checklist li{padding:2px 0}
-.checklist li.h{font-weight:700}
-.lab-brief{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 4px;margin:0 0 14px}
-.lab-brief > p{margin:10px 0}
-.lab-brief .tw{overflow-x:auto}
-.lab-brief .lab-problem{border:0;padding:0;margin:0;background:none;border-radius:0;border-top:1px solid var(--line)}
-.checklist .y{color:var(--ok);font-weight:600}
-.checklist .n{color:var(--muted)}
+/* Lab Flowchart: the hand-in checklist, right under "Check my flowchart" */
+.finish{background:var(--panel);border:2px solid var(--t-line);border-radius:14px;padding:14px 18px 12px;margin:16px 0 0}
+.finish h2{font-size:17px;margin:0 0 2px}
+.finish .sub{margin:0 0 10px;color:var(--muted);font-size:14px}
+.checklist{list-style:none;margin:0;padding:0;font-size:15px}
+.checklist li{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 0;border-top:1px solid var(--line)}
+.checklist li:first-child{border-top:0}
+.checklist .mk{flex:none;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:700;border:2px solid var(--line);color:var(--muted)}
+.checklist .y .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.checklist .y .tx{color:var(--ok);font-weight:600}
+.checklist .tx{flex:1 1 200px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.finish #sbmsg{margin:6px 0 0;min-height:0}
+.finish #sbmsg:empty{display:none}
+.sb-files{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);font-size:14px}
+.sb-files .lbl{flex:1 1 100%;color:var(--muted)}
+.sb-files .btn small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.3}
+.sb-files .btn{text-align:left;line-height:1.25;flex-direction:column;align-items:flex-start;gap:1px}
+.sb-files .btn.restart{flex-direction:row;align-items:center;gap:6px}
+.sb-files .grow{flex:1}
+.lab-problem details > summary{color:var(--accent);font-weight:600}
 
 main{padding:40px 32px 96px;min-width:0}
 main > header,.lesson-body > .prose,.pager,.sb-page > header,.sb-page > .prose{max-width:var(--page-w);margin-left:auto;margin-right:auto}
@@ -1890,15 +1902,8 @@ function renderLesson(main, L, idx) {
   }
 }
 const DEFAULT_SANDBOX = fn('my_function', ['x'], [R('x')]);
-// Lab Flowchart: the first sentence and the Call / Returns table of a problem, with the whole problem folded under it.
-function labBrief(p, num) {
-  const t = document.createElement('div'); t.innerHTML = p.html;
-  const first = t.querySelector('p');
-  const calls = [...t.querySelectorAll('table')].find(x => /^\s*Call/.test((x.querySelector('th') || {}).textContent || ''));
-  if (!first) return `<details class="lab-problem" open><summary>Problem ${num} — ${esc(p.title)}</summary>${p.html}</details>`;
-  return `<div class="lab-brief">${first.outerHTML}${calls ? `<div class="tw">${calls.outerHTML}</div>` : ''}
-    <details class="lab-problem"><summary>Read the whole problem</summary>${p.html}</details></div>`;
-}
+// Lab Flowchart: the whole problem, shown open (the same text as the Python Lab page).
+function labProblem(p) { return `<div class="lab-problem">${p.html}</div>`; }
 function renderSandbox(main, h = 'sandbox') {
   // #sandbox/new/<name>/<p1,p2> comes from the "Draw it first?" button in Python Lab:
   // start a flowchart with that function name and parameters (unless the Sandbox already holds that function).
@@ -1992,32 +1997,41 @@ function renderLabFlow(main, labId, num) {
   const back = at > 0 ? { href: `#lab/${labId}/p${nums[at - 1]}`, title: `Problem ${nums[at - 1]}` } : { href: `#lab/${labId}`, title: 'All problems' };
   main.innerHTML = `<div class="sb-page"><a class="backlink" href="#lab/${labId}">← All problems</a><header><p class="kicker">Module ${step.module} · ${Site.labNo(labId)} · Flowchart · Problem ${num}</p>
       <h1>Problem ${num}: ${esc(p.title)}</h1>
-      <p class="lede">Draw <code>${esc(sig)}</code>, then press <b>Check my flowchart</b>. It only needs the right answers.</p></header>
-    ${labBrief(p, num)}
-    <div class="sb-tools">
-      <button type="button" class="btn" id="png">Save PNG</button>
-      <button type="button" class="btn" id="savej">Save .json</button>
-      <label class="btn">Open .json<input type="file" id="openj" accept=".json,application/json" hidden></label>
-      <span class="grow"></span>
-      <button type="button" class="btn restart ic" id="newp">${ICON.trash}<span>Start over</span></button>
-    </div>
-    <p class="muted" id="sbmsg" aria-live="polite"></p>
-    <ul class="checklist" id="chk" aria-label="To finish this problem"></ul>
+      <p class="lede">Read the problem. Draw <code>${esc(sig)}</code> below, then press <b>Check my flowchart</b>. It only needs the right answers.</p></header>
+    ${labProblem(p)}
     <div id="sbwb"></div>
+    <section class="finish" aria-labelledby="finh">
+      <h2 id="finh">Checklist: before you hand in</h2>
+      <p class="sub">This problem is done when all 3 are ticked.</p>
+      <ol class="checklist" id="chk"></ol>
+      <p class="muted" id="sbmsg" aria-live="polite"></p>
+      <div class="sb-files">
+        <span class="lbl">Not finished? Your work stays in this browser. To keep a copy, or to move it to another computer:</span>
+        <button type="button" class="btn" id="savej">Save .json<small>save your work as a file</small></button>
+        <label class="btn">Open .json<small>open a file you saved</small><input type="file" id="openj" accept=".json,application/json" hidden></label>
+        <span class="grow"></span>
+        <button type="button" class="btn restart ic" id="newp">${ICON.trash}<span>Start over</span></button>
+      </div>
+    </section>
     <div id="labnext"></div></div>`;
   const msg = t => { $('#sbmsg').textContent = t; };
-  const shown = [...main.querySelectorAll('.lab-brief > .tw tr')].filter(r => r.querySelector('td')).length; // examples in the Call / Returns table
+  // Save PNG sits in line 3 of the checklist (paint() puts it back each time it draws the list).
+  const png = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', id: 'png', textContent: 'Save PNG' });
+  const callTable = [...main.querySelectorAll('.lab-problem table')].find(x => /^\s*Call/.test((x.querySelector('th') || {}).textContent || ''));
+  const shown = callTable ? [...callTable.querySelectorAll('tr')].filter(r => r.querySelector('td')).length : 0; // examples in the Call / Returns table
   let wb = null;
   const sigOk = () => !!wb && wb.prog.name === p.fn && wb.prog.params.join(',') === p.params.join(',');
   function paint() {
     const s = st(), ok = sigOk();
-    const li = (y, t) => `<li class="${y ? 'y' : 'n'}">${y ? '✓' : '○'} ${t}</li>`;
-    $('#chk').innerHTML = `<li class="h">To finish:</li>`
-      + li(ok, ok ? `<code>${esc(sig)}</code>` : `Set the blue <b>def</b> block to <code>${esc(sig)}</code>`)
-      + li(!!s.pass, s.pass ? `All ${tests.length} tests pass` : `<b>Check my flowchart</b>: ${tests.length} tests pass${shown && shown < tests.length ? ` (the ${shown} examples above + ${tests.length - shown} more)` : ''}`)
-      + li(!!s.png, s.png ? `PNG saved` : `<b>Save PNG</b> of your flowchart`);
+    const li = (y, n, t, extra = '') => `<li class="${y ? 'y' : 'n'}"><span class="mk" aria-hidden="true">${y ? '✓' : n}</span><span class="tx"><span class="sr">${y ? 'Done: ' : 'To do: '}</span>${t}</span>${extra}</li>`;
+    // The Save PNG button lives in its own line of the checklist, so it is never lost when the list is drawn again.
+    $('#chk').innerHTML = li(ok, 1, ok ? `The blue <b>def</b> block is <code>${esc(sig)}</code>` : `Set the blue <b>def</b> block to <code>${esc(sig)}</code>`)
+      + li(!!s.pass, 2, s.pass ? `All ${tests.length} tests pass` : `Press <b>Check my flowchart</b> (under the flowchart). All ${tests.length} tests must pass${shown && shown < tests.length ? `: the ${shown} examples in the problem + ${tests.length - shown} more` : ''}.`)
+      + li(!!s.png, 3, s.png ? `PNG saved. Show it to your TA.` : `Save a picture (PNG) of your flowchart for your TA.`);
+    $('#chk li:last-child').appendChild(png); // the same button each time, so its click handler stays
+    png.textContent = s.png ? 'Save PNG again' : 'Save PNG';
     // Save PNG is the main button only when it is the next thing to do (after all tests pass).
-    $('#png').classList.toggle('primary', !!s.pass && !s.png);
+    png.classList.toggle('primary', !!s.pass && !s.png);
     const done = nums.filter(isDone).length;
     const why = done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`;
     $('#labnext').innerHTML = nextNum
@@ -2034,7 +2048,7 @@ function renderLabFlow(main, labId, num) {
       paint();
     },
   });
-  $('#png').addEventListener('click', async () => {
+  png.addEventListener('click', async () => {
     if (!st().pass) { msg('Make all tests pass first (Check my flowchart). Then save the picture.'); return; }
     try { await wb.exportPNG(`p${num}_${Site.sid()}.png`, wb.pngHeader(`${Site.labNo(labId)} · Problem ${num} · Student ID: ${Site.sid()}`)); mark({ png: true }); msg('Picture saved to your Downloads folder.'); paint(); }
     catch (e) { msg('Could not save the picture: ' + e.message); }

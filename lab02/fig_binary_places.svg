@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" role="img" aria-label="What 1101 means in binary. The places are worth 8, 4, 2 and 1. Each place is worth 2 times the place on its right. 1101 = 8 + 4 + 0 + 1 = 13.">
+<style>
+.fgb-h{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:15px;font-weight:700;fill:#0f172a}
+.fgb-t{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px;fill:#334155}
+.fgb-pv{font-family:"IBM Plex Mono",Consolas,monospace;font-size:15px;font-weight:700;fill:#1d4ed8}
+.fgb-x{font-family:"IBM Plex Mono",Consolas,monospace;font-size:11px;fill:#64748b}
+.fgb-d{font-family:"IBM Plex Mono",Consolas,monospace;font-size:26px;font-weight:700;fill:#0f172a}
+.fgb-bx{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}
+.fgb-bz{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}
+.fgb-sum{font-family:"IBM Plex Mono",Consolas,monospace;font-size:15px;font-weight:700;fill:#7c3aed}
+@media (prefers-color-scheme: dark){
+.fgb-h{fill:#e2e8f0}.fgb-t{fill:#cbd5e1}.fgb-pv{fill:#93c5fd}.fgb-x{fill:#94a3b8}.fgb-d{fill:#e2e8f0}
+.fgb-bx{fill:#16213a;stroke:#60a5fa}.fgb-bz{fill:#151922;stroke:#64748b}.fgb-sum{fill:#c084fc}
+}
+</style>
+<text class="fgb-h" x="10" y="22">What does 1101 mean?</text>
+<text class="fgb-t" x="10" y="52">worth:</text>
+<text class="fgb-pv" x="84" y="76" text-anchor="middle">8</text>
+<text class="fgb-pv" x="144" y="76" text-anchor="middle">4</text>
+<text class="fgb-pv" x="204" y="76" text-anchor="middle">2</text>
+<text class="fgb-pv" x="264" y="76" text-anchor="middle">1</text>
+<text class="fgb-x" x="114" y="62" text-anchor="middle">×2</text>
+<text class="fgb-x" x="174" y="62" text-anchor="middle">×2</text>
+<text class="fgb-x" x="234" y="62" text-anchor="middle">×2</text>
+<rect class="fgb-bx" x="60" y="86" width="48" height="48" rx="6"/>
+<rect class="fgb-bx" x="120" y="86" width="48" height="48" rx="6"/>
+<rect class="fgb-bz" x="180" y="86" width="48" height="48" rx="6"/>
+<rect class="fgb-bx" x="240" y="86" width="48" height="48" rx="6"/>
+<text class="fgb-d" x="84" y="119" text-anchor="middle">1</text>
+<text class="fgb-d" x="144" y="119" text-anchor="middle">1</text>
+<text class="fgb-d" x="204" y="119" text-anchor="middle">0</text>
+<text class="fgb-d" x="264" y="119" text-anchor="middle">1</text>
+<text class="fgb-t" x="84" y="156" text-anchor="middle">8</text>
+<text class="fgb-t" x="144" y="156" text-anchor="middle">4</text>
+<text class="fgb-t" x="204" y="156" text-anchor="middle">0</text>
+<text class="fgb-t" x="264" y="156" text-anchor="middle">1</text>
+<text class="fgb-sum" x="174" y="186" text-anchor="middle">8 + 4 + 0 + 1 = 13</text>
+<text class="fgb-t" x="174" y="210" text-anchor="middle">So 13 in binary is "1101".</text>
+</svg>

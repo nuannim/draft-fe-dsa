@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" width="300" role="img" aria-label="How to turn 13 into binary. Divide by 2 again and again and keep the remainders. 13 // 2 = 6, remainder 1. 6 // 2 = 3, remainder 0. 3 // 2 = 1, remainder 1. 1 // 2 = 0, remainder 1. Stop when n is 0. Read the remainders from the bottom up: 1101.">
+<style>
+.fgd-h{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:15px;font-weight:700;fill:#0f172a}
+.fgd-t{font-family:"IBM Plex Mono",Consolas,monospace;font-size:15px;fill:#0f172a}
+.fgd-k{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12px;font-weight:600;fill:#64748b}
+.fgd-m{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px;fill:#334155}
+.fgd-r{font-family:"IBM Plex Mono",Consolas,monospace;font-size:17px;font-weight:700;fill:#7c3aed}
+.fgd-rb{fill:#f5f3ff;stroke:#7c3aed;stroke-width:1.6}
+.fgd-ar{stroke:#7c3aed;stroke-width:2.4;fill:none}
+.fgd-af{fill:#7c3aed}
+.fgd-ans{font-family:"IBM Plex Mono",Consolas,monospace;font-size:15px;font-weight:700;fill:#1d4ed8}
+.fgd-ln{stroke:#e2e8f0;stroke-width:1}
+@media (prefers-color-scheme: dark){
+.fgd-h{fill:#e2e8f0}.fgd-t{fill:#e2e8f0}.fgd-k{fill:#94a3b8}.fgd-m{fill:#cbd5e1}
+.fgd-r{fill:#c084fc}.fgd-rb{fill:#1f1a35;stroke:#c084fc}.fgd-ar{stroke:#c084fc}.fgd-af{fill:#c084fc}
+.fgd-ans{fill:#93c5fd}.fgd-ln{stroke:#283041}
+}
+</style>
+<text class="fgd-h" x="10" y="22">13 → binary</text>
+<text class="fgd-k" x="48" y="52" text-anchor="end">n</text>
+<text class="fgd-k" x="140" y="52" text-anchor="end">n // 2</text>
+<text class="fgd-k" x="196" y="52" text-anchor="middle">n % 2</text>
+<line class="fgd-ln" x1="10" y1="60" x2="226" y2="60"/>
+<text class="fgd-t" x="48" y="84" text-anchor="end">13</text><text class="fgd-t" x="62" y="84">÷ 2 =</text><text class="fgd-t" x="140" y="84" text-anchor="end">6</text>
+<rect class="fgd-rb" x="181" y="66" width="30" height="26" rx="5"/><text class="fgd-r" x="196" y="85" text-anchor="middle">1</text>
+<text class="fgd-t" x="48" y="116" text-anchor="end">6</text><text class="fgd-t" x="62" y="116">÷ 2 =</text><text class="fgd-t" x="140" y="116" text-anchor="end">3</text>
+<rect class="fgd-rb" x="181" y="98" width="30" height="26" rx="5"/><text class="fgd-r" x="196" y="117" text-anchor="middle">0</text>
+<text class="fgd-t" x="48" y="148" text-anchor="end">3</text><text class="fgd-t" x="62" y="148">÷ 2 =</text><text class="fgd-t" x="140" y="148" text-anchor="end">1</text>
+<rect class="fgd-rb" x="181" y="130" width="30" height="26" rx="5"/><text class="fgd-r" x="196" y="149" text-anchor="middle">1</text>
+<text class="fgd-t" x="48" y="180" text-anchor="end">1</text><text class="fgd-t" x="62" y="180">÷ 2 =</text><text class="fgd-t" x="140" y="180" text-anchor="end">0</text>
+<rect class="fgd-rb" x="181" y="162" width="30" height="26" rx="5"/><text class="fgd-r" x="196" y="181" text-anchor="middle">1</text>
+<text class="fgd-m" x="10" y="206">n is 0 now: stop.</text>
+<path class="fgd-ar" d="M232 182V82"/>
+<path class="fgd-af" d="M232 70l-6 13h12z"/>
+<text class="fgd-m" x="244" y="122">read</text>
+<text class="fgd-m" x="244" y="138">up</text>
+<text class="fgd-ans" x="10" y="228">Read the remainders up: "1101"</text>
+</svg>

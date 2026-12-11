@@ -96,15 +96,13 @@ return (n divided by total leaves 0)
 
 Turn a whole number into its **binary** (base 2) digits, as a string. Do **not** use `bin()` or `format()`.
 
-How to do it by hand: divide by 2 again and again, and write down the remainders. Read them **from the last one to the first one**.
+**What is binary?** We write numbers with 10 digits, 0 to 9. Binary uses only 2 digits: 0 and 1. Each place is worth **2 times** the place on its right: 1, 2, 4, 8, 16, …
 
-| n | n // 2 | n % 2 |
-|---|---|---|
-| 6 | 3 | **0** |
-| 3 | 1 | **1** |
-| 1 | 0 | **1** |
+<img src="fig_binary_places.svg" alt="1101 in binary: the places are worth 8, 4, 2, 1, so 1101 = 8 + 4 + 0 + 1 = 13" width="300">
 
-Reading the remainders from the bottom up: `6` is `"110"`.
+**How to turn a number into binary:** divide by 2 again and again, and keep each remainder. Stop when the number is 0. Then read the remainders **from the last one to the first one** (from the bottom up).
+
+<img src="fig_binary_divide.svg" alt="13 // 2 = 6 remainder 1, 6 // 2 = 3 remainder 0, 3 // 2 = 1 remainder 1, 1 // 2 = 0 remainder 1. Read up: 1101" width="300">
 
 `n` is 0 or more. `to_binary(0)` is `"0"`.
 
@@ -121,7 +119,12 @@ def to_binary(n):
 
 <details><summary>Hint 1 — the idea</summary>
 
-Each remainder goes in **front** of the digits you already have: `bits = str(n % 2) + bits`. That way the last remainder ends up first.
+Look at what `%` and `//` do to a binary number:
+
+- `n % 2` is the **last** binary digit. 13 is `1101`, and `13 % 2` is `1`.
+- `n // 2` **removes** the last digit. `13 // 2` is `6`, and 6 is `110`.
+
+So: take the last digit, remove it, and do it again until `n` is 0. You get the digits from right to left, so put each new digit in **front** of the others: `bits = str(n % 2) + bits`.
 
 </details>
 

@@ -117,6 +117,8 @@ A point `(x, y)` is on a graph. Tell where it is.
 | on the y-axis (x is 0), not the origin | `"Y"` |
 | the origin (0, 0) | `"O"` |
 
+<img src="fig_quadrant.svg" alt="The four zones Q1, Q2, Q3, Q4 and the points (3, 4), (-3, -4), (5, 0), (0, 3) and (0, 0)" width="420">
+
 ```python
 def quadrant(x, y):
 ```
@@ -171,6 +173,9 @@ def in_circle(x, y, cx, cy, r):
 | `in_circle(1, 1, 0, 0, 1)` | `False` |
 | `in_circle(5, 5, 4, 4, 2)` | `True` |
 
+<img src="fig_circle_in.svg" alt="in_circle(3, 4, 0, 0, 5): the point (3, 4) is on the edge of the circle" width="300">
+<img src="fig_circle_out.svg" alt="in_circle(1, 1, 0, 0, 1): the point (1, 1) is outside the circle" width="300">
+
 **Note:** return the bool `True` / `False`, not the strings `"True"` / `"False"`.
 
 <details><summary>Hint 1 — the idea</summary>
@@ -221,6 +226,9 @@ def heron(a, b, c):
 | `heron(3, 4, 5)` | `6.0` |
 | `heron(7, 8, 9)` | `26.83` |
 | `heron(1, 2, 3)` | `-1` (1 + 2 is not longer than 3) |
+
+<img src="fig_heron_ok.svg" alt="heron(3, 4, 5): a triangle with sides 3, 4, 5 has area 6.0" width="300">
+<img src="fig_heron_bad.svg" alt="heron(1, 2, 3): the sides 1 and 2 lie flat on the side 3, so it is not a triangle" width="300">
 
 <details><summary>Hint 1 — the idea</summary>
 

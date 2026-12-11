@@ -39,6 +39,10 @@
 
 ## Done
 
+### 2026-12-11
+
+- [x] คอมเมนต์อาจารย์รอบสอง (หน้าโจทย์ Lab Flowchart + ภาพประกอบ): โจทย์เต็มเปิดอยู่เลยแบบ Python Lab (ตัดปุ่ม "Read the whole problem" + ส่วนซ้ำ) · กล่อง "To finish" → "Checklist: before you hand in" ย้ายไปใต้ปุ่ม Check my flowchart มีเลขข้อ + ปุ่ม Save PNG อยู่ในข้อ 3 · Save .json / Open .json ย้ายไปท้ายกล่องนั้น มีคำอธิบายใต้ปุ่ม · ภาพประกอบ inline SVG (สว่าง/มืด · ออฟไลน์ได้) lab01 ข้อ 2 quadrant · ข้อ 3 วงกลม 2 รูป · ข้อ 4 Heron 2 รูป (สามเหลี่ยม 3-4-5 + 1-2-3 ที่แบน) · lab02 ข้อ 2 to_binary: คงโจทย์เดิม + "What is binary?" (รูปค่าประจำหลัก 8 4 2 1) + รูปหาร 2 ซ้ำของ 13 → 1101 + Hint 1 สอนว่า `n % 2` = หลักสุดท้าย `n // 2` = ตัดหลักสุดท้าย · รูปโชว์ทั้งใน Lab Flowchart, Python Lab และ `labNN.md`
+
 ### 2026-12-07
 
 - [x] UX research + user journey (`docs/ux-research-user-journey.md`) · ทำแล้วจากข้อเสนอ: อัปโหลดแล้วรันเทสเอง · ปุ่ม "Go to the steps" บนมือถือ · คำแนะนำ error ภาษาง่าย (`Site.errorTip`, Python Lab + guide) · Lab Flowchart: Save PNG เป็นปุ่มรองจนเทสผ่าน + บอกจำนวนเทสเทียบตัวอย่าง · บท 1 และบท 5 (Functions) ข้อ predict มาก่อน build · hint ชั้น 3 มีบรรทัดเตือน · guide: ข้อความ "10–20 seconds" โชว์กล่องเดียว

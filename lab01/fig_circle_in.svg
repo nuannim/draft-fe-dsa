@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 310" width="300" role="img" aria-label="in_circle(3, 4, 0, 0, 5) is True. The circle has center (0, 0) and radius 5. The point (3, 4) is on the edge: dx is 3, dy is 4, and the distance is 5.">
+<style>
+.fgc-t{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px;fill:#334155}
+.fgc-h{font-family:"IBM Plex Mono",Consolas,monospace;font-size:13.5px;font-weight:600;fill:#0f172a}
+.fgc-ok{fill:#1f8a4c;font-weight:700}
+.fgc-c{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}
+.fgc-d{stroke:#64748b;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.fgc-r{stroke:#7c3aed;stroke-width:2.4}
+.fgc-pt{fill:#7c3aed;stroke:#fff;stroke-width:2}.fgc-ce{fill:#1d4ed8}
+@media (prefers-color-scheme: dark){
+.fgc-t{fill:#cbd5e1}.fgc-h{fill:#e2e8f0}.fgc-ok{fill:#5ccb8b}
+.fgc-c{fill:#16213a;stroke:#60a5fa}.fgc-d{stroke:#94a3b8}
+.fgc-r{stroke:#c084fc}.fgc-pt{fill:#c084fc;stroke:#0f1115}.fgc-ce{fill:#60a5fa}
+}
+</style>
+<text class="fgc-h" x="10" y="20">in_circle(3, 4, 0, 0, 5)</text>
+<text class="fgc-t" x="10" y="40">→ <tspan class="fgc-ok">True</tspan> (on the edge)</text>
+<circle class="fgc-c" cx="120" cy="170" r="110"/>
+<path class="fgc-d" d="M120 170H186V82"/>
+<line class="fgc-r" x1="120" y1="170" x2="186" y2="82"/>
+<circle class="fgc-ce" cx="120" cy="170" r="4"/>
+<circle class="fgc-pt" cx="186" cy="82" r="6"/>
+<text class="fgc-t" x="120" y="190" text-anchor="middle">(0, 0)</text>
+<text class="fgc-t" x="196" y="78">(3, 4)</text>
+<text class="fgc-t" x="153" y="164" text-anchor="middle">dx = 3</text>
+<text class="fgc-t" x="230" y="136">dy = 4</text>
+<text class="fgc-t" x="146" y="118" text-anchor="end">distance 5</text>
+<text class="fgc-t" x="10" y="302">3×3 + 4×4 = 25 &lt;= 5×5 → True</text>
+</svg>

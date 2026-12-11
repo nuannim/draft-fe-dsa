@@ -19,7 +19,7 @@ lab-data.js
 flowchart-web/index.html
 guide-web/index.html
 lab-web/index.html
-lab01/ … lab04/    เอาเฉพาะ labNN.md · labNN_p1.py … labNN_p6.py · test_labNN.py (ให้น้องโหลดไปรันเทสในเครื่อง)
+lab01/ … lab04/    เอาเฉพาะ labNN.md · labNN_p1.py … labNN_p6.py · test_labNN.py · fig_*.svg (ภาพประกอบใน labNN.md · มีใน lab01–02) (ให้น้องโหลดไปรันเทสในเครื่อง)
 ```
 
 **ห้ามเอาไป:** `ta-only/` (เฉลย) · `tools/` · `docs/` · `CLAUDE.md` · `TODO.md` · `README.md` ของ repo นี้ · `flowchart-web/wireframe-options.html` · `__pycache__/` · `(delete this)/` · `.impeccable/` · `.claude/`
@@ -34,7 +34,7 @@ clone repo ของอาจารย์ไว้ข้าง ๆ repo นี�
 $dst = "..\ชื่อ-repo-อาจารย์"
 Copy-Item index.html, site.js, site-config.js, lab-data.js $dst
 foreach ($d in "flowchart-web", "guide-web", "lab-web") { New-Item -ItemType Directory -Force "$dst\$d" | Out-Null; Copy-Item "$d\index.html" "$dst\$d\" }
-foreach ($n in 1..4) { $l = "lab0$n"; New-Item -ItemType Directory -Force "$dst\$l" | Out-Null; Copy-Item "$l\$l.md", "$l\${l}_p*.py", "$l\test_$l.py" "$dst\$l\" }
+foreach ($n in 1..4) { $l = "lab0$n"; New-Item -ItemType Directory -Force "$dst\$l" | Out-Null; Copy-Item "$l\$l.md", "$l\${l}_p*.py", "$l\test_$l.py", "$l\fig_*.svg" "$dst\$l\" }
 ```
 
 แล้วที่ repo ของอาจารย์: ดูว่าไม่มี `ta-only` ใน `git status` แล้ว commit + push

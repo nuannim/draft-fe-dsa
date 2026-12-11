@@ -80,6 +80,23 @@ def table(rows):
 
 LIST_ITEM = re.compile(r"^(\d+\.|[-*])\s+(.*)$")
 
+# A picture in a lab sheet: a line such as
+#     <img src="fig_quadrant.svg" alt="..." width="420">
+# GitHub and VS Code show the .svg file. The website gets the SVG itself, put inside the page,
+# so it works offline (Flowchart Lab) and follows light / dark mode. Lines next to each other
+# become one row of pictures.
+FIG = re.compile(r'^<img\s+src="(fig_[\w-]+\.svg)"[^>]*>$')
+FIG_DIR = [None]  # the lab folder being built
+
+
+def inline_svg(name):
+    path = FIG_DIR[0] / name
+    if not path.exists():
+        sys.exit("picture not found: %s" % path)
+    svg = path.read_text(encoding="utf-8").strip()
+    svg = re.sub(r"<\?xml[^>]*>\s*", "", svg)
+    return " ".join(line.strip() for line in svg.splitlines())
+
 
 def convert(md):
     lines = md.replace("\r\n", "\n").split("\n")
@@ -117,6 +134,14 @@ def convert(md):
         if re.match(r"^-{3,}$", s):
             i += 1
             continue  # section breaks are drawn by the page itself
+
+        if FIG.match(s):
+            figs = []
+            while i < n and FIG.match(lines[i].strip()):
+                figs.append(inline_svg(FIG.match(lines[i].strip()).group(1)))
+                i += 1
+            out.append('<div class="figs">%s</div>' % "".join(figs))
+            continue
 
         if s.startswith("<"):
             out.append(s)  # raw HTML such as <details><summary>...</summary>
@@ -273,6 +298,7 @@ def find_labs():
         if not (md.exists() and test.exists()):
             print("skip %s (needs %s and %s)" % (lab, md.name, test.name))
             continue
+        FIG_DIR[0] = folder
         title, intro, problems = split_sheet(md.read_text(encoding="utf-8"), lab)
         starters, missing = {}, []
         for p in problems:
