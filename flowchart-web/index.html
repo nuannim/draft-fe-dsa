@@ -126,6 +126,8 @@ button{font:inherit;color:inherit}
 .checklist .y .tx{color:var(--ok);font-weight:600}
 .checklist .tx{flex:1 1 200px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ownernote{margin:0 0 10px;padding:8px 12px;border:1px solid var(--w-line,#e7c66b);background:var(--w-bg,#fff8e1);color:var(--ink);border-radius:10px;font-size:14px}
+.ownernote[hidden]{display:none}
 .finish #sbmsg{margin:6px 0 0;min-height:0}
 .finish #sbmsg:empty{display:none}
 .sb-files{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);font-size:14px}
@@ -1995,9 +1997,28 @@ function showNotice(title, html) {
   $('#notice-title').textContent = title; $('#notice-body').innerHTML = html;
   if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
 }
+// The student ID in a saved .json: "owner" is who made the flowchart first. It travels with the code: when a student opens
+// someone else's file and saves again, the new file still says the first owner ("savedBy" is the one who saved it now).
+// "sig" is a small checksum of the owner and the blocks, so changing the ID by hand in a text editor can be seen.
+// (This is a deterrent. The code is open, so a determined person can still fake a file.)
+const META_KEYS = ['format', 'owner', 'savedBy', 'savedAt', 'edited', 'sig'];
+function jsonSig(owner, prog) {
+  const body = {}; Object.keys(prog).forEach(k => { if (!META_KEYS.includes(k)) body[k] = prog[k]; });
+  const str = 'flowchart-lab|' + owner + '|' + JSON.stringify(body);
+  let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+// ownerRec = { id, edited } of the flowchart in the page now, or null (made here: the owner is the current student).
+function makeJsonData(prog, ownerRec) {
+  const body = stripIds(prog), owner = (ownerRec && ownerRec.id) || Site.sid();
+  const data = Object.assign({ format: 'flowchart-lab/1', owner, savedBy: Site.sid(), savedAt: new Date().toISOString() }, ownerRec && ownerRec.edited ? { edited: true } : {}, body);
+  data.sig = jsonSig(owner, data);
+  return data;
+}
 // Open a saved .json flowchart in a Workbench. Tells the student with a pop-up if the file does not work.
 // expect = { name, params } (the lab problem's function): a file for another problem is not opened.
-function openJsonFile(file, wb, msg, expect) {
+// own = { set(rec), refresh() } keeps who made the flowchart (see above).
+function openJsonFile(file, wb, msg, expect, own) {
   const bad = (title, html) => { msg('Could not open ' + file.name + '.'); showNotice(title, html); };
   const rd = new FileReader();
   rd.onerror = () => bad('This file could not be read', `<p>Your browser could not read <code>${esc(file.name)}</code>. Try to save it again and open the new file.</p>`);
@@ -2006,7 +2027,10 @@ function openJsonFile(file, wb, msg, expect) {
     try { q = JSON.parse(rd.result); } catch (err) {
       return bad('This is not a flowchart file', `<p><code>${esc(file.name)}</code> is not a file saved with <b>Save .json</b> on this website. It may be a picture, a Python file, or a damaged file.</p><p>Open the <code>.json</code> file you saved from this flowchart page.</p>`);
     }
-    delete q.format;
+    if (!q || typeof q !== 'object') return bad('This is not a flowchart file', `<p><code>${esc(file.name)}</code> is not a flowchart from this website.</p>`);
+    const meta = { owner: typeof q.owner === 'string' ? q.owner : '', edited: !!q.edited, sig: q.sig };
+    const sigOk = !meta.owner || meta.sig === jsonSig(meta.owner, q); // an old file has no owner: nothing to check
+    META_KEYS.forEach(k => { delete q[k]; });
     if (!validProgram(q)) return bad('This is not a flowchart file', `<p><code>${esc(file.name)}</code> is a <code>.json</code> file, but it is not a flowchart from this website (or it is damaged).</p><p>Open the file you saved with <b>Save .json</b>.</p>`);
     if (expect && (q.name !== expect.name || (q.params || []).join(',') !== expect.params.join(','))) {
       const sigOf = o => `${o.name}(${(o.params || []).join(', ')})`;
@@ -2014,7 +2038,12 @@ function openJsonFile(file, wb, msg, expect) {
     }
     try { wb.setProgram(q); }
     catch (err) { try { wb.undo(); } catch (e2) { /* keep what is there */ } return bad('This flowchart could not be opened', `<p>Something in <code>${esc(file.name)}</code> does not work (${esc(err.message)}). Your flowchart on this page was not changed.</p>`); }
+    const edited = meta.edited || !sigOk;
+    if (own) { own.set(meta.owner ? { id: meta.owner, edited } : null); own.refresh(); }
     msg('Opened ' + file.name);
+    const mine = meta.owner === Site.sid();
+    if (meta.owner && !mine && !Site.isTeacher()) showNotice('This flowchart was made by another student', `<p><code>${esc(file.name)}</code> was saved by student <b>${esc(meta.owner)}</b>.</p><p>It is open now, but every file you save from it will still say <b>${esc(meta.owner)}</b>. Your TA can see this.</p>${edited ? '<p>The file was also <b>changed outside this website</b>.</p>' : ''}`);
+    else if (edited && !Site.isTeacher()) showNotice('This file was changed outside the website', `<p><code>${esc(file.name)}</code> was edited in another program after it was saved. It is open now, and your TA can see that it was changed.</p>`);
   };
   rd.readAsText(file);
 }
@@ -2081,16 +2110,16 @@ function renderSandbox(main, h = 'sandbox') {
     catch (e) { msg('Could not export the picture: ' + e.message); }
   });
   $('#savej').addEventListener('click', () => {
-    const data = Object.assign({ format: 'flowchart-lab/1' }, stripIds(wb.prog));
+    const data = makeJsonData(wb.prog, store.get('sandbox-owner'));
     download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${wb.prog.name}.json`); msg('Saved ' + wb.prog.name + '.json');
   });
   $('#openj').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
-    openJsonFile(f, wb, msg, null); e.target.value = '';
+    openJsonFile(f, wb, msg, null, { set: r => store.set('sandbox-owner', r), refresh() {} }); e.target.value = '';
   });
   $('#newp').addEventListener('click', async () => {
     if (!(await askConfirm('Start a new flowchart?', '<p>Your flowchart in the Sandbox will be cleared. If you want to keep it, press <b>Cancel</b> and use <b>Save .json</b> first.</p><p>If you do clear it, <b>Undo</b> brings it back.</p>', 'Yes, clear it'))) return;
-    wb.setProgram(DEFAULT_SANDBOX); msg('Started a new flowchart. Use Undo if you did not mean it.');
+    wb.setProgram(DEFAULT_SANDBOX); store.set('sandbox-owner', null); msg('Started a new flowchart. Use Undo if you did not mean it.');
   });
 }
 // ---------- Lab Flowchart: draw lab problems, checked with the lab's test cases ----------
@@ -2128,6 +2157,7 @@ function renderLabFlow(main, labId, num) {
     <section class="finish" aria-labelledby="finh">
       <h2 id="finh">Checklist: before you hand in</h2>
       <p class="sub">This problem is done when all 3 are ticked.</p>
+      <p class="ownernote" id="ownernote" role="status" hidden></p>
       <ol class="checklist" id="chk"></ol>
       <p class="muted" id="sbmsg" aria-live="polite"></p>
       <div class="sb-files">
@@ -2162,6 +2192,11 @@ function renderLabFlow(main, labId, num) {
     savej.textContent = s.json ? 'Save .json again' : 'Save .json';
     // Save .json is the main button only when it is the next thing to do (after all tests pass).
     savej.classList.toggle('primary', !!s.pass && !s.json);
+    // Whose flowchart is this? (A file from another student keeps their ID, also in the files saved from it.)
+    const own = Site.get('fowner', labId + ':' + num), on = $('#ownernote');
+    const foreign = !!own && own.id !== Site.sid();
+    on.hidden = !(foreign || (own && own.edited));
+    on.innerHTML = foreign ? `⚠ This flowchart was made by student <b>${esc(own.id)}</b>, not you. Files you save from it still say <b>${esc(own.id)}</b>.${own.edited ? ' The file was also changed outside the website.' : ''}` : (own && own.edited ? '⚠ The file this flowchart came from was changed outside the website.' : '');
     const done = nums.filter(isDone).length;
     const tabs = main.querySelector('.ftabs'); if (tabs) tabs.outerHTML = labTabs(labId, nums, lab, num, isDone); // the ✓ on the chips
     const why = done < nums.length ? `${done} of ${nums.length} flowcharts done. You can start the Python now, and come back later.` : `All ${nums.length} flowcharts done.`;
@@ -2180,22 +2215,22 @@ function renderLabFlow(main, labId, num) {
     },
   });
   png.addEventListener('click', async () => {
-    try { await wb.exportPNG(`p${num}_${Site.sid()}.png`, wb.pngHeader(`${Site.labNo(labId)} · Problem ${num} · Student ID: ${Site.sid()}`)); mark({ png: true }); msg('Picture saved to your Downloads folder.'); }
+    try { await wb.exportPNG(`p${num}_${Site.sid()}.png`, wb.pngHeader(`${Site.labNo(labId)} · Problem ${num} · Student ID: ${Site.sid()}${(() => { const o = Site.get('fowner', labId + ':' + num); return o && o.id !== Site.sid() ? ' · made by ' + o.id : ''; })()}`)); mark({ png: true }); msg('Picture saved to your Downloads folder.'); }
     catch (e) { msg('Could not save the picture: ' + e.message); }
   });
   savej.addEventListener('click', () => {
-    const data = Object.assign({ format: 'flowchart-lab/1' }, stripIds(wb.prog));
+    const data = makeJsonData(wb.prog, Site.get('fowner', labId + ':' + num));
     download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `p${num}_${Site.sid()}.json`);
     if (st().pass) { mark({ json: true }); msg('Saved the .json file. Your TA will ask you to open it and run it live.'); paint(); }
     else msg('Saved the .json file. It counts as done after all tests pass (press Check my flowchart).');
   });
   $('#openj').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
-    openJsonFile(f, wb, msg, { name: p.fn, params: p.params }); e.target.value = '';
+    openJsonFile(f, wb, msg, { name: p.fn, params: p.params }, { set: r => Site.set('fowner', labId + ':' + num, r), refresh: paint }); e.target.value = '';
   });
   $('#newp').addEventListener('click', async () => {
     if (!(await askConfirm('Start over?', '<p>Your flowchart for this problem will be cleared, and the tests you passed will need to be checked again.</p><p>To keep a copy first, press <b>Cancel</b> and use <b>Save .json</b>. <b>Undo</b> also brings it back.</p>', 'Yes, start over'))) return;
-    wb.setProgram(start); msg('Started again. Use Undo if you did not mean it.');
+    wb.setProgram(start); Site.set('fowner', labId + ':' + num, null); paint(); msg('Started again. Use Undo if you did not mean it.');
   });
   window.__sandbox = wb;
   paint();

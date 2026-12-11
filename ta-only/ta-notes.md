@@ -60,6 +60,8 @@ If their flowchart runs but the test fails: ask them to type the failing call fr
 
 Ask the student to open their saved `.json` (**Open .json** on the problem page), type a value next to **Call**, and press Run or Step while explaining what happens. Do not grade from a picture. A PNG is only an optional extra.
 
+The saved `.json` has the student ID inside: `owner` is who made the flowchart first, `savedBy` is who saved this copy. If a student opens a classmate's file, the page shows a yellow note ("made by student …") and every file saved from it still says the first `owner`. If `owner` and the student ID in front of you differ, ask them to explain the flowchart block by block. `edited: true` means the file was changed outside the website (for example the ID was edited in a text editor). This is a deterrent, not proof: a determined student can still draw the same flowchart again.
+
 - Ask for one value that goes to each branch (for Letter Grade: `85`, `79.5`, `120`).
 - Each diamond holds one clear question; True goes left, False goes right.
 - The flowchart and the Python in `lab01_p1.py` / `lab01_p2.py` should match block for block. If the Python passes but the flowchart is very different, ask the student to explain one branch.

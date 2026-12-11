@@ -40,6 +40,7 @@
 
 ### 2026-12-11
 
+- [x] รหัสนักศึกษาในไฟล์ .json กันลอก: `owner` ติดไปกับโค้ดแม้คนอื่นเปิดแล้วเซฟใหม่ · popup + แถบเหลือง + หัว PNG · แก้ ID ด้วยมือตรวจเจอ (`sig` / `edited`) · ทดสอบกับนักศึกษาจำลอง 2 คน + teacher + Sandbox
 - [x] ทดสอบครบตามเช็กลิสต์ใน CLAUDE.md (2026-12-11): Flowchart Lab (บทเรียน 8 บท · predict · build · Sandbox · Lab flowchart · Run/Step/Pause/Reset/Back · เพิ่มบล็อกรวม For + Undo · ซูม/Fit · Save PNG/.json · Open .json) · Python Lab (เฉลยครบ 24 ข้อ · stub · syntax error · loop ไม่จบ · input() · ชื่อ/พารามิเตอร์/ไฟล์ผิด · ไฟล์ไม่ใช่ข้อความ · Save result PNG · Results) · Python guide (แบบฝึก 19 ข้อ · quiz · explorer · กราฟ · timeout) · ID / teacher / Clear / module ล็อก · 375px ไม่เลื่อนแนวนอน · โหมดมืด · แก้บั๊กที่เจอ 3 ข้อ (ปุ่ม Clear ไม่ขึ้นเมื่อ module ถัดไปล็อก · ข้อความ quiz ผิดของหน้า Set up Python · ข้อความ Sandbox เก่า)
 - [x] ตั้ง `requireId: true` แล้ว + ปุ่ม "I'm a teacher" ในหน้ากรอกรหัส (ข้ามรหัส ปลดทุก module) + ปุ่ม "Clear my work on this computer" ใต้ปุ่ม Next ของหน้าสุดท้ายของ Module 2 / 3 / 4 (`endOfDayModules`)
 - [x] Start over / New (บทเรียน · หน้า Lab · Sandbox) ขึ้น popup ถามก่อนล้าง (Cancel เป็นค่าเริ่มต้น) แทนการกดสองครั้ง
