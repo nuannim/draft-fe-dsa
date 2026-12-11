@@ -34,7 +34,7 @@ Like Lab 01, you will **not** use `input()`. Each problem is a **function**: it 
 
 | Problem | When | Submit |
 |---|---|---|
-| 1, 2 | **In class** | Flowchart PNG from Lab Flowchart **and** `lab02_p1.py`, `lab02_p2.py` |
+| 1, 2 | **In class** | Your flowchart as a **`.json` file** (**Save .json** on the website) **and** `lab02_p1.py`, `lab02_p2.py`. Your TA will ask you to open the `.json` and run it live. A PNG picture is optional. |
 | 3, 4, 5, 6 | **Homework** | `lab02_p3.py`, `lab02_p4.py`, `lab02_p5.py`, `lab02_p6.py` |
 
 ---

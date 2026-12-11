@@ -3,7 +3,8 @@
 //
 // requireId: true  = students type their 8-digit ID first (the ID page).
 //            false = no ID page. Everyone uses one shared "guest" profile.
-//                    Use this for a demo; set true again before real classes.
+//                    Use this for a demo only. Teachers use the "I'm a teacher" button on the ID page
+//                    (no ID, every module open), so students can type their ID as normal.
 // openModules: how many modules students can open. Before each class,
 //            change the number (1 -> 2 -> 3 -> 4) and push.
 // modules:     the order students walk through. Do not change it during
@@ -35,7 +36,10 @@ window.SITE_CONFIG = {
   sideCurrentModuleOnly: true,
   // The "You will: 1 2 3" row under each page title. "text" = one quiet line (not like buttons) · "boxes" = the old three white cards · "off" = hide it.
   goalsStyle: "text",
-  requireId: false,
+  requireId: true,
+  // Modules that end a class day. On the last page of these modules the student sees "Clear my work on this computer"
+  // (Modules 1 and 2 are taught on the same day, so the first day ends after Module 2).
+  endOfDayModules: [2, 3, 4],
   openModules: 4, // all open so the lecturer can check every module (set 2 for the first class: Modules 1-2 are taught the same day)
   modules: [
     {

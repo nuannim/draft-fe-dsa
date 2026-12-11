@@ -49,7 +49,7 @@ ta-only/
 Open `flowchart-web/index.html` in a browser. No install, no internet needed.
 
 - **Lessons 1–8** teach flowcharts step by step: Print, variables, the remainder operator `%`, if / else, functions, while loops, for loops, and how to go from a problem to a flowchart. Lessons 1–3 use short programs with no function. Every example can be run one block at a time, with a Variables panel and the matching Python.
-- **Sandbox** is where students draw the flowcharts for their lab problems, run them with their own values, and **Export PNG** (with their student ID) to submit. Python is hidden in the Sandbox by default, so students translate the flowchart themselves.
+- **Sandbox** is where students draw the flowcharts for their lab problems, run them with their own values, and **Save .json** to keep them. A PNG picture is optional; the TA checks by having the student open the `.json` and run it live. Python is hidden in the Sandbox by default, so students translate the flowchart themselves.
 
 Work is saved in the browser. Students can also **Save .json** / **Open .json**.
 

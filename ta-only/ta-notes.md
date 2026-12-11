@@ -56,9 +56,11 @@ If their flowchart runs but the test fails: ask them to type the failing call fr
 - **Ask:** "Work out `tax(400000)` on paper with the example from the sheet. Now `tax(300000)` — what is the tax of all the full steps below 300,001?"
 - Cumulative tax at each boundary: 300k → 7,500 · 500k → 27,500 · 750k → 65,000 · 1M → 115,000 · 2M → 365,000 · 5M → 1,265,000.
 
-## Checking the flowchart PNGs (problems 1–2)
+## Checking the flowcharts live (problems 1–2)
 
-- The student ID and function name are printed at the top of the picture.
+Ask the student to open their saved `.json` (**Open .json** on the problem page), type a value next to **Call**, and press Run or Step while explaining what happens. Do not grade from a picture. A PNG is only an optional extra.
+
+- Ask for one value that goes to each branch (for Letter Grade: `85`, `79.5`, `120`).
 - Each diamond holds one clear question; True goes left, False goes right.
 - The flowchart and the Python in `lab01_p1.py` / `lab01_p2.py` should match block for block. If the Python passes but the flowchart is very different, ask the student to explain one branch.
 
@@ -70,7 +72,7 @@ Copy the six files of `lab01_solution/` to a scratch folder together with `lab01
 
 # Lab 02 — TA notes
 
-Lab 02 is the afternoon lab of the first day (Module 2: loops, str, list, tuple, dict). Problems 1–2 are in class and need a flowchart PNG; problems 3–6 are homework. The coaching steps above work the same way. The answer key is `lab02_solution/`, and the flowchart answers for problems 1–2 are `lab02_flowcharts/p1.json` and `p2.json` (open them in the Sandbox with **Open .json**).
+Lab 02 is the afternoon lab of the first day (Module 2: loops, str, list, tuple, dict). Problems 1–2 are in class and need a flowchart (saved as `.json`, run live for the TA); problems 3–6 are homework. The coaching steps above work the same way. The answer key is `lab02_solution/`, and the flowchart answers for problems 1–2 are `lab02_flowcharts/p1.json` and `p2.json` (open them in the Sandbox with **Open .json**).
 
 ## Per problem
 

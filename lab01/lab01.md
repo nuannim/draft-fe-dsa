@@ -33,10 +33,10 @@ You will **not** use `input()` in this lab. Each problem is a **function**. It g
 
 | Problem | When | Submit |
 |---|---|---|
-| 1, 2 | **In class** | Flowchart PNG from the Sandbox (type your student ID first) **and** `lab01_p1.py`, `lab01_p2.py` |
+| 1, 2 | **In class** | Your flowchart as a **`.json` file** (**Save .json** on the website) **and** `lab01_p1.py`, `lab01_p2.py`. Your TA will ask you to open the `.json` and run it live. A PNG picture is optional. |
 | 3, 4, 5, 6 | **Homework** | `lab01_p3.py`, `lab01_p4.py`, `lab01_p5.py`, `lab01_p6.py` |
 
-Name the PNG files `p1_<studentID>.png` and `p2_<studentID>.png`.
+The website names the files `p1_<studentID>.json` and `p2_<studentID>.json`.
 
 ---
 

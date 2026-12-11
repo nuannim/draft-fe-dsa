@@ -50,6 +50,9 @@ h1{font-size:30px;line-height:1.2;margin:0 0 4px;letter-spacing:-.015em}
 .gate input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:18px var(--mono);letter-spacing:.05em}
 .gate .err{color:var(--bad);font-size:14px;min-height:22px;margin:6px 0 10px}
 .gate .site-go{width:100%;justify-content:center;margin:0}
+.gate .teacher{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
+.gate .teacher button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;margin-left:6px;font:inherit;cursor:pointer}
+.gate .teacher button:hover{background:var(--soft)}
 
 /* ---------- roadmap ---------- */
 .rm-head{display:flex;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin:0 0 10px}
@@ -158,18 +161,23 @@ function renderGate() {
       <input id="sidin" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="8" placeholder="e.g. 68010001">
       <div class="err" id="err" role="alert"></div>
       <button class="site-go" type="submit">Start →</button>
+      <div class="teacher"><span>Not a student?</span> <button type="button" id="teacherbtn">I'm a teacher</button></div>
     </form></div>`;
   const inp = $("#sidin");
   inp.focus();
+  const enter = () => {
+    const next = new URLSearchParams(location.search).get("next");
+    if (next && /^(https?:|file:)/.test(next) && new URL(next).origin === location.origin) { location.href = next; return; }
+    history.replaceState(null, "", location.pathname);
+    route();
+  };
+  $("#teacherbtn").addEventListener("click", () => { Site.setSid(Site.TEACHER); enter(); });
   $("#gateform").addEventListener("submit", (e) => {
     e.preventDefault();
     const v = inp.value.trim();
     if (!Site.validSid(v)) { $("#err").textContent = "Your student ID has 8 digits. Check it and try again."; inp.focus(); return; }
     Site.setSid(v);
-    const next = new URLSearchParams(location.search).get("next");
-    if (next && /^(https?:|file:)/.test(next) && new URL(next).origin === location.origin) { location.href = next; return; }
-    history.replaceState(null, "", location.pathname);
-    route();
+    enter();
   });
 }
 
@@ -231,7 +239,7 @@ function renderRoadmap() {
     : `<a class="site-go" href="#results">All open steps done · See results →</a>`;
   $("#app").innerHTML = `<main>
     <div class="rm-head"><div><h1>Your roadmap</h1>
-      <p class="sub">${doneN} of ${open.length} open steps done · Modules open: ${Math.min(Site.CFG.openModules, Site.CFG.modules.length)} of ${Site.CFG.modules.length}</p>
+      <p class="sub">${doneN} of ${open.length} open steps done · Modules open: ${Site.isTeacher() ? Site.CFG.modules.length : Math.min(Site.CFG.openModules, Site.CFG.modules.length)} of ${Site.CFG.modules.length}</p>
       <div class="prog"><i style="width:${open.length ? Math.round((doneN / open.length) * 100) : 0}%"></i></div></div>${cont}</div>
     ${modules.map(({ w, cards }) => {
       const op = Site.isOpen(w.n);

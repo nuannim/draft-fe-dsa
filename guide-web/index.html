@@ -235,7 +235,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
      try      {key, q, code, checks: [[call, expected]], hint}
      growth   {}                                           Big-O bars with a slider for N
      objects  {}                                           names -> Point objects (Module 4)
-     quiz     {key, q, code, options: [..], answer: index, why}   multiple choice (Big-O)
+     quiz     {key, q, code, options: [..], answer: index, why, wrong?}   multiple choice (Big-O has code; wrong = optional hint for a wrong answer)
               The student finishes the code. Check runs it, then each call, and compares with expected.
    ===================================================================== */
 const PAGES = [
@@ -1169,7 +1169,7 @@ function makeQuiz(host, b, isDone, onSolved) {
     const i = +btn.dataset.i;
     host.querySelectorAll(".qopts button").forEach((x) => x.classList.remove("right", "wrong"));
     if (i === b.answer) { btn.classList.add("right"); fb.className = "qfb ok"; fb.innerHTML = `Correct! ${b.why}`; onSolved(); }
-    else { btn.classList.add("wrong"); fb.className = "qfb no"; fb.textContent = "Not quite. Count the steps when N is 10, then when N is 100. How did the count grow?"; }
+    else { btn.classList.add("wrong"); fb.className = "qfb no"; fb.textContent = b.wrong || (b.code ? "Not quite. Count the steps when N is 10, then when N is 100. How did the count grow?" : "Not quite. Read the question again and try another answer."); }
   });
 }
 

@@ -6,10 +6,11 @@
 //
 // Where things are saved (this browser only, one set per student ID):
 //   site:<id>:lesson:<lesson-id>  {done, total, seen}   written by flowchart-web
-//   site:<id>:flow:<lab>          {"1": {pass, png}}     written by flowchart-web
+//   site:<id>:flow:<lab>          {"1": {pass, json}}  (done = pass + .json saved; old data with png counts too)     written by flowchart-web
 //   site:<id>:fcode:<lab>:<n>     flowchart program      written by flowchart-web
 //   site:<id>:py:<lab>            {hash, results, firstPass}  written by lab-web
 //   site:<id>:pycode:<lab>        Python code            written by lab-web
+// Teacher mode uses the profile "teacher" (button on the ID page): no ID, all modules open.
 // The student ID itself is kept for this browser tab only (sessionStorage),
 // so the next person on a shared lab computer must type their own ID.
 // ===================================================================
@@ -34,6 +35,9 @@
   }
   function setSid(v) { try { sessionStorage.setItem(SID_KEY, v); } catch (e) { window.__sid = v; } }
   function validSid(v) { return /^\d{8}$/.test(v); }
+  // Teacher mode: the "I'm a teacher" button on the ID page. No ID needed, every module is open. (No password: there is nothing secret here.)
+  const TEACHER = "teacher";
+  const isTeacher = () => sid() === TEACHER;
   function signOut() { try { sessionStorage.removeItem(SID_KEY); } catch (e) { window.__sid = ""; } location.href = ROOT + "index.html"; }
   // Call at the top of every page except the ID page. Returns false (and leaves) when there is no ID yet.
   function requireSid() {
@@ -54,7 +58,7 @@
     else STEPS.push({ module: w.n, kind: s.kind, lab: s.lab, problems: s.problems }); // eslint-disable-line
   }));
   const moduleOf = (n) => CFG.modules.find((w) => w.n === n);
-  const isOpen = (module) => module <= CFG.openModules;
+  const isOpen = (module) => isTeacher() || module <= CFG.openModules;
   // Lessons are numbered in the order of the roadmap (ids such as "lesson-mod" have no number in them).
   const lessonNum = (id) => STEPS.filter((s) => s.kind === "lesson").findIndex((s) => s.id === id) + 1;
   function exists(st) { return st.kind === "lesson" || st.kind === "guide" || !!LABS[st.lab]; }
@@ -81,8 +85,8 @@
   // ---------- progress ----------
   function lessonDone(id) { const p = get("lesson", id); return !!p && p.seen && p.done >= p.total; }
   function guideDone(id) { const p = get("guide", id); return !!p && p.seen && p.done >= p.total; }
-  function flowDone(st) { const f = get("flow", st.lab) || {}; return flowProblems(st).every((n) => f[n] && f[n].pass && f[n].png); }
-  function flowCount(st) { const f = get("flow", st.lab) || {}; return flowProblems(st).filter((n) => f[n] && f[n].pass && f[n].png).length; }
+  function flowDone(st) { const f = get("flow", st.lab) || {}; return flowProblems(st).every((n) => f[n] && f[n].pass && (f[n].json || f[n].png)); }
+  function flowCount(st) { const f = get("flow", st.lab) || {}; return flowProblems(st).filter((n) => f[n] && f[n].pass && (f[n].json || f[n].png)).length; }
   function pyResults(lab) { return (get("py", lab) || {}).results || {}; }
   function pyPassed(lab, nums) { const r = pyResults(lab); return nums.filter((n) => r[n] && r[n].status === "pass").length; }
   function stepDone(st) {
@@ -371,6 +375,18 @@ table.t code{white-space:nowrap}
 .lede{color:var(--ink);opacity:.82;line-height:1.6}
 .card > p,.card .do li,.prose p,.prose li{line-height:1.7}
 @media (max-width:600px){table.t{font-size:14.5px}table.t th,table.t td{padding:7px 8px}table.t code{white-space:normal}main table.t{display:block;overflow-x:auto}}
+/* "Clear my work" under the last page of a class day, and the question box */
+.site-clear{max-width:var(--page-w,860px);margin:14px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--muted)}
+.site-clear button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.site-clear button:hover{background:var(--soft)}
+dialog.site-dlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(460px,calc(100vw - 32px));background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.site-dlg::backdrop{background:rgba(15,18,24,.45)}
+dialog.site-dlg h3{margin:0;padding:18px 20px 6px;font-size:18px}
+dialog.site-dlg .b{padding:0 20px 8px;font-size:15px}
+dialog.site-dlg .b p{margin:8px 0}
+dialog.site-dlg .f{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--soft);border-radius:0 0 14px 14px}
+dialog.site-dlg .f button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:7px 14px;font:inherit;cursor:pointer}
+dialog.site-dlg .f .red{border-color:var(--bad);color:var(--bad)}
 @media (max-width:600px){.site-next{grid-template-columns:1fr 1.4fr}.site-next .site-back,.site-next .site-go{justify-self:stretch;width:auto;white-space:normal;text-align:center;justify-content:center;padding:11px 12px}.site-go{width:100%;justify-content:center;margin-left:0}.plist a{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}.plist .pstars{margin-left:48px}.plist .ps{margin-left:auto}.plist .pt + .ps{margin-left:48px}}
 /* "You will" row, style set by goalsStyle in site-config.js (html[data-goals]):
    boxes = three white cards (looks like buttons) · text = one quiet line, no boxes (default) · off = hidden */
@@ -504,13 +520,49 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
     const prev = backBtn(back);
     if (!nxt) return `<nav class="site-next">${prev}${why}<a class="site-go" href="${ROOT}index.html#results">See all results →</a></nav>`;
     if (!isOpen(nxt.module)) {
-      return `<nav class="site-next">${prev}<span class="why">🔒 Module ${nxt.module} opens before its class. ${opts.why || ""}</span><a class="site-go" href="${ROOT}index.html">Back to the roadmap →</a></nav>`;
+      return `<nav class="site-next">${prev}<span class="why">🔒 Module ${nxt.module} opens before its class. ${opts.why || ""}</span><a class="site-go" href="${ROOT}index.html">Back to the roadmap →</a></nav>${clearBox(here, nxt)}`;
     }
     if (!exists(nxt)) {
-      return `<nav class="site-next">${prev}<span class="why">${label(nxt)} is not ready yet. ${opts.why || ""}</span><a class="site-go" href="${ROOT}index.html">Back to the roadmap →</a></nav>`;
+      return `<nav class="site-next">${prev}<span class="why">${label(nxt)} is not ready yet. ${opts.why || ""}</span><a class="site-go" href="${ROOT}index.html">Back to the roadmap →</a></nav>${clearBox(here, nxt)}`;
     }
     const title = nxt.module !== here.module ? `Next: Module ${nxt.module} →` : `Next: ${label(nxt)} →`;
-    return `<nav class="site-next">${prev}${why}<a class="site-go" href="${url(nxt)}">${title}</a></nav>`;
+    return `<nav class="site-next">${prev}${why}<a class="site-go" href="${url(nxt)}">${title}</a></nav>${clearBox(here, nxt)}`;
+  }
+
+  // "Clear my work on this computer": at the end of the last page of a class day (CFG.endOfDayModules).
+  function clearBox(here, nxt) {
+    const ends = CFG.endOfDayModules || [];
+    if (!ends.includes(here.module) || (nxt && nxt.module === here.module)) return "";
+    return `<div class="site-clear"><span>Finished for today? On a shared computer, clear your work before you leave.</span><button type="button" data-site-clear>Clear my work on this computer</button></div>`;
+  }
+  // A question the student must answer (Cancel is the focused button). Resolves true only for the red button.
+  function ask(title, html, okText) {
+    injectCss();
+    return new Promise((res) => {
+      const d = document.createElement("dialog");
+      d.className = "site-dlg";
+      d.innerHTML = `<form method="dialog"><h3></h3><div class="b"></div><div class="f"><button value="cancel" autofocus>Cancel</button><button value="ok" class="red"></button></div></form>`;
+      d.querySelector("h3").textContent = title; d.querySelector(".b").innerHTML = html; d.querySelector(".red").textContent = okText;
+      document.body.appendChild(d);
+      let done = false;
+      const end = (v) => { if (done) return; done = true; d.close(); d.remove(); res(v); };
+      d.querySelector(".red").addEventListener("click", (e) => { e.preventDefault(); end(true); });
+      d.querySelector("button[value=cancel]").addEventListener("click", (e) => { e.preventDefault(); end(false); });
+      d.addEventListener("close", () => end(false));
+      if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+    });
+  }
+  // Remove everything this site saved for the current ID in this browser, then go back to the ID page.
+  async function clearMyWork() {
+    const ok = await ask("Clear my work on this computer?",
+      "<p>Your flowcharts, ticks, Python code and test results on <b>this computer</b> will be deleted.</p><p>Your saved <code>.json</code> and <code>.py</code> files are not touched. If you want to keep your flowcharts, press <b>Cancel</b> and save them first.</p><p>You cannot undo this.</p>",
+      "Yes, clear my work");
+    if (!ok) return;
+    const id = sid(), prefixes = [`site:${id}:`, `fclab:${id}:`];
+    try {
+      Object.keys(localStorage).filter((k) => prefixes.some((p) => k.startsWith(p))).forEach((k) => localStorage.removeItem(k));
+    } catch (e) { /* storage blocked: nothing to clear */ }
+    if (NEED_ID) signOut(); else location.href = ROOT + "index.html";
   }
 
   // The left menu (same as the Flowchart Lab) for pages that do not build it themselves.
@@ -743,7 +795,7 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
     });
   }
   // The module the menu should open on pages that are not a step (Sandbox, About).
-  function nowModule() { const c = current(); return c ? c.module : Math.max(1, Math.min(CFG.openModules, CFG.modules.length)); }
+  function nowModule() { const c = current(); return c ? c.module : Math.max(1, Math.min(isTeacher() ? CFG.modules.length : CFG.openModules, CFG.modules.length)); }
   // How-to box that is open on the first visit and folded after that (the student can open it again).
   function howTo(id, title, html) {
     injectCss();
@@ -762,10 +814,12 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
   function whoHtml() {
     injectCss();
     if (!NEED_ID) return "";
+    if (isTeacher()) return `<span class="site-who"><b>Teacher mode</b> · all modules open<button type="button" data-site-signout>Exit</button></span>`;
     return `<span class="site-who">ID <b>${sid()}</b><button type="button" data-site-signout>Not you?</button></span>`;
   }
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest("[data-site-signout]")) signOut();
+    if (e.target.closest && e.target.closest("[data-site-clear]")) clearMyWork();
   });
 
 
@@ -1002,7 +1056,7 @@ html[data-goals="text"] .site-goals li:not(.h)::before{content:counter(g) ".";di
   if (document.body) projInit(); else document.addEventListener("DOMContentLoaded", projInit);
 
   window.Site = {
-    ROOT, CFG, LABS, STEPS, sid, setSid, validSid, signOut, requireSid, get, set,
+    ROOT, CFG, LABS, STEPS, sid, setSid, validSid, isTeacher, TEACHER, signOut, clearMyWork, ask, requireSid, get, set,
     moduleOf, isOpen, exists, same, find, url, label, labNo, lessonNum, guideNum, guideTitle, inClass, flowProblems,
     lessonDone, guideDone, flowDone, flowCount, pyResults, pyPassed, stepDone, current, dueDate, pyStatus,
     nextBar, backBtn, prevStep, sideNav, initSide, lockedPage, whoHtml, injectCss, problemList, starsText,

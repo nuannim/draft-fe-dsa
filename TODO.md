@@ -21,7 +21,6 @@
 - ตัดสินแล้ว: **F** ไม่ใช้ Supabase · ผลเก็บในเบราว์เซอร์แยกตามรหัส หายได้ · ถามรหัสทุกครั้งที่เปิดเว็บ + ปุ่ม "Not you?" · ไม่ทำ Export/Import รอบแรก
 - [ ] **นายลองเดินทั้งเส้นทาง** (รหัส → Roadmap → lesson 1–5 → Lab 01 Flowchart → Lab 01 Python → Results) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
 - [ ] **ใส่วันคาบ / deadline จริงของ lab01** ใน `lab01/lab01.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 12:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
-- [ ] **ก่อนคาบจริง: ตั้ง `requireId: true`** ใน `site-config.js` แล้ว push
 - [ ] **ใส่วันคาบ / deadline จริงของ lab03–04** (ตอนนี้ค่าสมมติ: lab03 ในคาบ 2026-12-24 16:00 · การบ้าน 2026-12-31 23:59 · lab04 ในคาบ 2027-01-07 16:00 · การบ้าน 2027-01-14 23:59)
 - [ ] **ก่อนคาบแรกจริง:** ลด `openModules` จาก 4 (เปิดให้อาจารย์ตรวจ) เป็น 2
 - [ ] **นายลองเดิน Module 3–4** (หน้า guide 8 หน้า → Lab 03 → Lab 04) ครั้งแรกที่รันกราฟต้องรอโหลด matplotlib 10–20 วินาที
@@ -41,6 +40,12 @@
 
 ### 2026-12-11
 
+- [x] ทดสอบครบตามเช็กลิสต์ใน CLAUDE.md (2026-12-11): Flowchart Lab (บทเรียน 8 บท · predict · build · Sandbox · Lab flowchart · Run/Step/Pause/Reset/Back · เพิ่มบล็อกรวม For + Undo · ซูม/Fit · Save PNG/.json · Open .json) · Python Lab (เฉลยครบ 24 ข้อ · stub · syntax error · loop ไม่จบ · input() · ชื่อ/พารามิเตอร์/ไฟล์ผิด · ไฟล์ไม่ใช่ข้อความ · Save result PNG · Results) · Python guide (แบบฝึก 19 ข้อ · quiz · explorer · กราฟ · timeout) · ID / teacher / Clear / module ล็อก · 375px ไม่เลื่อนแนวนอน · โหมดมืด · แก้บั๊กที่เจอ 3 ข้อ (ปุ่ม Clear ไม่ขึ้นเมื่อ module ถัดไปล็อก · ข้อความ quiz ผิดของหน้า Set up Python · ข้อความ Sandbox เก่า)
+- [x] ตั้ง `requireId: true` แล้ว + ปุ่ม "I'm a teacher" ในหน้ากรอกรหัส (ข้ามรหัส ปลดทุก module) + ปุ่ม "Clear my work on this computer" ใต้ปุ่ม Next ของหน้าสุดท้ายของ Module 2 / 3 / 4 (`endOfDayModules`)
+- [x] Start over / New (บทเรียน · หน้า Lab · Sandbox) ขึ้น popup ถามก่อนล้าง (Cancel เป็นค่าเริ่มต้น) แทนการกดสองครั้ง
+- [x] Open .json ที่ใช้ไม่ได้ → popup บังหน้า ให้กด "OK, I understand" (ไม่ใช่ JSON · ไม่ใช่ผังของเว็บ · ผังของข้ออื่น · เปิดแล้ว error)
+- [x] ส่งงาน Flowchart = ไฟล์ .json (Save .json เป็นข้อ 3 ของ checklist · เสร็จ = เทสผ่าน + Save .json) · PNG เป็นแค่ตัวเลือกเสริม · TA ตรวจโดยให้น้องเปิด .json แล้วรันสด · แก้ `labNN.md` ตาราง What to submit, README, ta-notes
+- [x] ย้าย checklist ไปขวาใต้ผัง และเอาปุ่ม Check my flowchart ไปไว้ในข้อ 2 ของ checklist (Workbench มีตัวเลือก `testsHost` ใช้เฉพาะหน้า Lab · บทเรียนไม่เปลี่ยน)
 - [x] หน้าโจทย์ Lab Flowchart ทำเป็นหน้าตาแบบ Python Lab (นายสั่ง): chip บนสุด · ใบโจทย์ซ้าย 40% + checklist ใต้โจทย์ · ผังขวา 60% แทนที่ How this page works · สองคอลัมน์เมื่อหน้ากว้าง ≥ 1100px ไม่งั้นคอลัมน์เดียว (โจทย์ → ผัง → checklist)
 - [x] คอมเมนต์อาจารย์รอบสอง (หน้าโจทย์ Lab Flowchart + ภาพประกอบ): โจทย์เต็มเปิดอยู่เลยแบบ Python Lab (ตัดปุ่ม "Read the whole problem" + ส่วนซ้ำ) · กล่อง "To finish" → "Checklist: before you hand in" ย้ายไปใต้ปุ่ม Check my flowchart มีเลขข้อ + ปุ่ม Save PNG อยู่ในข้อ 3 · Save .json / Open .json ย้ายไปท้ายกล่องนั้น มีคำอธิบายใต้ปุ่ม · ภาพประกอบ inline SVG (สว่าง/มืด · ออฟไลน์ได้) lab01 ข้อ 2 quadrant · ข้อ 3 วงกลม 2 รูป · ข้อ 4 Heron 2 รูป (สามเหลี่ยม 3-4-5 + 1-2-3 ที่แบน) · lab02 ข้อ 2 to_binary: คงโจทย์เดิม + "What is binary?" (รูปค่าประจำหลัก 8 4 2 1) + รูปหาร 2 ซ้ำของ 13 → 1101 + Hint 1 สอนว่า `n % 2` = หลักสุดท้าย `n // 2` = ตัดหลักสุดท้าย · รูปโชว์ทั้งใน Lab Flowchart, Python Lab และ `labNN.md`
 
