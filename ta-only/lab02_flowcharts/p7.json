@@ -1,0 +1,47 @@
+{
+  "format": "flowchart-lab/1",
+  "name": "collatz_length",
+  "params": [
+    "n"
+  ],
+  "body": [
+    {
+      "t": "assign",
+      "target": "count",
+      "expr": "1"
+    },
+    {
+      "t": "while",
+      "cond": "n != 1",
+      "body": [
+        {
+          "t": "if",
+          "cond": "n % 2 == 0",
+          "yes": [
+            {
+              "t": "assign",
+              "target": "n",
+              "expr": "n // 2"
+            }
+          ],
+          "no": [
+            {
+              "t": "assign",
+              "target": "n",
+              "expr": "3 * n + 1"
+            }
+          ]
+        },
+        {
+          "t": "assign",
+          "target": "count",
+          "expr": "count + 1"
+        }
+      ]
+    },
+    {
+      "t": "return",
+      "expr": "count"
+    }
+  ]
+}

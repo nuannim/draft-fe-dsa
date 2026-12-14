@@ -1,4 +1,6 @@
-# TODO — draft-fe-dsa
+# TODO — lab ปรับพื้น Python (DSA SIIE)
+
+**ย้ายแล้ว 2026-12-14:** ไฟล์เว็บและ lab อยู่ที่ `DSA_AIEE/docs/` (path ของเว็บ/lab ในไฟล์นี้นับจากตรงนั้น) · repo `draft-fe-dsa` เหลือแค่ของ TA · ดู `CLAUDE.md`
 
 งานค้างของ lab ปรับพื้น Python ทั้งหมดอยู่ที่นี่ที่เดียว · กฎของงานอยู่ใน `CLAUDE.md`
 ทำเสร็จแล้วติ๊ก `[x]` แล้วย้ายลง `## Done` พร้อมวันที่ · ใส่ชื่อคนทำในวงเล็บถ้าแบ่งงานกัน
@@ -20,23 +22,31 @@
 - ตัดสินแล้ว: **D** สถานะ = "ทำแล้ว" ในเครื่อง ผล final คือตอน TA เดินตรวจ · **E** ดาว + deadline เขียนใน `labNN.md` แล้ว build ดึงไป · **G** เว็บเดียว หลายไฟล์ HTML (`index.html` = รหัส + Roadmap + Results) แชร์ความก้าวหน้าเดียวกัน
 - ตัดสินแล้ว: **F** ไม่ใช้ Supabase · ผลเก็บในเบราว์เซอร์แยกตามรหัส หายได้ · ถามรหัสทุกครั้งที่เปิดเว็บ + ปุ่ม "Not you?" · ไม่ทำ Export/Import รอบแรก
 - [ ] **นายลองเดินทั้งเส้นทาง** (รหัส → Roadmap → lesson 1–5 → Lab 01 Flowchart → Lab 01 Python → Results) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
-- [ ] **ใส่วันคาบ / deadline จริงของ lab01** ใน `lab01/lab01.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 12:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
-- [ ] **ใส่วันคาบ / deadline จริงของ lab03–04** (ตอนนี้ค่าสมมติ: lab03 ในคาบ 2026-12-24 16:00 · การบ้าน 2026-12-31 23:59 · lab04 ในคาบ 2027-01-07 16:00 · การบ้าน 2027-01-14 23:59)
-- [ ] **ก่อนคาบแรกจริง:** ลด `openModules` จาก 4 (เปิดให้อาจารย์ตรวจ) เป็น 2
+- [x] ~~ใส่วันคาบ / deadline จริงของ lab01~~ ไม่ใช้วันส่งแล้ว (2026-12-14 เอาออกจาก `labNN.md` ทุก lab · build ไม่บังคับ `due` แล้ว)
+- [x] ~~ใส่วันคาบ / deadline จริงของ lab03–04~~ ไม่ใช้วันส่งแล้ว (2026-12-14)
+- [x] **ก่อนคาบแรกจริง:** ลด `openModules` จาก 4 เป็น 2 (2026-12-14 · Module 3–4 เอาออกจาก `modules` ใน `site-config.js` ด้วย)
+- [ ] **ก่อนคาบ Module 3–4:** เอา Module 3–4 กลับมาใน `DSA_AIEE/docs/site-config.js` (วิธีอยู่ในหัวข้อ "เรื่องที่ไม่เขียนใน repo วิชา" ของ `CLAUDE.md`) · ถามนายก่อน commit / push
 - [ ] **นายลองเดิน Module 3–4** (หน้า guide 8 หน้า → Lab 03 → Lab 04) ครั้งแรกที่รันกราฟต้องรอโหลด matplotlib 10–20 วินาที
-- [ ] **ใส่วันคาบ / deadline จริงของ lab02** ใน `lab02/lab02.md` (ตอนนี้เป็นค่าสมมติ: ในคาบ 2026-12-10 16:00 · การบ้าน 2026-12-17 23:59) แล้วรัน `python tools/build_lab_data.py`
+- [x] ~~ใส่วันคาบ / deadline จริงของ lab02~~ ไม่ใช้วันส่งแล้ว (2026-12-14)
 - [ ] **นายลองเดินช่วงบ่าย** (บทที่ 6–8 → Lab 02 Flowchart → Python guide 5 หน้า (Strings … More about functions) → Lab 02 Python) แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้
 
 ### เว็บทำ lab (อ่านโจทย์ · ใส่โค้ด · รันเทส) · spec: `docs/lab-web-spec.md`
 
-- [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ repo แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
-- [ ] **เอาเว็บขึ้น GitHub Pages ของอาจารย์** ตามขั้นตอนใน `docs/deploy-github-pages.md` (รอ repo ของอาจารย์ · ทำหลังตั้ง `requireId` / `openModules` / deadline จริงแล้ว) · ตอนนี้มีแค่เว็บร่างที่ `nuannim.github.io/draft-fe-dsa`
+- [ ] **นายลองใช้ Python Lab แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้** (เปิดผ่านเว็บเซิร์ฟเวอร์ เช่น `python -m http.server` ที่โฟลเดอร์ `DSA_AIEE/docs` แล้วเข้า `/lab-web/` · เปิดจาก `file://` ไม่ได้)
+- [x] **เอาเว็บขึ้น GitHub Pages ของอาจารย์** (2026-12-14 · เพื่อน TA ขึ้น lab 1–2 ก่อน แล้วย้ายเว็บล่าสุด + `lab01`–`lab04` + `tools/` ไป `DSA_AIEE/docs/`)
+- [ ] **(นาย) ตั้ง `nuannim/draft-fe-dsa` เป็น private · ปิด GitHub Pages ของ repo นี้ · เปลี่ยนชื่อ repo เช่น `dsa-siie-ta`** (ตอนนี้เป็น public และเฉลยใน `ta-only/` โหลดได้ทาง `nuannim.github.io/draft-fe-dsa/ta-only/...`)
+- [ ] **อัปเดต remote ของ DSA_AIEE** เป็น `https://github.com/noswolf/DSA_SIIE.git` (GitHub เปลี่ยนชื่อ repo แล้ว · ตอนนี้ push ได้ผ่าน redirect)
 
 ### หลังจบเทอม (ยังไม่ต้องทำ)
 
 - [ ] **ย้าย `docs/ux-research-user-journey.md` ไป "my personal researcher 2"** ให้เป็น single source of truth (ส่วนหลักที่ใช้ได้ทั่วไป) · ระหว่างเทอมเก็บไว้ที่เดิมก่อน เพื่อน TA จะได้อ่านด้วย (นายสั่ง 2026-12-07)
 
 ## Done
+
+### 2026-12-14
+
+- [x] lab02 ข้อ 7 `collatz_length` (3n+1) เป็นข้อ flowchart ในคาบแทน to_binary · stub · test · เฉลย · flowchart เฉลย `p7.json` · ta-notes · push `8d0bf27`
+- [x] lab02 ข้อ 2 to_binary เป็นปุ่มเทา "(not needed)" ไม่นับคะแนน ไม่ลบโจทย์ (หัวข้อ `*(skip: not needed)*` ใน `lab02.md` → `Site.skipped()`) · push แล้ว `cc2bd13`
 
 ### 2026-12-11
 

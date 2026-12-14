@@ -5,6 +5,8 @@
 
 สถานะ: **ใช้กับ Lab 01 ได้ และรวมเข้าเว็บ Roadmap แล้ว (2026-12-03)** · สิ่งที่ตัดสินแล้วอยู่ท้ายไฟล์ · เรื่อง Roadmap / Results / `openWeeks` ดู `CLAUDE.md` และ `docs/wireframe-roadmap.html`
 
+**ไฟล์ย้ายแล้ว (2026-12-14):** เว็บ lab และ `tools/` อยู่ที่ `DSA_AIEE/docs/` และขึ้น GitHub Pages ของ repo วิชาแล้ว · ส่วน "โครงไฟล์" และ "ที่ host" ข้างล่างเป็นแผนเดิม
+
 **แก้เว็บ (เปลี่ยนแล้ว 2026-12-03):** แก้ `lab-web/index.html` ตรง ๆ ได้ (ไม่มี template แล้ว) · แก้โจทย์หรือเทสใน `lab*/` แล้วรัน `python tools/build_lab_data.py` ซึ่งเขียน `lab-data.js` ให้ทุกหน้าใช้ร่วม · ส่วนด้านล่างที่พูดถึง `build_lab_web.py` เป็นแผนเดิม
 
 ## ทำไปเพื่ออะไร

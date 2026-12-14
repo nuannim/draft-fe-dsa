@@ -68,13 +68,13 @@ The saved `.json` has the student ID inside: `owner` is who made the flowchart f
 
 ## Running the tests on the answer key
 
-Copy the six files of `lab01_solution/` to a scratch folder together with `lab01/test_lab01.py` (never commit the copy), then run `python test_lab01.py`. Expected: `Score: 6/6`.
+Copy the six files of `lab01_solution/` to a scratch folder together with `DSA_AIEE/docs/lab01/test_lab01.py` (never commit the copy), then run `python test_lab01.py`. Expected: `Score: 6/6`.
 
 ---
 
 # Lab 02 — TA notes
 
-Lab 02 is the afternoon lab of the first day (Module 2: loops, str, list, tuple, dict). Problems 1–2 are in class and need a flowchart (saved as `.json`, run live for the TA); problems 3–6 are homework. The coaching steps above work the same way. The answer key is `lab02_solution/`, and the flowchart answers for problems 1–2 are `lab02_flowcharts/p1.json` and `p2.json` (open them in the Sandbox with **Open .json**).
+Lab 02 is the afternoon lab of the first day (Module 2: loops, str, list, tuple, dict). Problems 1 and 7 are in class (problem 2, to_binary, is greyed out as not needed since 2026-12-14) and need a flowchart (saved as `.json`, run live for the TA); problems 3–6 are homework. The coaching steps above work the same way. The answer key is `lab02_solution/`, and the flowchart answers for problems 1–2 are `lab02_flowcharts/p1.json` and `p2.json` (open them in the Sandbox with **Open .json**).
 
 ## Per problem
 
@@ -106,7 +106,13 @@ Lab 02 is the afternoon lab of the first day (Module 2: loops, str, list, tuple,
 
 ## Running the tests on the answer key
 
-Same as Lab 01: copy `lab02_solution/` with `lab02/test_lab02.py` to a scratch folder and run `python test_lab02.py`. Expected: `Score: 6/6`.
+### 7. collatz_length (in class, added 2026-12-14 instead of to_binary)
+
+- Common mistakes: starting `count` at 0 (answer is 1 short) · using `/` instead of `//` (gives `5.0`, the tests still pass for whole numbers but the chart shows floats) · putting `count = count + 1` inside only one branch of the diamond.
+- `while n != 1` and `while n > 1` give the same result for n >= 1.
+- Ask: "Why can n not be 0?" (0 is even, 0 // 2 = 0, the loop never ends.) · "Which start below 30 gives the longest list?" (27, 112 numbers.)
+
+Same as Lab 01: copy `lab02_solution/` (7 files) with `DSA_AIEE/docs/lab02/test_lab02.py` to a scratch folder and run `python test_lab02.py`. Expected: `Score: 7/7`.
 
 ---
 
@@ -144,7 +150,7 @@ Problems 5 and 6 have a **big test** (100,000 numbers). The time limit is 5 seco
 
 ## Running the tests on the answer key
 
-Copy `lab03_solution/` with `lab03/test_lab03.py` to a scratch folder and run `python test_lab03.py`. Expected: `Score: 6/6` in under a second.
+Copy `lab03_solution/` with `DSA_AIEE/docs/lab03/test_lab03.py` to a scratch folder and run `python test_lab03.py`. Expected: `Score: 6/6` in under a second.
 
 ---
 
@@ -183,4 +189,4 @@ The test adds a hint for the two most common mistakes: a method without `self` (
 
 ## Running the tests on the answer key
 
-Copy `lab04_solution/` with `lab04/test_lab04.py` to a scratch folder and run `python test_lab04.py`. Expected: `Score: 6/6`.
+Copy `lab04_solution/` with `DSA_AIEE/docs/lab04/test_lab04.py` to a scratch folder and run `python test_lab04.py`. Expected: `Score: 6/6`.
