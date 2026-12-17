@@ -118,7 +118,7 @@ Same as Lab 01: copy `lab02_solution/` (7 files) with `DSA_AIEE/docs/lab02/test_
 
 # Lab 03 — TA notes
 
-Lab 03 goes with Module 3 (matplotlib + Big-O). There is no flowchart and no graph to submit: the website is a learning guide, the graphs are practice on the guide pages. Problems 1–2 are in class (code only), 3–6 are homework. The answer key is `lab03_solution/`.
+Lab 03 goes with Module 3 (matplotlib + Big-O). There is no flowchart and no graph to submit: the website is a learning guide, the graphs are practice on the guide pages. Problems 1–2 are in class (code only), 3–6 are homework, 7 (timeit + graph) is in class and checked by the TA. The answer key is `lab03_solution/`.
 
 Problems 5 and 6 have a **big test** (100,000 numbers). The time limit is 5 seconds for the whole problem, on the website and in `test_lab03.py` on a computer. Measured on 2026-12-04: the answer key takes under 1 second in the browser; a loop inside a loop, or `x in list` / `nums[:j]` inside a loop, stops with TIMEOUT (website) or TOO SLOW (computer). A `sorted()` answer for problem 5 (O(N log N)) passes, and that is fine.
 
@@ -148,15 +148,23 @@ Problems 5 and 6 have a **big test** (100,000 numbers). The time limit is 5 seco
 - **Common mistakes:** two loops (TIMEOUT); `i` outer and `j` inner gives the wrong pair for `[5, 1, 4, 0, 1]` (smallest i, not smallest j); adds `nums[j]` to the dict before looking, so `[3, 3, 3]` with target 6 returns `(0, 0)`; overwrites the dict value, so `i` is not the smallest.
 - **Ask:** "At position j, which number do you need? Where do you look for it in one step?"
 
+### 7. Time it and plot it (in class, checked by TA, not scored)
+Added 2026-12-18 (plan 400): the real DSA labs measure Big-O with `timeit` + `np.linspace` + a graph, so students practise it once here. No starter `.py`, no test: the website shows "Checked by your TA in class". The answer is the last code cell of `lab03_solution/lab03_solution.ipynb`. Easiest in Colab (the starter notebook has the cell); on a computer it needs `pip install matplotlib numpy`.
+- **Check by eye:** 20 sizes from `np.linspace(10, 500, 20, dtype=int)` · both lines in **one** graph · xlabel, ylabel, title, legend · `timeit` with `number=10`.
+- **Common mistakes:** `setup=f'n={n}'` left out (NameError: n) · `globals=globals()` left out (NameError: count_pairs) · the cell of problem 1 not run first · `plt.show()` before the second `plot` (two graphs).
+- **Ask (the 3 questions on the sheet):** which line grows faster and why (count_pairs: a loop in a loop) · Big-O of each (O(N²), O(N)) · n two times bigger → about 4 times longer vs about 2 times longer. Times jump a little: look at the shape, not single points.
+
 ## Running the tests on the answer key
 
 Copy `lab03_solution/` with `DSA_AIEE/docs/lab03/test_lab03.py` to a scratch folder and run `python test_lab03.py`. Expected: `Score: 6/6` in under a second.
+
+**Colab notebook:** `lab03_solution/lab03_solution.ipynb` is the starter notebook with every answer filled in. Upload it on any Lab 03 problem page of the website: every problem should pass (6/6). Students may hand in one `.ipynb` instead of six `.py` files: the website takes only the `import`, `def`, `class` (and `NAME = constant`) lines, so timing / graph / print cells never run in the tests.
 
 ---
 
 # Lab 04 — TA notes
 
-Lab 04 goes with Module 4 (basic OOP). Every problem is a **class**: the test makes an object, calls the methods in order and compares what each returns. A FAIL line prints all the steps, for example `s = Stack(); s.push(3); s.pop() -> expected 3, got None`. Problems 1–2 are in class (code only), 3–6 are homework. The answer key is `lab04_solution/`.
+Lab 04 goes with Module 4 (basic OOP). Every problem is a **class**: the test makes an object, calls the methods in order and compares what each returns. A FAIL line prints all the steps, for example `s = Stack(); s.push(3); s.pop() -> expected 3, got None`. Problems 1–2 are in class (code only), 3–7 are homework. The answer key is `lab04_solution/`.
 
 The test adds a hint for the two most common mistakes: a method without `self` ("did you forget `self`…?") and an attribute that was never stored with `self.` ("did you store it with self.x = … in `__init__`?").
 
@@ -187,6 +195,13 @@ The test adds a hint for the two most common mistakes: a method without `self` (
 - **Common mistakes:** `[[]] * size` (one list shared by every bucket: `count()` and `get` go wrong); `put` with an existing key adds a second pair (count is 2 instead of 1); uses a Python dict (the sheet says not to; check by eye); searches every bucket in `get` (works, but misses the point: only one bucket).
 - **Ask:** "Size 10: which bucket do 3, 13 and 23 go to? How does `get(13)` find the right one?"
 
+### 7. Chain — Follow the Chain (homework, counted like the others)
+Added 2026-12-18 (plan 400): almost a linked list. Items sit in a list, but the order comes from `nxt` (the index of the next item) starting at `head`. The real Lab 6 uses Node objects with `_element` / `_next`; the walk `i = nxt[i]` here is the same as `node = node._next` there.
+- **Common mistakes:** `to_list` returns `values` as it is, or loops `for x in self.values` (the first test catches it: A, B, C is not the list order) · `length` returns `len(self.values)` (fails the test with an item that is not in the chain) · `insert_after` sets `nxt[i] = new` **before** copying the old `nxt[i]` (the rest of the chain is lost) · `while self.nxt[i] is not None` (stops one item early) · empty chain (`head = None`) crashes.
+- **Ask:** "Write the indexes you visit for values C, A, B with nxt [None, 2, 0], head 1." · "Why must you copy nxt[i] before you change it?" · "How is this like a train where each car only knows the next car?"
+
 ## Running the tests on the answer key
 
-Copy `lab04_solution/` with `DSA_AIEE/docs/lab04/test_lab04.py` to a scratch folder and run `python test_lab04.py`. Expected: `Score: 6/6`.
+Copy `lab04_solution/` with `DSA_AIEE/docs/lab04/test_lab04.py` to a scratch folder and run `python test_lab04.py`. Expected: `Score: 7/7`.
+
+**Colab notebook:** `lab04_solution/lab04_solution.ipynb` passes 7/7 when uploaded on any Lab 04 problem page.

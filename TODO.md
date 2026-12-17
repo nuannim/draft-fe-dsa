@@ -37,11 +37,21 @@
 - [ ] **(นาย) ตั้ง `nuannim/draft-fe-dsa` เป็น private · ปิด GitHub Pages ของ repo นี้ · เปลี่ยนชื่อ repo เช่น `dsa-siie-ta`** (ตอนนี้เป็น public และเฉลยใน `ta-only/` โหลดได้ทาง `nuannim.github.io/draft-fe-dsa/ta-only/...`)
 - [ ] **อัปเดต remote ของ DSA_AIEE** เป็น `https://github.com/noswolf/DSA_SIIE.git` (GitHub เปลี่ยนชื่อ repo แล้ว · ตอนนี้ push ได้ผ่าน redirect)
 
+### Module 3–4: Colab · ข้อ 7 (plan 400 ใน "my personal researcher 2")
+
+- [ ] **(นาย) ตรวจงาน plan 400 แล้วสั่ง commit / push `DSA_AIEE`** · ลิงก์ "Open in Colab" (`colab.research.google.com/github/noswolf/DSA_SIIE/blob/main/docs/lab03/lab03.ipynb`) ใช้ได้หลัง push เท่านั้น · หลัง push ลองเปิดลิงก์ lab03 กับ lab04 ใน Colab 1 ครั้ง
+- [ ] **ถามอาจารย์:** อยากให้เว็บตรวจ notebook ของ lab จริง (Lab 5 ขึ้นไป · Lab 6 linear/binary search · hash table · linked list) ด้วยไหม · ตอนนี้เว็บอ่าน .ipynb ได้แล้ว แต่ต้องมีชุดเทสต่อ lab (ทดลองอ่าน `IGNORE/TA/week3/student_DSA_Lab_6.ipynb` ได้ไม่ error) · ตัดออกจาก plan 400 ตามที่นายสั่ง
+- [ ] **ถามเพื่อน TA:** ข้อ 7 ของ lab03 (TA ดูในคาบ) ใช้เวลาราว 15 นาที ใส่ในคาบ Module 3 ทันไหม
+
 ### หลังจบเทอม (ยังไม่ต้องทำ)
 
 - [ ] **ย้าย `docs/ux-research-user-journey.md` ไป "my personal researcher 2"** ให้เป็น single source of truth (ส่วนหลักที่ใช้ได้ทั่วไป) · ระหว่างเทอมเก็บไว้ที่เดิมก่อน เพื่อน TA จะได้อ่านด้วย (นายสั่ง 2026-12-07)
 
 ## Done
+
+### 2026-12-18
+
+- [x] plan 400: lab03 ข้อ 7 Time It and Plot It (`*(check: by TA)*` · ไม่มีเทส ไม่นับคะแนน) · lab04 ข้อ 7 Follow the Chain (class `Chain` เกือบ linked list · นับคะแนน) · starter notebook `lab03.ipynb` `lab04.ipynb` + ปุ่ม Open in Colab · Python Lab รับ `.ipynb` ทั้งไฟล์ ตรวจทุกข้อทีเดียว · ตัวอย่าง timeit แบบ string + `np.linspace` ในหน้า guide · ข้อ 1–6 ไม่แตะ · เฉลย + notebook เฉลยใน `ta-only/` · bump `?v=20261218a` · ยังไม่ commit / push
 
 ### 2026-12-14
 
