@@ -53,6 +53,8 @@
 
 ### 2026-12-18
 
+- [x] plan 402: หน้า About ของ lab มีปุ่ม "Upload your .ipynb" ส่งไฟล์เดียวตรวจทุกข้อ ผลขึ้นรายข้อในหน้าเดียว · แก้ข้อความ lab03/lab04/guide ที่ไม่ชัด 15 จุด (import ของข้อ 7 · อธิบาย `nxt` · `length()` ห้ามใช้ `len(self.values)` ฯลฯ) · `?v=20261218c` · push `bb3a312`
+- [ ] **ถามนาย (plan 402):** lab03 ข้อ 7 เส้น `sum(range(n))` แบนติดพื้นเมื่อวาดคู่ `count_pairs` (เร็วกว่าราว 1000 เท่า) น้องอ่าน Big-O จากกราฟยาก · จะให้ print ตัวเลข `t_sum` / ใช้ `plt.yscale('log')` / หรือคงไว้
 - [x] plan 401: Roadmap กรอบเดียว "This week" ครอบ Module 3–4 แทน "You are here" (ค่า `thisWeek` ใน `site-config.js`) · ซ่อนปุ่ม/ลิงก์ Results (`showResults: false` · `#results` ยังเปิดจาก URL ได้ · ขั้นสุดท้ายปุ่มเขียวเป็น "Back to the roadmap") · Flowchart ลาก block ไปวาง + อื่นได้ (เมาส์) + ปุ่ม Move ในกล่องแก้ (จอสัมผัส) · ลากเข้าในตัวเองไม่ได้ · Undo คืนได้ · `.json` รูปแบบเดิม · bump `?v=20261218b` · ยังไม่ commit / push
 - [x] plan 400: lab03 ข้อ 7 Time It and Plot It (`*(check: by TA)*` · ไม่มีเทส ไม่นับคะแนน) · lab04 ข้อ 7 Follow the Chain (class `Chain` เกือบ linked list · นับคะแนน) · starter notebook `lab03.ipynb` `lab04.ipynb` + ปุ่ม Open in Colab · Python Lab รับ `.ipynb` ทั้งไฟล์ ตรวจทุกข้อทีเดียว · ตัวอย่าง timeit แบบ string + `np.linspace` ในหน้า guide · ข้อ 1–6 ไม่แตะ · เฉลย + notebook เฉลยใน `ta-only/` · bump `?v=20261218a` · ยังไม่ commit / push
 
