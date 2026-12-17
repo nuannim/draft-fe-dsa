@@ -7,6 +7,8 @@
 
 ## To do
 
+- [ ] **ก่อนคาบทุกสัปดาห์:** แก้ `thisWeek` คู่กับ `openModules` ใน `docs/site-config.js` (เช่น week 5 → `thisWeek: [5]`)
+
 ### เว็บ Flowchart Lab
 
 - [ ] **ตรวจเว็บ + lab01 รอบสุดท้าย:** เปิด `flowchart-web/index.html` กับ `lab01/` แล้วจดสิ่งที่ต้องแก้ไว้ใต้ข้อนี้ ก่อนเริ่ม lab02
@@ -51,6 +53,7 @@
 
 ### 2026-12-18
 
+- [x] plan 401: Roadmap กรอบเดียว "This week" ครอบ Module 3–4 แทน "You are here" (ค่า `thisWeek` ใน `site-config.js`) · ซ่อนปุ่ม/ลิงก์ Results (`showResults: false` · `#results` ยังเปิดจาก URL ได้ · ขั้นสุดท้ายปุ่มเขียวเป็น "Back to the roadmap") · Flowchart ลาก block ไปวาง + อื่นได้ (เมาส์) + ปุ่ม Move ในกล่องแก้ (จอสัมผัส) · ลากเข้าในตัวเองไม่ได้ · Undo คืนได้ · `.json` รูปแบบเดิม · bump `?v=20261218b` · ยังไม่ commit / push
 - [x] plan 400: lab03 ข้อ 7 Time It and Plot It (`*(check: by TA)*` · ไม่มีเทส ไม่นับคะแนน) · lab04 ข้อ 7 Follow the Chain (class `Chain` เกือบ linked list · นับคะแนน) · starter notebook `lab03.ipynb` `lab04.ipynb` + ปุ่ม Open in Colab · Python Lab รับ `.ipynb` ทั้งไฟล์ ตรวจทุกข้อทีเดียว · ตัวอย่าง timeit แบบ string + `np.linspace` ในหน้า guide · ข้อ 1–6 ไม่แตะ · เฉลย + notebook เฉลยใน `ta-only/` · bump `?v=20261218a` · ยังไม่ commit / push
 
 ### 2026-12-14
